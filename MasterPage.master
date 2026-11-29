@@ -94,6 +94,53 @@
         });
 
     </script>
+
+
+
+   <script type="text/javascript">
+
+
+
+        $(document).ready(function () {
+
+            var currentPage = window.location.pathname
+                .split("/")
+                .pop()
+                .toLowerCase();
+
+            // Remove existing active classes
+            $('.sidebar-menu li').removeClass('active');
+
+            // Find matching menu link
+            $('.sidebar-menu a').each(function () {
+
+                var menuPage = $(this).attr('href');
+
+                if (!menuPage) return;
+
+                menuPage = menuPage.split('?')[0]
+                    .split('/')
+                    .pop()
+                    .toLowerCase();
+
+                if (menuPage === currentPage) {
+
+                    var li = $(this).parent('li');
+
+                    li.addClass('active');
+
+                    // Expand parent treeview
+                    li.parents('.treeview').addClass('active');
+
+                    li.parents('.treeview-menu').show();
+                }
+
+            });
+
+        });
+
+    </script>
+
     <!-- Here is the End of page script-->
     <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->

@@ -599,7 +599,7 @@ public partial class ProfileCreate : System.Web.UI.Page
         SqlCommand cmd = con.CreateCommand();
         cmd.CommandType = CommandType.Text;
 
-        cmd.CommandText = "select cus_name,cus_code, cus_name+'-'+cus_code cid from t_CustomerInfo";
+        cmd.CommandText = "select cus_name,cus_code, cus_name+'-'+cus_code cid from t_CustomerInfo WHERE CUS_TYPE='IND'";
         cmd.Connection = con;
 
         SqlDataAdapter da = new SqlDataAdapter(cmd);

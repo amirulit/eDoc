@@ -68,13 +68,19 @@ public partial class SanctionListing_V2 : System.Web.UI.Page
         string loanNature,
         string currency,
         string amount,
-        string validity)
+        string validity,
+        string proposalType
+        
+        
+        )
+
+
     {
 
         String Output = "";
         try
         {
-            string constr = ConfigurationManager
+            String constr = ConfigurationManager
                 .ConnectionStrings["dbConn"]
                 .ConnectionString;
 
@@ -82,9 +88,9 @@ public partial class SanctionListing_V2 : System.Web.UI.Page
             {
                 string query = @"
                 INSERT INTO t_Sanction_Master_Details
-                (customer_id, loan_nature, Currency, Amount, Validity)
+                (customer_id, loan_nature, Currency, Amount, Validity,proposal_type)
                 VALUES
-                (@Customer, @LoanNature, @Currency, @Amount, @Validity)";
+                (@Customer, @LoanNature, @Currency, @Amount, @Validity,@ProposalType)";
 
                 using (SqlCommand cmd = new SqlCommand(query, con))
                 {
@@ -93,8 +99,10 @@ public partial class SanctionListing_V2 : System.Web.UI.Page
                     cmd.Parameters.AddWithValue("@Currency", currency);
                     cmd.Parameters.AddWithValue("@Amount", Convert.ToDecimal(amount));
                     cmd.Parameters.AddWithValue("@Validity", validity);
+                    cmd.Parameters.AddWithValue("@ProposalType", proposalType);
 
                     con.Open();
+
                     //cmd.ExecuteNonQuery();
 
                     //return Convert.ToInt32(cmd.ExecuteScalar());
@@ -102,6 +110,7 @@ public partial class SanctionListing_V2 : System.Web.UI.Page
                     //return cmd.ExecuteScalar().ToString();
 
                     Output = cmd.ExecuteScalar().ToString();
+
                 }
             }
 
@@ -125,7 +134,9 @@ public partial class SanctionListing_V2 : System.Web.UI.Page
         String loanNature,
         String currency,
         String amount,
-        String validity)
+        String validity,
+        String proposal_type
+        )
     {
 
 
@@ -152,6 +163,7 @@ public partial class SanctionListing_V2 : System.Web.UI.Page
                     cmd.Parameters.AddWithValue("@Currency", currency);
                     cmd.Parameters.AddWithValue("@Amount", Convert.ToDecimal(amount));
                     cmd.Parameters.AddWithValue("@Validity", validity);
+                    cmd.Parameters.AddWithValue("@ProposalType", proposal_type);
                     cmd.Parameters.AddWithValue("@entry_by", Inputter);
 
 

@@ -298,6 +298,9 @@ public partial class SanctionUpload_V4 : System.Web.UI.Page
         public string currency { get; set; }
         public string amount { get; set; }
         public string validity { get; set; }
+
+
+        public string proposal_type { get; set; }
     }
 
     public class MasterDetailResponse
@@ -374,7 +377,9 @@ public partial class SanctionUpload_V4 : System.Web.UI.Page
 
                                 amount = Convert.ToString(dr["amount"]),
 
-                                validity = Convert.ToDateTime(dr["validity"]).ToString("yyyy-MM-dd")
+                                validity = Convert.ToDateTime(dr["validity"]).ToString("yyyy-MM-dd"),
+
+                                proposal_type = Convert.ToString(dr["proposal_type"])
 
 
                             });
@@ -543,6 +548,10 @@ public partial class SanctionUpload_V4 : System.Web.UI.Page
         public string Currency { get; set; }
         public decimal Amount { get; set; }
         public string Validity { get; set; }
+
+        public string proposalType { get; set; }
+
+        
     }
 
     public class SaveResult
@@ -779,6 +788,9 @@ INSERT INTO [dbo].[t_Sanction_Master_Details]
 
            ,[entry_sequence]
 
+
+           ,[proposal_type]
+
             )
      VALUES
            (" + request.EdocId + @"
@@ -804,6 +816,9 @@ INSERT INTO [dbo].[t_Sanction_Master_Details]
 
 
          ,NEXT VALUE FOR seq_Detail
+
+
+         ,'" + facility.proposalType + @"'
 
 
 )

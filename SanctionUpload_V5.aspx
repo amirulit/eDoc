@@ -974,6 +974,15 @@ label {
                <option value="BDT">BDT</option>
                <option value="USD">USD</option>
                <option value="CAD">CAD</option>
+               <option value="EUR">EUR</option>
+                   <option value="JPY">JPY</option>
+
+                   <option value="GBP">GBP</option>
+                   <option value="CHF">CHF</option>
+                   <option value="AUD">AUD</option>
+                   <option value="CNY">CNY</option>
+                   <option value="SGD">SGD</option>
+                   
                
                </select>
     </div>
@@ -1050,9 +1059,17 @@ label {
 
                <select id="ddlCurrency"  class="form-control">
                  <option value="">-- Select Currency --</option>
-               <option value="BDT">BDT</option>
+             <option value="BDT">BDT</option>
                <option value="USD">USD</option>
                <option value="CAD">CAD</option>
+               <option value="EUR">EUR</option>
+                   <option value="JPY">JPY</option>
+
+                   <option value="GBP">GBP</option>
+                   <option value="CHF">CHF</option>
+                   <option value="AUD">AUD</option>
+                   <option value="CNY">CNY</option>
+                   <option value="SGD">SGD</option>
                
                </select>
     </div>

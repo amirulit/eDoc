@@ -22,9 +22,11 @@ public partial class CompanyListing_V4 : System.Web.UI.Page
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        TableData = Listing();
+       
         Role = Convert.ToInt32(Session["Role"].ToString());
 
+
+        TableData = Listing();
 
         LoadCusList();
     }
@@ -42,7 +44,7 @@ public partial class CompanyListing_V4 : System.Web.UI.Page
         SqlCommand cmd = con.CreateCommand();
         cmd.CommandType = CommandType.Text;
 
-        cmd.CommandText = "select cus_name,cus_code, cus_name+'-'+cus_code cid from t_CustomerInfo";
+        cmd.CommandText = "select cus_name,cus_code, cus_name+'-'+cus_code cid from t_CustomerInfo where cus_type<>'IND'";
         cmd.Connection = con;
 
         SqlDataAdapter da = new SqlDataAdapter(cmd);
@@ -236,7 +238,7 @@ public partial class CompanyListing_V4 : System.Web.UI.Page
 
 
 
-            string conStr = ConfigurationManager
+            String conStr = ConfigurationManager
                 .ConnectionStrings["dbConn"]
                 .ConnectionString;
 
@@ -244,11 +246,11 @@ public partial class CompanyListing_V4 : System.Web.UI.Page
             {
                 con.Open();
 
-                /*
+               
                 String checkQuery = @"
                 SELECT COUNT(*)
-                FROM t_CustomerInfo
-                WHERE cus_code = @ChildCompany";
+                FROM t_Group
+                WHERE child_com_cus_code = @ChildCompany";
 
                 using (SqlCommand cmd = new SqlCommand(checkQuery, con))
                 {
@@ -256,16 +258,16 @@ public partial class CompanyListing_V4 : System.Web.UI.Page
 
                     int count = Convert.ToInt32(cmd.ExecuteScalar());
 
-                    if (count == 0)
+                    if (count >0)
                     {
                         return new
                         {
                             success = false,
-                            message = "Child Company Customer ID does not exist."
+                            message = "Child Company Customer ID Already Tagged"
                         };
                     }
                 }
-                */
+               
 
 
                 // Update Mother Company

@@ -48,9 +48,10 @@
                 var currency = $("#Select6").val();
                 var amount = $("#Text1").val();
                 var validity = $("#Text2").val();
+                var proposalType = $("#Select7").val();
 
                 // Validation
-                if (customer == "" || loanNature == "" || amount == "" || validity == "") {
+                if (customer == "" || loanNature == "" || amount == "" || validity == "" || proposalType=="") {
 
                     alert("Please fill all fields.");
                     return;
@@ -68,7 +69,11 @@
                         loanNature: loanNature,
                         currency: currency,
                         amount: amount,
-                        validity: validity
+                        validity: validity,
+
+                        proposal_type: proposalType
+
+
                     }),
                     contentType: "application/json; charset=utf-8",
                     dataType: "json",
@@ -99,6 +104,7 @@
     '<td>' + $("#Select6").val() + '</td>' +
     '<td>' + $("#Text1").val() + '</td>' +
     '<td>' + $("#Text2").val() + '</td>' +
+    '<td>' + $("#Select7").val() + '</td>' +
     '<td>' +
         '<button type="button" class="btn btn-danger btn-xs" onclick="DeleteSanction(' + id + ')">' +
             'Delete' +
@@ -453,6 +459,9 @@
                         $("<td>").addClass("validity")
             .text(item.validity).appendTo(tr);
 
+                        $("<td>").addClass("propsal_type")
+           .text(item.proposal_type).appendTo(tr);
+
                         // Action buttons
                         var actionTd = $("<td>");
 
@@ -496,7 +505,8 @@
                             loan_nature_name: item.loan_nature_name,
                             currency: item.currency,
                             amount: item.amount,
-                            validity: item.validity
+                            validity: item.validity,
+                            proposal_type: item.proposal_type
                         });
 
                         $("#tbodySanctionDetails").append(tr);
@@ -1574,6 +1584,7 @@
                             <th>Currency</th>
                             <th>Amount</th>
                             <th>Validity</th>
+                               <th>Proposal Type</th>
 
                              <%  if (Role==21|| Role==25|| Role==27|| Role==33 ){ %>
                             <th>Action</th>
@@ -1598,9 +1609,18 @@
 
                             <td>
                                 <select id="Select6" class="form-control">
-                                    <option value="BDT">BDT</option>
-                                    <option value="USD">USD</option>
-                                    <option value="CAD">CAD</option>
+                                    <%--   <option value="">-- Select Currency --</option>--%>
+                                       <option value="BDT">BDT</option>
+               <option value="USD">USD</option>
+               <option value="CAD">CAD</option>
+               <option value="EUR">EUR</option>
+                   <option value="JPY">JPY</option>
+
+                   <option value="GBP">GBP</option>
+                   <option value="CHF">CHF</option>
+                   <option value="AUD">AUD</option>
+                   <option value="CNY">CNY</option>
+                   <option value="SGD">SGD</option>
                                 </select>
                             </td>
 
@@ -1610,6 +1630,26 @@
 
                             <td>
                                 <input id="Text2" type="text" class="form-control date"/>
+                            </td>
+
+
+                             <td>
+                                <select id="Select7" class="form-control">
+                                  <%--   <option value="">-- Select Proposal Type --</option>--%>
+        <option value="Renewal">Renewal</option>
+        <option value="Fresh">Fresh</option>
+        <option value="Enhancement">Enhancement</option>
+        <option value="Renewal with enhancement">Renewal with enhancement</option>
+        <option value="Rearrange of limit">Rearrange of limit</option>
+        <option value="Reduction">Reduction</option>
+        <option value="Reschedule">Reschedule</option>
+        <option value="Conversion">Conversion</option>
+        <option value="Validity extension">Validity extension</option>
+        <option value="Renewal with reduction">Renewal with reduction</option>
+        <option value="Renewal for adjustment purpose">Renewal for adjustment purpose</option>
+        <option value="Limit Cancelled">Limit Cancelled</option>
+        <option value="Others">Others</option>
+                                </select>
                             </td>
 
                             <td>
