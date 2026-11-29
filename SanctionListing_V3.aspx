@@ -375,11 +375,52 @@
 
 
             /*
+
             $("#btnSave").on("click", function () {
-            getSelectedSanctions();
+
+                getSelectedSanctions();
 
             });
+
             */
+
+
+            //arrangeCheckBox();
+
+
+            function arrangeCheckBox()
+            {
+
+            
+
+                    var items = $('#ContentPlaceHolder1_chkList .chkSecurity');
+
+                    var html = '<table class="table table-bordered table-condensed">';
+                    html += '<tbody>';
+
+                    for (var i = 0; i < items.length; i += 2) {
+
+                        html += '<tr>';
+
+                        // First column
+                        html += '<td>' + $(items[i]).html() + '</td>';
+
+                        // Second column
+                        if (i + 1 < items.length) {
+                            html += '<td>' + $(items[i + 1]).html() + '</td>';
+                        } else {
+                            html += '<td></td>';
+                        }
+
+                        html += '</tr>';
+                    }
+
+                    html += '</tbody></table>';
+
+                    $('#divSecurities').html(html);
+
+               
+            }
 
 
             $(document).on('change', '.bulk', function () {
@@ -457,7 +498,7 @@
 
                 //$('#ContentPlaceHolder1_DropDownList1').show();
 
-                openSanctionModal_V2(ids);
+                openSanctionModal_V2(ids,'M');
 
                 //return;
 
@@ -507,16 +548,89 @@
 
                 $('#tblSummary').show();
 
-                openSanctionModal_V2(ids);
+                openSanctionModal_V2(ids, 'S');
 
 
             });
 
 
 
-            function openSanctionModal_V2(ids) {
 
 
+            function show()
+            {
+
+
+                //alert('M');
+
+
+                var ids = [];
+                var edocRefs = [];
+                var sanctionDates = [];
+                var sanctionRefs = [];
+
+
+                var targetTd = $('#tblSummary tr td');
+
+                $("#example1 tbody tr").each(function () {
+
+                    var row = $(this);
+
+                    var checkbox = row.find("input[type=checkbox]");
+
+                    if (checkbox.is(":checked")) {
+
+                        var td = row.find("td");
+
+                       
+
+                        ids.push(td.eq(1).text().trim());
+
+                        edocRefs.push(td.eq(2).text().trim());
+
+                        sanctionDates.push(td.eq(5).text().trim());
+
+                        sanctionRefs.push(td.eq(4).text().trim());
+
+                        //alert(td.eq(1).text().trim() + '-' + td.eq(2).text().trim() + '-' + td.eq(4).text().trim());
+                    }
+
+                });
+
+                // Populate modal labels
+                //$("#lblID").text(ids.join(" & "));
+                //$("#lblEdocRefNo").text(edocRefs.join(" & "));
+                //$("#lblSanctionRefNo").text(sanctionRefs.join(" & "));
+
+
+                //alert(ids.join(" & "));
+
+                //alert(edocRefs.join(" & "));
+
+                //alert(sanctionRefs.join(" & "));
+
+
+
+                targetTd.eq(0).text(ids.join(" & ")); // ID
+                targetTd.eq(1).text(edocRefs.join(" & ")); // EDOC Ref NO#
+                targetTd.eq(3).text(sanctionDates.join(" & ")); // EDOC Ref NO#
+                targetTd.eq(6).text(sanctionRefs.join(" & ")); // Branch
+
+
+
+                $('#tblSummary').show();
+
+
+            }
+
+            function openSanctionModal_V2(ids, option) {
+
+
+                if (option == 'M')
+                {
+                    show();
+
+                } 
 
                 //alert('single modal');
 
@@ -657,6 +771,9 @@
                 $('#sanctionModal').modal('show');
                 $('#sanctionLoading').show();
                 $('#sanctionTableBody').empty();
+
+
+
 
                 $.ajax({
                     type: "POST",
@@ -1019,6 +1136,8 @@
                     securityTypes: v_chk_sec
 
 
+
+
                 };
 
 
@@ -1032,6 +1151,8 @@
 
 
                 $.ajax({
+
+
                     type: "POST",
                     url: "SanctionListing_V3.aspx/Drawdown_Save_V2",
                     data: JSON.stringify(requestData),
@@ -1390,6 +1511,31 @@
                 
                 </table>
                 </div>
+
+                      <div class="col-md-8">
+
+                          Securities
+                          <br />
+
+                          
+                  <asp:CheckBoxList
+    ID="chkList"
+    runat="server"
+    RepeatDirection="Horizontal" RepeatColumns="2"
+    RepeatLayout="Flow"
+    CssClass="chkSecurities">
+
+
+</asp:CheckBoxList>
+                          <br />
+
+
+                      <div id="divSecurities"></div>
+
+
+                  <input id="hfSelectedSecurity" type="hidden" />    
+
+                          </div>
                  </div>
 
                 <div class="table-responsive">
@@ -1431,25 +1577,13 @@
                         -->
 
 
-                  <asp:CheckBoxList
-    ID="chkList"
-    runat="server"
-    RepeatDirection="Horizontal" RepeatColumns="8"
-    RepeatLayout="Flow"
-    CssClass="chkSecurities">
-
-
-</asp:CheckBoxList>
-
-
-                  <input id="hfSelectedSecurity" type="hidden" />    
 
             </div>
             <div class="modal-footer text-center" style=" justify-content: center;">
 
                 
 
-                <button type="button" class="btn btn-primary" id="btnSave">Create Drawdown</button>
+                <button type="button" class="btn btn-primary" id="btnSave">Create Checklist</button>
  
 
                 <button type="button" class="btn btn-primary" id="btnGenerate" style="display:none;" >Checkist Generate</button>
