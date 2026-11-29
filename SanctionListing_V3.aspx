@@ -361,9 +361,15 @@
         $(document).ready(function () {
 
 
+
+
             $('#<%=select4.ClientID%>,#<%=select5.ClientID%>').on('change', function () {
                 $('#hfSelectedSecurity').val($(this).val());
             });
+
+
+
+
 
             $("#<%=select4.ClientID%>,#<%=select5.ClientID%>").select2({
                 placeholder: "<--Select-->",

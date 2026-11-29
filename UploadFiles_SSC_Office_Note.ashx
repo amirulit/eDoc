@@ -26,8 +26,7 @@ public class UploadFiles_SSC_Office_Note : IHttpHandler, IRequiresSessionState
             if (postedFile == null || postedFile.ContentLength == 0)
                 throw new Exception("Empty file.");
 
-            int edoc_id = Convert.ToInt32(
-                context.Request.Form["edoc_id"]);
+            int drawdownId = Convert.ToInt32(context.Request.Form["drawdownId"]);
 
             String doc_type = context.Request.Form["doc_type"];
 
@@ -36,7 +35,7 @@ public class UploadFiles_SSC_Office_Note : IHttpHandler, IRequiresSessionState
 
             String f_name = Path.GetFileName(postedFile.FileName);
 
-            String fileName = edoc_id + "_" + f_name;
+            String fileName = drawdownId + "_" + f_name;
 
             String uploadPath = @"E:\eDoc_Upload_SSC_OfficeNote\";
 
@@ -45,11 +44,15 @@ public class UploadFiles_SSC_Office_Note : IHttpHandler, IRequiresSessionState
 
             String fullPath = Path.Combine(uploadPath, fileName);
 
+            if (File.Exists(fullPath))
+            {
+                File.Delete(fullPath);
+            }
+            
             postedFile.SaveAs(fullPath);
 
             // Call your existing database method here.
-            String err_msg = Document_Upload_CD(
-                edoc_id, doc_type, f_name);
+            String err_msg = Document_Upload_CD(drawdownId, doc_type, f_name);
 
             context.Response.ContentType = "text/plain";
 

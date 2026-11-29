@@ -149,25 +149,27 @@ public partial class DrawdownListing_V2 : System.Web.UI.Page
         //String conditions,
         //String status,
         //String reason,
-        String office_note
+            String office_note,
+          String file_name
         )
     {
         try
         {
-            String connectionString =
-                ConfigurationManager.ConnectionStrings["dbConn"].ConnectionString;
+            String connectionString = ConfigurationManager.ConnectionStrings["dbConn"].ConnectionString;
 
             using (SqlConnection con = new SqlConnection(connectionString))
             {
-                using (SqlCommand cmd = new SqlCommand(
-                    "usp_SSC_OfficeNote_Save", con))
+                using (SqlCommand cmd = new SqlCommand("usp_SSC_OfficeNote_Save", con))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
 
                     cmd.Parameters.Add("@drawdown_id", SqlDbType.Int).Value = drawdown_id;
 
-                    cmd.Parameters.Add("office_note", SqlDbType.VarChar, 8000).Value =
-                        office_note ?? "";
+                    cmd.Parameters.Add("@office_note", SqlDbType.VarChar, 8000).Value = office_note ?? "";
+
+
+                    cmd.Parameters.Add("@file_name", SqlDbType.VarChar, 8000).Value = file_name ?? "";
+
 
                     //cmd.Parameters.Add("@status", SqlDbType.VarChar, 50).Value =
                     // status ?? "";
@@ -185,18 +187,20 @@ public partial class DrawdownListing_V2 : System.Web.UI.Page
                     //    : Convert.ToDateTime(deadline);
 
 
-                    cmd.Parameters.Add("@create_date", SqlDbType.DateTime).Value =
-                        DateTime.Now;
+                    cmd.Parameters.Add("@create_date", SqlDbType.DateTime).Value = DateTime.Now;
 
-                    cmd.Parameters.Add("@create_by", SqlDbType.VarChar, 500).Value =
-                        "Test";
+                    cmd.Parameters.Add("@create_by", SqlDbType.VarChar, 500).Value = "Test";
 
                     con.Open();
+
                     cmd.ExecuteNonQuery();
+
                 }
             }
 
             return "Success";
+
+
         }
         catch (Exception ex)
         {

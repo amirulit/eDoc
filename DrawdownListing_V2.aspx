@@ -976,7 +976,11 @@
 
                      }
 
+
+
                      $("#btnSSC_Office_Note_Save").click(function () {
+
+
 
                          var drawdown_id = parseInt($("#lblIDSSC").text().trim());
                          //var conditions = $("#Text1").val().trim();
@@ -984,6 +988,11 @@
                          //var reason = $("#Text2").val().trim();
                          //var deadline = $("#Text3").val().trim();
                          var office_note = $("#Text4").val().trim();
+
+
+                         var file_name = drawdown_id + "_" + $("#fileUpload")[0].files[0].name;
+
+                         //console.log(fileName);
 
                          if (isNaN(drawdown_id) || drawdown_id <= 0) {
                              alert("Invalid Drawdown ID");
@@ -1003,7 +1012,8 @@
                                  //conditions: conditions,
                                  //status: status,
                                  //reason: reason,
-                                 office_note: office_note
+                                 office_note: office_note,
+                                 file_name: file_name
 
                              }),
                              contentType: "application/json; charset=utf-8",
@@ -1018,6 +1028,11 @@
                                      //$("#Text1").val("");
 
                                      //LoadSSCConditions();
+
+
+                                     office_note_upload();
+
+
                                  }
                                  else {
                                      alert(response.d);
@@ -1030,6 +1045,42 @@
                          });
 
                      });
+
+                     function office_note_upload()
+                     {
+
+                         var drawdown_id = parseInt($("#lblIDSSC").text().trim());
+
+                         var fileInput = $("#fileUpload")[0];
+
+                         if (fileInput.files.length === 0) {
+                             alert("Please select a file.");
+                             return;
+                         }
+
+                         var formData = new FormData();
+
+                         formData.append("file", fileInput.files[0]);
+                         formData.append("doc_type", "SSC Office Note");
+                         formData.append("drawdownId", drawdown_id);
+
+                         $.ajax({
+                             url: "UploadFiles_SSC_Office_Note.ashx",
+                             type: "POST",
+                             data: formData,
+                             contentType: false,
+                             processData: false,
+
+                             success: function (response) {
+                                 $("#uploadMessage").html(response.message);
+                             },
+
+                             error: function (xhr) {
+                                 alert("Upload failed: " + xhr.responseText);
+                             }
+                         });
+
+                     }
 
 
                      // DELETE
@@ -1560,12 +1611,23 @@
         <tbody id="tbodyConditions">
         </tbody>
     </table>
-       <hr />
+
+    <hr />
 
     <div class="form-group">
         <label>Office Note NO#</label>
-           <input id="Text4" type="text" class="form-control" />
+        <input id="Text4" type="text" class="form-control" />
     </div>
+
+  <div class="form-group">
+
+
+    <label>Select Document</label>
+    <input type="file" id="fileUpload" class="form-control" />
+
+    
+  </div>
+
 
    
         <div class="form-group">
