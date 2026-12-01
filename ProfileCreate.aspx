@@ -766,19 +766,64 @@
             });
 
 
+            //$("#btnSearch").click(function () {
+
+               
+            //    $('#btnAddiInfo').css("display", "none");
+
+            //    var cus_type = $("#Select1").val();
+
+            //    var cus_code = $("#txtCustomerCode").val();
+            //    //alert(type + '-' + cus_code);
+            //    getDetails(cus_type, cus_code, 'Profile');
+
+            //});
+
+
+
             $("#btnSearch").click(function () {
 
-                //$('#btnUpload').css("display", "block");
-                $('#btnAddiInfo').css("display", "none");
+                $('#btnAddiInfo').hide();
 
                 var cus_type = $("#Select1").val();
-
                 var cus_code = $("#txtCustomerCode").val();
-                //alert(type + '-' + cus_code);
-                getDetails(cus_type, cus_code, 'Profile');
+
+                if (!cus_code) {
+                    alert("Please enter Customer Code");
+                    return;
+                }
+
+                $.ajax({
+                    type: "POST",
+                    url: "ProfileCreate.aspx/CheckCustomerExists",
+                    data: JSON.stringify({
+                        cus_type: cus_type,
+                        cus_code: cus_code
+                    }),
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+
+                    success: function (response) {
+
+                        if (response.d === true) {
+
+                            //alert("Customer already created.");
+
+                            swal("Error!", "Profile already created", "error")
+
+                            return;
+                        }
+
+                        // Customer does not exist
+                        getDetails(cus_type, cus_code, 'Profile');
+                    },
+
+                    error: function (xhr, status, error) {
+                        alert("Error checking customer: " + error);
+                    }
+                });
 
             });
-
 
             $("#btnGetT24CustomerInfo_CompanyOwner").click(function () {
 

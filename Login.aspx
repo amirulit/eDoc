@@ -71,8 +71,16 @@
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.10.2/moment.min.js">
     </script>
     <script type="text/javascript" src="plugins/daterangepicker/daterangepicker.js"></script>
-    <script type="text/javascript">
 
+
+    
+    <script src="sweet_alert.js" type="text/javascript"></script>
+    <link href="sweet_alert.css" rel="stylesheet" type="text/css" />
+
+
+
+
+    <script type="text/javascript">
 
         function login() {
             //document.ready(function{	
@@ -88,7 +96,82 @@
 
 
 
+
+        $(document).ready(function () {
+
+
+          
+
+
+
+            $("#btnLogin").click(function () {
+
+                var domainID = $("#txtDomainID2").val().trim();
+                var password = $("#txtPassword2").val();
+
+                if (domainID == "" || password == "") {
+
+                    swal("Warning", "Please enter Domain ID and Password.", "warning");
+                    return;
+                }
+
+                $("#btnLogin").prop("disabled", true).text("Please wait...");
+
+                $.ajax({
+
+                    type: "POST",
+
+                    url: "Login.aspx/Login",
+
+                    data: JSON.stringify({
+                        domainID: domainID,
+                        password: password
+                    }),
+
+                    contentType: "application/json; charset=utf-8",
+
+                    dataType: "json",
+
+                    success: function (response) {
+
+                        var result = response.d;
+
+                        if (result.success) {
+
+                            window.location.href = result.redirectUrl;
+
+                        }
+                        else {
+
+                            swal("Login Failed", result.message, "error");
+
+                            $("#btnLogin").prop("disabled", false).text("Login");
+                        }
+                    },
+
+                    error: function (xhr, status, error) {
+
+                        swal("Error", "Unable to process login. Please try again.", "error");
+
+                        $("#btnLogin").prop("disabled", false).text("Login");
+                    }
+
+                });
+
+            });
+
+        });
+
     </script>
+
+
+
+    <script src="sweet_alert.js" type="text/javascript"></script>
+    <link href="sweet_alert.css" rel="stylesheet" type="text/css" />
+
+
+
+
     <style type="text/css">
         html, body
         {
@@ -416,10 +499,40 @@
                 <hr />
                  <div style="margin-top: 15px;">
                     <a href="New_Reg.aspx" class="btn btn-primary footer-link"><i class="fa fa-user-plus">
-                    </i>New User? </a><a href="Login_V3.aspx" class="btn btn-success footer-link"><i
-                        class="fa fa-sign-in"></i>Login </a>
+                    </i>New User? </a>
+                     
+                     <a href="Login_V3.aspx" class="btn btn-success footer-link"><i class="fa fa-sign-in"></i>Login </a>
                     <asp:Button ID="Button6" runat="server" Text="Button" onclick="Button1_Click" />
                 </div>
+
+
+                <hr />
+
+
+                <div class="form-group">
+    <label>Domain ID</label>
+    <input type="text"
+           id="txtDomainID2"
+           class="form-control"
+           placeholder="Enter Domain ID" />
+</div>
+
+<div class="form-group">
+    <label>Password</label>
+    <input type="password"
+           id="txtPassword2"
+           class="form-control"
+           placeholder="Enter Password" />
+</div>
+
+<button type="button"
+        id="btnLogin"
+        class="btn btn-primary">
+    Login
+</button>
+
+
+
             </div>
         </div>
         <div style="text-align: center; color: #718096; font-size: 12px; margin-top: 20px;">

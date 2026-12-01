@@ -587,7 +587,30 @@ public partial class ProfileCreate : System.Web.UI.Page
 
 
 
+    [WebMethod]
+    [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+    public static bool CheckCustomerExists(string cus_type, string cus_code)
+    {
+        using (SqlConnection con = new SqlConnection(
+            ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString))
+        {
+            string sql = @"
+            SELECT COUNT(1)
+            FROM dbo.t_CustomerInfo
+            WHERE cus_code = @cus_code
+              --AND cus_type = @cus_type";
 
+            using (SqlCommand cmd = new SqlCommand(sql, con))
+            {
+                cmd.Parameters.AddWithValue("@cus_code", cus_code);
+                cmd.Parameters.AddWithValue("@cus_type", cus_type);
+
+                con.Open();
+
+                return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+            }
+        }
+    }
     protected void LoadCusList()
     {
         //String cus_type = Request.QueryString[0].ToString();

@@ -575,6 +575,13 @@
                 var sanctionDates = [];
                 var sanctionRefs = [];
 
+                var branches = [];
+
+                var segments = [];
+
+
+                var authorities = [];
+
 
                 var targetTd = $('#tblSummary tr td');
 
@@ -598,15 +605,33 @@
 
                         sanctionRefs.push(td.eq(4).text().trim());
 
+                        branches.push(td.eq(3).text().trim());
+                        segments.push(td.eq(6).text().trim());
+                        authorities.push(td.eq(7).text().trim());
+
+
+
+
                         //alert(td.eq(1).text().trim() + '-' + td.eq(2).text().trim() + '-' + td.eq(4).text().trim());
                     }
 
+
+
+
+
+
                 });
+
+
+
 
                 // Populate modal labels
                 //$("#lblID").text(ids.join(" & "));
                 //$("#lblEdocRefNo").text(edocRefs.join(" & "));
                 //$("#lblSanctionRefNo").text(sanctionRefs.join(" & "));
+
+
+
 
 
                 //alert(ids.join(" & "));
@@ -617,14 +642,25 @@
 
 
 
-                targetTd.eq(0).text(ids.join(" & ")); // ID
-                targetTd.eq(1).text(edocRefs.join(" & ")); // EDOC Ref NO#
-                targetTd.eq(3).text(sanctionDates.join(" & ")); // EDOC Ref NO#
-                targetTd.eq(6).text(sanctionRefs.join(" & ")); // Branch
+
+
+                targetTd.eq(0).text(ids.join(" , ")); // ID
+                targetTd.eq(1).text(edocRefs.join(" , ")); // EDOC Ref NO#
+                targetTd.eq(3).text(sanctionDates.join(" , ")); // EDOC Ref NO#
+                targetTd.eq(6).text(sanctionRefs.join(" , ")); // Branch
+
+
+
+                targetTd.eq(2).text(branches.join(" , ")); // Branch
+                targetTd.eq(4).text(segments.join(" , ")); // Branch
+                targetTd.eq(5).text(authorities.join(" , ")); // Branch
 
 
 
                 $('#tblSummary').show();
+
+
+
 
 
             }
@@ -738,6 +774,9 @@
 
                         });
 
+
+
+
                         console.log(html);
 
                         $('#sanctionTableBody').empty().append(html);
@@ -752,14 +791,20 @@
                     },
 
 
+
+
                     error: function (xhr) {
                         alert('Error loading sanction records.');
                         console.error(xhr.responseText);
                     },
 
+
+
                     complete: function () {
                         $('#sanctionLoading').hide();
                     }
+
+
 
 
                 });

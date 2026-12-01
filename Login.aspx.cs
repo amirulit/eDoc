@@ -1,9 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using System.DirectoryServices.AccountManagement;
+using System.Web.Services;
+using System.Web.Script.Services;
+using System.IO;
+
 
 public partial class Login_20261112 : System.Web.UI.Page
 {
@@ -221,7 +229,7 @@ public partial class Login_20261112 : System.Web.UI.Page
         Session["DomainID"] = "Prabal@mblbd.com";
 
 
-        Session["DomainID"] = "Prabal@mblbd.com";
+     
 
         Session["Name"] = "Lutful Hoque Prabal";
         Session["RoleName"] = "RM-CBD";
@@ -447,6 +455,151 @@ public partial class Login_20261112 : System.Web.UI.Page
 
         Response.Redirect("Dashboard.aspx");
     }
+
+
+    [WebMethod(EnableSession = true)]
+    [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+    public static object Login(string domainID, string password)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(domainID) ||
+                string.IsNullOrEmpty(password))
+            {
+                return new
+                {
+                    success = false,
+                    message = "Please enter Domain ID and Password."
+                };
+            }
+
+            domainID = domainID.Trim();
+
+            // STEP 1: Active Directory Authentication
+
+            bool isValidAD = false;
+
+            using (PrincipalContext pc = new PrincipalContext(ContextType.Domain, "mblbd.com"))
+            {
+                isValidAD = pc.ValidateCredentials(domainID, password);
+            }
+
+            if (!isValidAD)
+            {
+                return new
+                {
+                    success = false,
+                    message = "Invalid Domain ID or Password."
+                };
+            }
+
+            // STEP 2: Get employee information from SQL Server
+
+            using (SqlConnection con = new SqlConnection(
+                ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString))
+            {
+                string sql = @"
+                SELECT
+                    empid,
+                    name,
+                    designation,
+                    role,
+                    branchcode,
+                    branchname,
+                    phone,
+                    domain,
+                    signature_image_name
+                FROM dbo.t_User
+                WHERE domain = @DomainID
+                  AND status = 1";
+
+                using (SqlCommand cmd = new SqlCommand(sql, con))
+                {
+                    cmd.Parameters.Add("@DomainID", SqlDbType.VarChar, 150)
+                        .Value = domainID;
+
+                    con.Open();
+
+                    using (SqlDataReader dr = cmd.ExecuteReader())
+                    {
+                        if (!dr.Read())
+                        {
+                            return new
+                            {
+                                success = false,
+                                message = "Invalid Domain ID or Password."
+                            };
+                        }
+
+                        // STEP 3: Bind Session
+
+                        HttpContext ctx = HttpContext.Current;
+
+                        ctx.Session.Clear();
+
+                        ctx.Session["DomainID"] = dr["domain"].ToString();
+                        ctx.Session["Name"] = dr["name"].ToString();
+                        ctx.Session["RoleName"] = dr["designation"].ToString();
+                        ctx.Session["Role"] = dr["role"];
+                        ctx.Session["BranchCode"] = dr["branchcode"].ToString();
+                        ctx.Session["BranchName"] = dr["branchname"].ToString();
+                        ctx.Session["EmpID"] = dr["empid"].ToString();
+                        ctx.Session["Phone"] = dr["phone"].ToString();
+
+                        ctx.Session["SignatureImage"] = dr["signature_image_name"].ToString();
+
+                        return new
+                        {
+                            success = true,
+                            message = "Login successful.",
+                            redirectUrl = "Dashboard.aspx"
+                        };
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            // Log exception internally.
+            // Do not expose internal exception details to users.
+
+            System.Diagnostics.Trace.TraceError(
+                "Login Error: " + ex.ToString());
+
+            try
+            {
+                String logPath = @"E:\eDoc_Log\";
+
+                if (!Directory.Exists(logPath))
+                    Directory.CreateDirectory(logPath);
+
+                String fileName = "Error_" + DateTime.Now.ToString("yyyyMMdd") + ".txt";
+
+                String fullPath = Path.Combine(logPath, fileName);
+
+                File.AppendAllText(
+                    fullPath,
+                    Environment.NewLine +
+                    "Date: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") +
+                    Environment.NewLine +
+                    "Error: " + ex.ToString() +
+                    Environment.NewLine +
+                    "----------------------------------------" +
+                    Environment.NewLine
+                );
+            }
+            catch
+            {
+                // Logging failure
+            }
+
+            return new
+            {
+                success = false,
+                message = "Unable to process login. Please contact administrator."
+            };
+        }
+    }
     protected void btnCAD_DM_Agri_Click(object sender, EventArgs e)
     {
 
@@ -458,23 +611,91 @@ public partial class Login_20261112 : System.Web.UI.Page
     protected void Button1_Click(object sender, EventArgs e)
     {
 
+        String domainID = txtDomainID.Text.Trim();
+        String password = txtPassword.Text.Trim();
+
+        if (ValidateUser(domainID, password))
+        {
+            Response.Redirect("Dashboard.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
+        }
+        else
+        {
+            
+            //lblMessage.Text = "Invalid Domain ID or Password.";
 
 
-        Session["DomainID"] = "md.amirul@mblbd.com";
-
-        Session["Name"] = "Mohammad Amirul Islam";
-
-        Session["Role"] = 5;
-
-        Session["RoleName"] = "RM(Branch)";
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "LoginError", "swal('Error!', 'Invalid Domain ID or Password!', 'error');", true);
 
 
-        Session["BranchCode"] = "BD0010102";
-
-
-        Response.Redirect("Dashboard.aspx");
-
+        }
     }
+
+    private bool ValidateUser(string domainID, string password)
+    {
+        try
+        {
+            // Step 1: Validate Active Directory credentials
+
+            using (PrincipalContext pc =
+                new PrincipalContext(ContextType.Domain, "mblbd.com"))
+            {
+                if (!pc.ValidateCredentials(domainID, password))
+                    return false;
+            }
+
+            // Step 2: Get employee information from SQL Server
+
+            using (SqlConnection con = new SqlConnection(
+                ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString))
+            {
+                string sql = @"
+                SELECT empid, name, designation, role,
+                       branchcode, branchname, phone,
+                       domain, signature_image_name
+                FROM dbo.t_User
+                WHERE domain = @DomainID
+                  AND status = 1";
+
+                using (SqlCommand cmd = new SqlCommand(sql, con))
+                {
+                    cmd.Parameters.Add("@DomainID", SqlDbType.VarChar, 150)
+                        .Value = domainID;
+
+                    con.Open();
+
+                    using (SqlDataReader dr = cmd.ExecuteReader())
+                    {
+                        if (!dr.Read())
+                            return false;
+
+                        // Step 3: Initialize Session
+
+                        Session["DomainID"] = dr["domain"].ToString();
+                        Session["Name"] = dr["name"].ToString();
+                        Session["RoleName"] = dr["designation"].ToString();
+                        Session["Role"] = dr["role"];
+                        Session["BranchCode"] = dr["branchcode"].ToString();
+                        Session["BranchName"] = dr["branchname"].ToString();
+                        Session["EmpID"] = dr["empid"].ToString();
+                        Session["Phone"] = dr["phone"].ToString();
+
+                        Session["SignatureImage"] =
+                            dr["signature_image_name"].ToString();
+
+                        return true;
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            // Log exception internally
+            return false;
+        }
+    }
+
+
     protected void Button2_Click(object sender, EventArgs e)
     {
 

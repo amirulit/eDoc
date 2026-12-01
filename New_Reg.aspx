@@ -200,15 +200,20 @@
 
 
 
+     
+
+
+    
 
 
 
 
 
 
-
-    <script type="text/javascript" src="plugins/jQuery/jQuery-2.1.4.min.js">
-    </script>
+    <!-- jQuery 2.1.4 -->
+    <%--<script type="text/javascript" src="plugins/jQuery/jQuery-2.1.4.min.js">
+    </script>--%>
+    <script type="text/javascript" src="jquery3/jquery.js"></script>
     <!-- Bootstrap 3.3.5 -->
     <script type="text/javascript" src="bootstrap/js/bootstrap.min.js">
     </script>
@@ -220,6 +225,15 @@
     <!-- iCheck 1.0.1 -->
     <script type="text/javascript" src="plugins/iCheck/icheck.min.js">
     </script>
+
+
+    <script>
+        $.AdminLTE = {};
+    </script>
+
+
+
+
     <!-- AdminLTE App -->
     <script type="text/javascript" src="dist/js/app.min.js">
     </script>
@@ -241,10 +255,19 @@
     </script>
     <script type="text/javascript" src="plugins/input-mask/jquery.inputmask.extensions.js">
     </script>
+    <script src="plugins/jQueryUI/jquery-ui.js" type="text/javascript"></script>
     <!-- date-range-picker -->
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.10.2/moment.min.js">
     </script>
     <script type="text/javascript" src="plugins/daterangepicker/daterangepicker.js"></script>
+ 
+    <!-- Here is the End of page script-->
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+  <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+  <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+  <![endif]-->
     <script src="sweet_alert.js" type="text/javascript"></script>
     <link href="sweet_alert.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript">
@@ -348,11 +371,11 @@
 
                             if (role == 'HEAD OF BRANCH') {
                                 //$("#ddlRole").val(20);
-                                $("#ddlrole").empty().append('<option value="20">HOB</option>');
+                                $("#ddlrole").empty().append('<option value="11">HOB</option>');
                             }
                             else if (role == 'UPOSHAKHA INCHARGE' || role == 'Uposhakha Incharge') {
                                 //$("#ddlRole").val(15);
-                                $("#ddlrole").empty().append('<option value="15">UPOSHAKHA INCHARGE</option>');
+                                $("#ddlrole").empty().append('<option value="9">UPOSHAKHA INCHARGE</option>');
                             }
                             else {
 
@@ -362,7 +385,7 @@
 
                                     { id: 5, text: "Relationship Manager (RM)" },
 
-                                    { id: 10, text: "Credit Incharge" },
+                                    { id: 7, text: "Credit Incharge" },
 
 
 
@@ -406,20 +429,127 @@
                 }*/
             }
 
+
+
             $("#Select1").on("change", function () {
 
                 var selectedValue = $(this).val();
 
                 $("#ddlrole").empty().append('<option value="">--Select--</option>');
 
-                if (selectedValue === "CAD") {
-                    $("#ddlrole").append('<option value="21">DM</option>');
-                    $("#ddlrole").append('<option value="23">Unit Head</option>');
-                } else {
+                if (selectedValue == "Credit Division") {
+
+
+                    $("#ddlrole").append('<option value="21">RM-CBD</option>');
+                    $("#ddlrole").append('<option value="23">Unit Head-CBD</option>');
+
+
+                    $("#ddlrole").append('<option value="25">RM-CMSME</option>');
+                    $("#ddlrole").append('<option value="27">Unit Head-CMSME</option>');
+
+
+                    $("#ddlrole").append('<option value="29">RM-Retail</option>');
+                    $("#ddlrole").append('<option value="31">Unit Head-Retail</option>');
+
+
+                    $("#ddlrole").append('<option value="33">RM-Agri</option>');
+                    $("#ddlrole").append('<option value="35">Unit Head-Agri</option>');
+
+
+
+                }
+
+
+
+                else if (selectedValue == "SAMD") {
+
+
+                    $("#ddlrole").append('<option value="37">RM-CBD(SAMD)</option>');
+                    $("#ddlrole").append('<option value="39">Unit Head-CBD(SAMD)</option>');
+
+
+
+                    $("#ddlrole").append('<option value="41">RM-CMSME(SAMD)</option>');
+                    $("#ddlrole").append('<option value="43">Unit Head-CMSME(SAMD)</option>');
+
+
+                    $("#ddlrole").append('<option value="45">RM-Retail(SAMD)</option>');
+                    $("#ddlrole").append('<option value="47">Unit Head-Retail(SAMD)</option>');
+
+
+                    $("#ddlrole").append('<option value="49">RM-Agri(SAMD)</option>');
+                    $("#ddlrole").append('<option value="51">Unit Head-Agri(SAMD)</option>');
+
+
+                }
+
+
+                else if (selectedValue == "OBU") {
+
+
+                    $("#ddlrole").append('<option value="53">RM-OBU</option>');
+                    $("#ddlrole").append('<option value="55">Unit Head-OBU</option>');
+
+
+
+
+                }
+
+
+                else if (selectedValue == "CAD") {
+
+
+                    $("#ddlrole").append('<option value="57">DM-Corporate</option>');
+                    $("#ddlrole").append('<option value="59">Unit Head-Corporate</option>');
+
+
+                    $("#ddlrole").append('<option value="61">DM-CMSME & Agri</option>');
+                    $("#ddlrole").append('<option value="63">Unit Head-CMSME & Agri</option>');
+
+
+                    $("#ddlrole").append('<option value="65">DM-Retail</option>');
+                    $("#ddlrole").append('<option value="67">Unit Head-Retail</option>');
+
+
+                    $("#ddlrole").append('<option value="69">LM-Limit Unit</option>');
+                    $("#ddlrole").append('<option value="71">Unit Head-Limit Unit</option>');
+
+
+
+
+
+                }
+
+                else if (selectedValue == "ICCD") {
+
+
+                    $("#ddlrole").append('<option value="67">DO-ICCD</option>');
+                    $("#ddlrole").append('<option value="69">Unit Head-ICCD</option>');
+
+
+
+
+
+                }
+
+
+
+
+
+                else {
+
+
                     $("#ddlrole").append('<option value="31">Dealing Officer</option>');
                     $("#ddlrole").append('<option value="33">Supervisor</option>');
                 }
+
+
+
             });
+
+
+
+
 
             $("#btnCreateUser").click(function () {
 
@@ -601,6 +731,19 @@
 
         });
     </script>
+
+     <script type="text/javascript">
+
+
+        $(document).ready(function () {
+
+            $('select,input:not([type="file"]):not(.editable)').prop('readonly', true);
+
+        });
+
+    </script>
+
+
 </head>
 <body>
     <form id="form1" runat="server">
@@ -632,7 +775,7 @@
                         Employee ID <span class="required">*</span>
                     </label>
                     <div class="input-group">
-                        <input type="text" class="form-control" name="empid" id="empid" placeholder="Enter Employee ID" />
+                        <input type="text" class="form-control editable" name="empid" id="empid" placeholder="Enter Employee ID" />
                         <span class="input-group-btn">
                             <button type="button" class="btn btn-get-info" id="btnGetEmpInfo">
                                 <i class="fa fa-search"></i>Go!
@@ -748,8 +891,8 @@
     </div>
     </form>
     <!-- jQuery -->
-    <script src="plugins/jQuery/jQuery-2.1.4.min.js"></script>
-    <!-- Bootstrap -->
+ <%--   <script src="plugins/jQuery/jQuery-2.1.4.min.js"></script>
+    <!-- Bootstrap -->--%>
     <script src="bootstrap/js/bootstrap.min.js"></script>
     <script type="text/javascript">
 
