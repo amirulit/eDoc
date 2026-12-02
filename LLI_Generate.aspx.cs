@@ -1148,7 +1148,7 @@ RemarksHtml
 
     [WebMethod]
     [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-    public static object GetFacilities(Int32 drawdown_id)
+    public static Object GetFacilities(Int32 drawdown_id)
     {
         List<Dictionary<String, Object>> result = new List<Dictionary<String, Object>>();
 
@@ -1167,7 +1167,7 @@ RemarksHtml
             FROM
             (
                 SELECT ROW_NUMBER() OVER (ORDER BY id) AS FacilityNo
-                FROM dbo.t_Sanction_Master_Details
+                FROM dbo.t_Sanction_Master_Details where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
             ) A
             FOR XML PATH(''), TYPE
         ).value('.', 'NVARCHAR(MAX)'), 1, 1, '');
@@ -1180,7 +1180,7 @@ RemarksHtml
                 ''loan_nature'' AS FieldName,
                 ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)) AS FacilityNo,
                 CAST(loan_nature AS NVARCHAR(MAX)) AS Value
-            FROM dbo.t_Sanction_Master_Details
+            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
 
             UNION ALL
 
@@ -1188,7 +1188,7 @@ RemarksHtml
                 ''amount'',
                 ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)),
                 CAST(amount AS NVARCHAR(MAX))
-            FROM dbo.t_Sanction_Master_Details
+            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
 
             UNION ALL
 
@@ -1196,7 +1196,7 @@ RemarksHtml
                 ''validity'',
                 ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)),
                 CAST(validity AS NVARCHAR(MAX))
-            FROM dbo.t_Sanction_Master_Details
+            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
 
             UNION ALL
 
@@ -1204,7 +1204,7 @@ RemarksHtml
                 ''customer_name'',
                 ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)),
                 CAST(customer_name AS NVARCHAR(MAX))
-            FROM dbo.t_Sanction_Master_Details
+            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
         ) AS SourceData
 
         PIVOT
@@ -1241,9 +1241,9 @@ RemarksHtml
     }
 
     [WebMethod]
-    public static object GetFacilities_V2()
+    public static Object GetFacilities_V2(Int32 drawdown_id)
     {
-        Dictionary<string, object> result =    new Dictionary<string, object>();
+        Dictionary<String, Object> result = new Dictionary<String, Object>();
 
         String conStr = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
 
@@ -1263,7 +1263,7 @@ RemarksHtml
             FROM
             (
                 SELECT ROW_NUMBER() OVER (ORDER BY id) AS FacilityNo
-                FROM dbo.t_Sanction_Master_Details where edoc_id=567
+                FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
             ) A
             FOR XML PATH(''), TYPE
         ).value('.', 'NVARCHAR(MAX)'), 1, 1, '');
@@ -1276,7 +1276,7 @@ RemarksHtml
                 ''loan_nature'' AS FieldName,
                 ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)) AS FacilityNo,
                 CAST(loan_nature AS NVARCHAR(MAX)) AS Value
-            FROM dbo.t_Sanction_Master_Details
+            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
 
             UNION ALL
 
@@ -1284,7 +1284,7 @@ RemarksHtml
                 ''amount'',
                 ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)),
                 CAST(amount AS NVARCHAR(MAX))
-            FROM dbo.t_Sanction_Master_Details
+            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
 
             UNION ALL
 
@@ -1293,7 +1293,7 @@ RemarksHtml
                 ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)),
                 --CAST(validity AS NVARCHAR(MAX))
                 Convert(varchar(10),validity,23)
-            FROM dbo.t_Sanction_Master_Details
+            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
 
             UNION ALL
 
@@ -1301,7 +1301,7 @@ RemarksHtml
                 ''customer_name'',
                 ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)),
                 CAST(customer_name AS NVARCHAR(MAX))
-            FROM dbo.t_Sanction_Master_Details
+            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
 
             UNION ALL
 
@@ -1309,7 +1309,7 @@ RemarksHtml
                 ''limit_reference'',
                 ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)),
                 ''''
-            FROM dbo.t_Sanction_Master_Details
+            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
 
 
 
@@ -1319,7 +1319,7 @@ RemarksHtml
                 ''drawdown_asked_for'',
                 ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)),
                ''''
-            FROM dbo.t_Sanction_Master_Details
+            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
 
             UNION ALL
 
@@ -1327,7 +1327,7 @@ RemarksHtml
                 ''parent_code'',
                 ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)),
                ''''
-            FROM dbo.t_Sanction_Master_Details
+            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
 
 
             UNION ALL
@@ -1336,7 +1336,7 @@ RemarksHtml
                 ''child_code'',
                 ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)),
                ''''
-            FROM dbo.t_Sanction_Master_Details
+            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
 
 
         ) AS SourceData
@@ -1361,17 +1361,16 @@ RemarksHtml
 
 
             // TABLE 2: Normal query
-            string sql2 = @"
+            String sql2 = @"
             SELECT id,	edoc_id,	edoc_refno,	booking_branch,	sanction_reference,	sanction_date
             FROM dbo.t_Sanction_Master
-            WHERE id = 15
-        ";
+            WHERE edoc_id in (select sanction_id from  t_Drawdown_SanctionIDs  where drawdown_id=" + drawdown_id + @")";
 
             result.Add("Master", GetTableData(con, sql2));
 
 
             // TABLE 3: Normal query
-            string sql3 = @"
+            String sql3 = @"
             SELECT top 10 *
             FROM dbo.t_Group where mother_com_cus_code!=''
         ";

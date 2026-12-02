@@ -449,8 +449,9 @@ public partial class DrawdownListing_V2 : System.Web.UI.Page
         //else
         //    Status = "ALL";
 
-        String ConStr = @"Data Source=.;Initial Catalog=db_CAD;Integrated Security=False;User ID=sa;Password=Mbl@1234;Connection Timeout=0";
+        //String ConStr = @"Data Source=.;Initial Catalog=db_CAD;Integrated Security=False;User ID=sa;Password=Mbl@1234;Connection Timeout=0";
 
+        String ConStr = ConfigurationManager.ConnectionStrings["dbConn"].ConnectionString;
 
         SqlConnection connection = new SqlConnection(ConStr);
 
