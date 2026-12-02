@@ -542,10 +542,12 @@ public partial class SanctionListing_V2 : System.Web.UI.Page
         //else
         //    Status = "ALL";
 
-        String ConStr = @"Data Source=.;Initial Catalog=db_CAD;Integrated Security=False;User ID=sa;Password=Mbl@1234;Connection Timeout=0";
+        //String ConStr = @"Data Source=.;Initial Catalog=db_CAD;Integrated Security=False;User ID=sa;Password=Mbl@1234;Connection Timeout=0";
+
+        String connectionString = ConfigurationManager.ConnectionStrings["dbConn"].ConnectionString;
 
 
-        SqlConnection connection = new SqlConnection(ConStr);
+        SqlConnection connection = new SqlConnection(connectionString);
 
         SqlCommand command = new SqlCommand();
         command.CommandType = CommandType.StoredProcedure;
@@ -619,7 +621,7 @@ public partial class SanctionListing_V2 : System.Web.UI.Page
         }
 
 
-
+        command.Parameters.Add(new SqlParameter("@Status", 1));
 
 
         SqlDataAdapter sda = new SqlDataAdapter(command);

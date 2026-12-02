@@ -940,6 +940,8 @@ INSERT INTO [dbo].[t_Sanction_Master_Details]
                 Success = false,
                 Message = "Unable to save sanction details. Please try again."
             };
+
+
         }
     }
 

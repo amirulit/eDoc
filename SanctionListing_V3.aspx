@@ -356,6 +356,8 @@
          });
 
     </script>
+
+
     <script type="text/javascript">
 
         $(document).ready(function () {
@@ -1014,6 +1016,13 @@
             }
 
             $("#btnSave").on("click", function () {
+
+
+                var button = $(this);
+
+
+                button.prop("disabled", true);
+
 
 
 

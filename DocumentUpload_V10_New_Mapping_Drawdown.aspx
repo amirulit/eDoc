@@ -1891,6 +1891,134 @@
        
        
     </script>
+
+
+
+
+
+    <script type="text/javascript">
+
+        $(function () {
+
+
+            $("#btnBulkSave").click(function () {
+
+                var confirmationList = [];
+                var isValid = true;
+
+                $("#tblConfirmation tbody tr").each(function () {
+
+                    var row = $(this);
+
+                    var reply = row.find("input[type=radio]:checked").val();
+
+                    var id = row.find(".confirm").attr("data-id");
+
+                    var reason = row.find("input[type=text]").val();
+
+                    if (!reply) {
+
+                        isValid = false;
+                        row.css("background-color", "#f8d7da");
+
+                        return false;
+                    }
+
+                    if (reply === "N" && $.trim(reason) === "") {
+
+                        isValid = false;
+                        row.css("background-color", "#fff3cd");
+
+                        alert("Please enter reason for row " + id);
+
+                        return false;
+                    }
+
+                    row.css("background-color", "");
+
+                    confirmationList.push({
+                        Id: parseInt(id),
+                        Reply: reply,
+                        Reason: reason
+                    });
+
+                });
+
+                if (!isValid) {
+                    alert("Please complete all rows.");
+                    return;
+                }
+
+                if (!confirm("Are you sure you want to save all confirmations?"))
+                    return;
+
+                $("#btnBulkSave").prop("disabled", true);
+
+                $.ajax({
+
+                    type: "POST",
+
+                    url: "DocumentUpload_V10_New_Mapping_Drawdown.aspx/BulkSaveConfirmation",
+
+                    data: JSON.stringify({
+
+
+                        drawdownId:drawdown_id,
+                        items: confirmationList
+
+
+                    }),
+
+                    contentType: "application/json; charset=utf-8",
+
+                    dataType: "json",
+
+                    success: function (response) {
+
+                        var result = response.d;
+
+                        if (result.success) {
+
+                            alert(result.message);
+
+                        }
+                        else {
+
+                            alert(result.message);
+
+                        }
+
+                    },
+
+                    error: function (xhr) {
+
+                        alert("Error saving confirmation.");
+
+                        console.log(xhr.responseText);
+
+                    },
+
+                    complete: function () {
+
+                        $("#btnBulkSave").prop("disabled", false);
+
+                    }
+
+                });
+
+            });
+
+
+
+        });
+
+
+
+
+    </script>
+
+
+
     <style type="text/css">
         .disabled-cell
         {
@@ -2798,7 +2926,7 @@
             </div>
             <div class="panel-body">
                 <br />
-                <table class="table table-condensed my-table    rounded">
+                <table id="tblConfirmation" class="table table-condensed my-table    rounded">
                     <thead>
                         <tr>
                             <th>
@@ -2852,6 +2980,13 @@
                              %>
                     </tbody>
                 </table>
+
+
+                
+<button type="button" id="btnBulkSave" class="btn btn-primary">
+    <i class="fa fa-save"></i> Bulk Save
+</button>
+
             </div>
         </div>
         <br />

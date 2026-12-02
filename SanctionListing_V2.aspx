@@ -106,7 +106,7 @@
     '<td>' + $("#Text2").val() + '</td>' +
     '<td>' + $("#Select7").val() + '</td>' +
     '<td>' +
-        '<button type="button" class="btn btn-danger btn-xs" onclick="DeleteSanction(' + id + ')">' +
+        '<button type="button"   class="btn btn-danger btn-xs" onclick="DeleteSanction(' + id + ')">' +
             'Delete' +
         '</button>' +
     '</td>' +
@@ -500,7 +500,9 @@
                             $("<button>", {
                                 type: "button",
                                 class: "btn btn-danger btn-xs btnDeleteDetail",
-                                text: "Delete"
+                                text: "Delete",
+                                style:"display:none;"
+
                             }).attr("data-id", item.id).appendTo(actionTd);
 
                             actionTd.appendTo(tr);
@@ -1600,6 +1602,9 @@
                             <%} %>
                         </tr>
                           <%  if (Role==21|| Role==25|| Role==27|| Role==33 ){ %>
+
+                        <!--
+
                         <tr>
                             <td></td>
 
@@ -1669,6 +1674,8 @@
                                
                             </td>
                         </tr>
+
+                            -->
                             <%} %>
                     </thead>
 
@@ -1714,14 +1721,22 @@
                     		<thead>
                             <tr>
                         		<th>ID</th>
-                                <th>Reference</th>
-                            	<th>Date</th>
+
+                                <th>Cus IDs</th>
+                                <th>Cus Names</th>
+                                <th>Branch</th>
+                                <th>Date</th>
+
+                                
+                            	
                                 <th>Segment</th>
                             	<th>Authority</th>
-                            	<th>Branch</th>
+                            	
                                 <th>Status</th>
-                                <th>Entry Status</th>
+                             
 
+                                <th>Reference</th>
+                                   <th>Entry Status</th>
                                 <th>Action</th>
                              </tr>
                         	</thead>
@@ -1749,17 +1764,20 @@
 
 
                         <td><%=TableData.Rows[data]["id"]%></td>
-                        <td><%=TableData.Rows[data]["sanction_reference"]%></td>
+                        <td><%=TableData.Rows[data]["cus_ids"]%></td>
+                        <td><%=TableData.Rows[data]["cus_names"]%></td>
+                        <td><%=TableData.Rows[data]["booking_branch"]%></td>
+
+                     
                         <td><%=TableData.Rows[data]["sanction_date"]%></td>
                         <td><%=TableData.Rows[data]["sanction_segment"]%></td>
                         <td><%=TableData.Rows[data]["sanction_authority"]%></td>
-                        <td><%=TableData.Rows[data]["booking_branch"]%></td>
-                        <td><%=TableData.Rows[data]["status_desc"]%>
 
+       <td><%=TableData.Rows[data]["status_desc"]%>  </td>
 
+                        <td><%=TableData.Rows[data]["sanction_reference"]%></td>
 
-
-                        </td>
+                     
 
 
 <td>

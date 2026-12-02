@@ -390,9 +390,10 @@
 
 
 
+
             $.ajax({
                 type: "POST",
-                url: "SanctionUpload_V4.aspx/GetMasterDetail",
+                url: "SanctionListing_V2.aspx/GetMasterDetail",
                 data: JSON.stringify({ id: id }),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
@@ -1629,7 +1630,7 @@
                             </td>
 
                             <td>
-                                <input id="Text2" type="text" class="form-control date"/>
+                                <input id="Text2" type="text" class="form-control"/>
                             </td>
 
 
@@ -1706,14 +1707,22 @@
                     		<thead>
                             <tr>
                         		<th>ID</th>
-                                <th>Reference</th>
-                            	<th>Date</th>
+
+                                <th>Cus IDs</th>
+                                <th>Cus Names</th>
+                                <th>Branch</th>
+                                <th>Date</th>
+
+                                
+                            	
                                 <th>Segment</th>
                             	<th>Authority</th>
-                            	<th>Branch</th>
+                            	
                                 <th>Status</th>
-                                <th>Entry Status</th>
+                             
 
+                                <th>Reference</th>
+                                   <th>Entry Status</th>
                                 <th>Action</th>
                              </tr>
                         	</thead>
@@ -1739,19 +1748,20 @@
 
 <tr>
 
-
+    
                         <td><%=TableData.Rows[data]["id"]%></td>
-                        <td><%=TableData.Rows[data]["sanction_reference"]%></td>
+                        <td><%=TableData.Rows[data]["cus_ids"]%></td>
+                        <td><%=TableData.Rows[data]["cus_names"]%></td>
+                        <td><%=TableData.Rows[data]["booking_branch"]%></td>
+
+                     
                         <td><%=TableData.Rows[data]["sanction_date"]%></td>
                         <td><%=TableData.Rows[data]["sanction_segment"]%></td>
                         <td><%=TableData.Rows[data]["sanction_authority"]%></td>
-                        <td><%=TableData.Rows[data]["booking_branch"]%></td>
-                        <td><%=TableData.Rows[data]["status_desc"]%>
 
+       <td><%=TableData.Rows[data]["status_desc"]%>  </td>
 
-
-
-                        </td>
+                        <td><%=TableData.Rows[data]["sanction_reference"]%></td>
 
 
 <td>

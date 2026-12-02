@@ -11,6 +11,7 @@ using System.Data.SqlClient;
 using System.Data.SqlTypes;
 using System.Configuration;
 using System.Web.Script.Services;
+using System.Text;
 
 public partial class DocumentUpload_V10_New_Mapping_Drawdown : System.Web.UI.Page
 {
@@ -1237,6 +1238,112 @@ select id,doc_name,status,details,deadline from t_OtherDocuments where drawdown_
         return msg;
     }
 
+    public class ConfirmationItem
+    {
+        public int Id { get; set; }
+
+        public string Reply { get; set; }
+
+        public string Reason { get; set; }
+    }
+
+    [WebMethod]
+    [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+    public static Object BulkSaveConfirmation(String drawdownId,List<ConfirmationItem> items)
+    {
+
+        String DomainID = Convert.ToString(HttpContext.Current.Session["DomainID"]);
+
+
+        StringBuilder sb = new StringBuilder();
+
+        // Delete existing records
+        sb.Append("DELETE FROM t_ConfirmationReply ");
+        sb.Append("WHERE drawdown_id = " + drawdownId + ";");
+
+        foreach (var item in items)
+        {
+            if (item.Id <= 0 ||
+                (item.Reply != "Y" && item.Reply != "N") ||
+                (item.Reply == "N" &&
+                 string.IsNullOrWhiteSpace(item.Reason)))
+            {
+                return new
+                {
+                    success = false,
+                    message = "Invalid confirmation data."
+                };
+            }
+
+            string reason = (item.Reason ?? "")
+                .Replace("'", "''");
+
+            sb.Append(@"
+            INSERT INTO t_ConfirmationReply
+            (
+                drawdown_id,
+                question_id,
+                reply,
+                reason,
+                create_date,
+                input_by
+            )
+            VALUES
+            (
+                '" + drawdownId.Replace("'", "''") + @"'," + item.Id + @",'" + item.Reply + @"',N'" + reason + @"',GETDATE(),'" + DomainID + @"'
+            );"
+
+                   );
+        }
+
+
+
+
+
+        String cs = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+
+        using (SqlConnection con = new SqlConnection(cs))
+        {
+            using (SqlCommand cmd = new SqlCommand(sb.ToString(), con))
+            {
+                try
+                {
+                    con.Open();
+
+                    using (SqlTransaction tran = con.BeginTransaction())
+                    {
+                        cmd.Transaction = tran;
+
+                        try
+                        {
+                            cmd.ExecuteNonQuery();
+                            tran.Commit();
+
+                            return new
+                            {
+                                success = true,
+                                message = "Records saved successfully."
+                            };
+                        }
+                        catch
+                        {
+                            tran.Rollback();
+                            throw;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Log ex
+                    return new
+                    {
+                        success = false,
+                        message = "Unable to save records."
+                    };
+                }
+            }
+        }
+    }
 
 
     public class ExceptionData
