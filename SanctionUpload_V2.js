@@ -542,6 +542,7 @@ $(document).ready(function () {
 
             var amountText = $row.find("td:eq(5)").text().trim();
             var validity = $row.find("td:eq(6)").text().trim();
+            var propsalType = $row.find("td:eq(7)").text().trim();
 
             // Convert the amount string back to a float (removes commas if formatting added them)
             var amount = parseFloat(amountText.replace(/,/g, "")) || 0;
@@ -553,12 +554,15 @@ $(document).ready(function () {
 
             // Push the structured object into your loans array
             facilityDetails.push({
+
                 CustomerCode: customerCode,
                 CustomerName: customerName,
                 LoanNature: loanNature,
                 Currency: currency,
                 Amount: amount,
-                Validity: validity
+                Validity: validity,
+                PropsalType: propsalType
+
             });
 
 
@@ -619,6 +623,8 @@ $(document).ready(function () {
                     //var dd_id = $(this).attr("dd-id");
 
                     $("#lblID").text($("#ContentPlaceHolder1_txtEdocId").val());
+
+                    loans = [];
 
                     LoadNextRefNo();
 

@@ -351,6 +351,13 @@
 
                     alert("Updated Successfully");
 
+                    
+
+                    $("#sanctionModal").modal("hide");
+
+
+                    location.reload();
+
                 },
 
                 error: function (xhr) {
@@ -390,9 +397,10 @@
 
 
 
+
             $.ajax({
                 type: "POST",
-                url: "SanctionUpload_V4.aspx/GetMasterDetail",
+                url: "SanctionListing_V2.aspx/GetMasterDetail",
                 data: JSON.stringify({ id: id }),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
@@ -1629,7 +1637,7 @@
                             </td>
 
                             <td>
-                                <input id="Text2" type="text" class="form-control date"/>
+                                <input id="Text2" type="text" class="form-control"/>
                             </td>
 
 

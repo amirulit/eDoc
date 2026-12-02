@@ -102,6 +102,11 @@ public partial class ProfileCreate : System.Web.UI.Page
         String T24_API_User = "AMIRUL.ITD";
         String T24_API_Pwd = "AAbb@a2121";
 
+
+
+        T24_API_User = "MBL.DEV.API01";
+        T24_API_Pwd = "Mbl@!#789M";
+
   
 
         //MBL.DEV.API01/Mbl@!#789M

@@ -377,7 +377,9 @@ public partial class SanctionUpload_V4 : System.Web.UI.Page
 
                                 amount = Convert.ToString(dr["amount"]),
 
-                                validity = Convert.ToDateTime(dr["validity"]).ToString("yyyy-MM-dd"),
+                                //validity = Convert.ToDateTime(dr["validity"]).ToString("yyyy-MM-dd"),
+
+                                validity = Convert.ToDateTime(dr["validity"]).ToString(),
 
                                 proposal_type = Convert.ToString(dr["proposal_type"])
 
@@ -549,7 +551,7 @@ public partial class SanctionUpload_V4 : System.Web.UI.Page
         public decimal Amount { get; set; }
         public string Validity { get; set; }
 
-        public string proposalType { get; set; }
+        public string PropsalType { get; set; }
 
         
     }
@@ -818,7 +820,7 @@ INSERT INTO [dbo].[t_Sanction_Master_Details]
          ,NEXT VALUE FOR seq_Detail
 
 
-         ,'" + facility.proposalType + @"'
+         ,'" + facility.PropsalType + @"'
 
 
 )

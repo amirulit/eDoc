@@ -68,7 +68,7 @@ public partial class ProfileListing : System.Web.UI.Page
         SqlCommand cmd = con.CreateCommand();
         cmd.CommandType = CommandType.Text;
 
-        cmd.CommandText = "select cus_name,cus_code, cus_name+'-'+cus_code cid from t_CustomerInfo";
+        cmd.CommandText = "select cus_name,cus_code, cus_name+'-'+cus_code cid from t_CustomerInfo where cus_type='IND' ";
         cmd.Connection = con;
 
         SqlDataAdapter da = new SqlDataAdapter(cmd);

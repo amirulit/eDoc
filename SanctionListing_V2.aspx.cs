@@ -381,6 +381,122 @@ public partial class SanctionListing_V2 : System.Web.UI.Page
     }
 
 
+    public class MasterModel
+    {
+        public int edoc_id { get; set; }
+        public string booking_branch { get; set; }
+        public string sanction_reference { get; set; }
+
+        public string sanction_date { get; set; }
+        public string sanction_segment { get; set; }
+        public string sanction_approval_authority { get; set; }
+    }
+
+    public class DetailModel
+    {
+        public int id { get; set; }
+        public string customer_id { get; set; }
+        public string customer_name { get; set; }
+        public string loan_nature { get; set; }
+        public string loan_nature_name { get; set; }
+
+        public string currency { get; set; }
+        public string amount { get; set; }
+        public string validity { get; set; }
+
+
+        public string proposal_type { get; set; }
+    }
+
+    public class MasterDetailResponse
+    {
+        public MasterModel Master { get; set; }
+        public List<DetailModel> Details { get; set; }
+    }
+
+
+    [WebMethod]
+    [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+    public static MasterDetailResponse GetMasterDetail(int id)
+    {
+        MasterDetailResponse result = new MasterDetailResponse();
+
+        result.Details = new List<DetailModel>();
+
+        String cs = ConfigurationManager.ConnectionStrings["dbConn"].ConnectionString;
+
+        using (SqlConnection con = new SqlConnection(cs))
+        {
+            using (SqlCommand cmd = new SqlCommand("dbo.usp_GetMasterDetail", con))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.Add("@edoc_id", SqlDbType.Int).Value = id;
+
+                con.Open();
+
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    // First result set: Master
+                    if (dr.Read())
+                    {
+                        result.Master = new MasterModel
+                        {
+
+                            edoc_id = Convert.ToInt32(dr["edoc_id"]),
+
+                            booking_branch = dr["booking_branch"].ToString(),
+
+                            sanction_reference = Convert.ToString(dr["sanction_reference"]),
+
+                            sanction_date = Convert.ToDateTime(dr["sanction_date"]).ToString("yyyy-MM-dd"),
+
+                            sanction_segment = Convert.ToString(dr["sanction_segment"]),
+
+                            sanction_approval_authority = Convert.ToString(dr["sanction_approval_authority"])
+
+
+                        };
+                    }
+
+                    // Second result set: Details
+                    if (dr.NextResult())
+                    {
+                        while (dr.Read())
+                        {
+                            result.Details.Add(new DetailModel
+                            {
+                                id = Convert.ToInt32(dr["id"]),
+
+                                customer_id = Convert.ToString(dr["customer_id"]),
+
+                                customer_name = Convert.ToString(dr["customer_name"]),
+
+                                loan_nature = Convert.ToString(dr["loan_nature"]),
+
+                                loan_nature_name = Convert.ToString(dr["loan_nature_name"]),
+
+                                currency = Convert.ToString(dr["currency"]),
+
+                                amount = Convert.ToString(dr["amount"]),
+
+                                //validity = Convert.ToDateTime(dr["validity"]).ToString("yyyy-MM-dd"),
+
+                                validity =  dr["validity"].ToString(),
+
+                                proposal_type = Convert.ToString(dr["proposal_type"])
+
+
+                            });
+                        }
+                    }
+                }
+            }
+        }
+
+        return result;
+
+    }
 
 
 

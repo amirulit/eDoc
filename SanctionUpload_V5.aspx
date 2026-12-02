@@ -270,7 +270,8 @@ label {
         $(document).ready(function () {
 
 
-            $("#txtSanctionDate,#txtValidity,#txtValidity2").datepicker
+            //$("#txtSanctionDate,#txtValidity,#txtValidity2").datepicker
+            $("#txtSanctionDate").datepicker
             ({
                 //appendText: "(dd/mm/yy)",
                 //dateFormat: "dd/mm/yy",
