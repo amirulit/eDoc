@@ -41,8 +41,12 @@ public partial class Login_20261112 : System.Web.UI.Page
 
             // STEP 1: Active Directory Authentication
 
-            using (PrincipalContext pc =
-                new PrincipalContext(ContextType.Domain, "mblbd.com"))
+
+
+
+
+
+            using (PrincipalContext pc = new PrincipalContext(ContextType.Domain, "mblbd.com"))
             {
                 if (!pc.ValidateCredentials(domainID, password))
                 {
@@ -133,20 +137,19 @@ public partial class Login_20261112 : System.Web.UI.Page
         {
             // Error logging
 
-            System.Diagnostics.Trace.TraceError(
-                "Login Error: " + ex.ToString());
+            System.Diagnostics.Trace.TraceError("Login Error: " + ex.ToString());
 
             try
             {
-                string logPath = @"E:\eDoc_Log\";
+                String logPath = @"E:\eDoc_Log\";
 
                 if (!Directory.Exists(logPath))
                     Directory.CreateDirectory(logPath);
 
-                string fileName = "Error_" +
-                    DateTime.Now.ToString("yyyyMMdd") + ".txt";
+                String fileName = "Error_" +
+                     DateTime.Now.ToString("yyyyMMdd") + ".txt";
 
-                string fullPath = Path.Combine(logPath, fileName);
+                String fullPath = Path.Combine(logPath, fileName);
 
                 File.AppendAllText(
                     fullPath,
@@ -218,6 +221,8 @@ public partial class Login_20261112 : System.Web.UI.Page
 
 
     }
+
+
     protected void btnCD_Click(object sender, EventArgs e)
     {
         Session["DomainID"] = "RM-CBD";
@@ -237,6 +242,8 @@ public partial class Login_20261112 : System.Web.UI.Page
 
         Response.Redirect("Dashboard.aspx");
     }
+
+
     protected void btnCI_Click(object sender, EventArgs e)
     {
 
@@ -260,6 +267,8 @@ public partial class Login_20261112 : System.Web.UI.Page
 
 
     }
+
+
     protected void btnMOP_Click(object sender, EventArgs e)
     {
         Session["DomainID"] = "md.amirul@mblbd.com";
@@ -311,11 +320,10 @@ public partial class Login_20261112 : System.Web.UI.Page
     }
     protected void btnAdmin_Click(object sender, EventArgs e)
     {
-        Session["DomainID"] = "IFTIKHAR AHMED CHOWDHURYashiqur.rahman@mblbd.com";
 
+        Session["DomainID"] = "ashiqur.rahman@mblbd.com"; 
 
-        Session["Name"] = "MD ASHIQUR RAHMAN";
-
+        Session["Name"] = "MD ASHIQUR RAHMAN"; 
 
         Session["Role"] = 97;
 
@@ -376,12 +384,10 @@ public partial class Login_20261112 : System.Web.UI.Page
     protected void btnCD_CBD_Click(object sender, EventArgs e)
     {
 
-        Session["DomainID"] = "Prabal@mblbd.com";
-
-
-     
+        Session["DomainID"] = "Prabal@mblbd.com"; 
 
         Session["Name"] = "Lutful Hoque Prabal";
+
         Session["RoleName"] = "RM-CBD";
 
         Session["Role"] = 21;
@@ -396,9 +402,11 @@ public partial class Login_20261112 : System.Web.UI.Page
     }
     protected void btnCD_SME_Click(object sender, EventArgs e)
     {
+
         Session["DomainID"] = "nazrul@mblbd.com";
 
         Session["RoleName"] = "RM-CMSME";
+
         Session["Name"] = "Nazrul Islam";
 
         Session["Role"] = 25;
@@ -408,6 +416,8 @@ public partial class Login_20261112 : System.Web.UI.Page
 
 
         Response.Redirect("Dashboard.aspx");
+
+
     }
     protected void btnCD_Retail_Click(object sender, EventArgs e)
     {
@@ -424,6 +434,8 @@ public partial class Login_20261112 : System.Web.UI.Page
 
 
         Response.Redirect("Dashboard.aspx");
+
+
     }
     protected void btnCD_Agri_Click(object sender, EventArgs e)
     {

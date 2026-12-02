@@ -592,14 +592,14 @@ $(document).on('click', '.cancel-mother', function () {
                      
  
                  
-                		<table id="example1" class="table table-bordered table-striped">
+                		<table id="example1" class="table table-bordered  ">
                     		<thead>
                             <tr>
                         		<th>Group Code ID</th>
                             	<th>Group Name</th>
                             	<th>Sister Company Deatils</th>
               
-                            	<th>Action</th>
+                            <%--	<th>Action</th>--%>
                                 </tr>
                         	</thead>
                         	<tbody>
@@ -630,7 +630,7 @@ $(document).on('click', '.cancel-mother', function () {
                    </td>    
                      
                         	
-                        <td>        
+                     <%--   <td>        
 
                                     <a href="#"  class="btn btn-success btn-xs edit" cus-type="<%=TableData.Rows[data]["cus_type"]%>"   cus-id="<%=TableData.Rows[data]["cus_code"]%>" >Edit</a>                                    
 
@@ -650,7 +650,7 @@ $(document).on('click', '.cancel-mother', function () {
                                          %>
 
   
-                        </td>                                
+                        </td>       --%>                         
 </tr>
      <%
             }
