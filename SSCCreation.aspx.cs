@@ -172,7 +172,7 @@ public partial class SSCCreation : System.Web.UI.Page
             //               "PDF", HttpContext.Current.User.Identity.Name);
 
 
-            int i = InsertSSCFile(drawdownId, fileName, "Centralized", "onditional", "Test");
+            int i = InsertSSCFile(drawdownId, fileName, "Centralized", "Conditional", "Test");
 
 
             // Return browser-accessible URL

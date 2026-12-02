@@ -1253,7 +1253,11 @@ RemarksHtml
 
             // TABLE 1: Dynamic PIVOT Query
             String sql1 = @"
+
+
+
         DECLARE @cols NVARCHAR(MAX);
+
         DECLARE @sql NVARCHAR(MAX);
 
         SELECT @cols = STUFF((
@@ -1263,7 +1267,7 @@ RemarksHtml
             FROM
             (
                 SELECT ROW_NUMBER() OVER (ORDER BY id) AS FacilityNo
-                FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
+                FROM dbo.t_Sanction_Master_Details  where id in (select row_id from t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
             ) A
             FOR XML PATH(''), TYPE
         ).value('.', 'NVARCHAR(MAX)'), 1, 1, '');
@@ -1273,10 +1277,10 @@ RemarksHtml
         FROM
         (
             SELECT
-                ''loan_nature'' AS FieldName,
-                ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)) AS FacilityNo,
-                CAST(loan_nature AS NVARCHAR(MAX)) AS Value
-            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
+                ''loan_nature'' AS Particulars,
+                ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY d.id) AS VARCHAR(10)) AS FacilityNo,
+               CAST(l.loan_nature AS NVARCHAR(MAX)) AS Value
+             FROM dbo.t_Sanction_Master_Details   d join t_LoanNature_V2 l on d.loan_nature=l.id where d.id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
 
             UNION ALL
 
@@ -1325,18 +1329,18 @@ RemarksHtml
 
             SELECT
                 ''parent_code'',
-                ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)),
-               ''''
-            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
+                ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY d.id) AS VARCHAR(10)),
+           CAST(parent_code AS NVARCHAR(MAX))
+             FROM dbo.t_Sanction_Master_Details d join t_LoanNature_V2 l on d.loan_nature=l.id where d.id  in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
 
 
             UNION ALL
 
             SELECT
                 ''child_code'',
-                ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)),
-               ''''
-            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
+                ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY d.id) AS VARCHAR(10)),
+               CAST(child_code AS NVARCHAR(MAX))
+            FROM dbo.t_Sanction_Master_Details d join t_LoanNature_V2 l on d.loan_nature=l.id  where d.id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
 
 
         ) AS SourceData
@@ -1346,7 +1350,7 @@ RemarksHtml
             MAX(Value)
             FOR FacilityNo IN (' + @cols + ')
         ) AS PivotTable  ORDER BY
-    CASE FieldName
+    CASE Particulars
         WHEN ''loan_nature'' THEN 1
         WHEN ''amount'' THEN 2
         WHEN ''validity'' THEN 3
@@ -1362,7 +1366,7 @@ RemarksHtml
 
             // TABLE 2: Normal query
             String sql2 = @"
-            SELECT id,	edoc_id,	edoc_refno,	booking_branch,	sanction_reference,	sanction_date
+            SELECT id,	edoc_id,	edoc_refno,	booking_branch,	sanction_reference,convert(varchar(100),	sanction_date,23) sanction_date
             FROM dbo.t_Sanction_Master
             WHERE edoc_id in (select sanction_id from  t_Drawdown_SanctionIDs  where drawdown_id=" + drawdown_id + @")";
 
@@ -1373,6 +1377,8 @@ RemarksHtml
             String sql3 = @"
             SELECT top 10 *
             FROM dbo.t_Group where mother_com_cus_code!=''
+
+
         ";
 
             result.Add("Group", GetTableData(con, sql3));
