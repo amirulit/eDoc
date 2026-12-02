@@ -942,7 +942,7 @@ $(document).ready(function () {
 
         //alert(f.name);
 
-        var doc_type = $('#ContentPlaceHolder1_select8').val()
+        var doc_type = $('#select8').val()
 
         var formData = new FormData();
 
@@ -1020,7 +1020,7 @@ $(document).ready(function () {
 
     function upload(f, i, edoc_id) {
 
-        var doc_type = $('#ContentPlaceHolder1_select8').val();
+        var doc_type = $('#select8').val();
 
         var formData = new FormData();
 
