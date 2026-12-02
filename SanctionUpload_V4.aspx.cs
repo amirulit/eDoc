@@ -626,6 +626,45 @@ public partial class SanctionUpload_V4 : System.Web.UI.Page
         String connectionString = ConfigurationManager.ConnectionStrings["dbConn"].ConnectionString;
 
 
+        Sql = @"
+
+
+IF EXISTS
+(
+    SELECT 1
+    FROM dbo.t_Sanction_Master
+    WHERE sanction_reference = @SanctionReference
+)
+BEGIN
+    SELECT 'DUPLICATE';
+    RETURN;
+END
+
+
+";
+
+        using (SqlConnection con = new SqlConnection(connectionString))
+        {
+            using (SqlCommand cmd = new SqlCommand(Sql, con))
+            {
+                cmd.Parameters.Add("@SanctionReference", SqlDbType.VarChar, 200).Value = request.SanctionReference.Trim();
+
+                con.Open();
+
+                string result = Convert.ToString(cmd.ExecuteScalar());
+
+                if (result == "DUPLICATE")
+                {
+                    return new SaveResult
+                    {
+                        Success = false,
+                        Message = "Sanction already uploaded."
+                    };
+                }
+            }
+        }
+
+
 
 
         Sql = @"
@@ -880,7 +919,7 @@ INSERT INTO [dbo].[t_Sanction_Master_Details]
             return new SaveResult
             {
                 Success = true,
-                Message = "Sanction saved successfully." + edoc_ref_no
+                Message = "Sanction uploaded successfully. Eodc Ref NO#:" + edoc_ref_no
             };
 
 

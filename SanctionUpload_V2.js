@@ -632,6 +632,10 @@ $(document).ready(function () {
                     clear();
 
                 } else {
+
+                    swal("Error!", result.Message, "error");
+
+
                     $("#lblMessage").text(result ? result.Message : "Unable to save.");
                 }
             },
@@ -792,12 +796,12 @@ $(document).ready(function () {
 
 
                     $("#ContentPlaceHolder1_select3").val("").trigger("change");
+
                     $("#select2").val("").trigger("change");
-                    $("#select1").val("").trigger("change");
 
+                    $("#select1").val("").trigger("change"); 
 
-                    //$('#modalUpdateform').modal('show');
-
+                    //$('#modalUpdateform').modal('show'); 
 
                     $("#btnUpload").css({ "display": "inline-block" });
 
@@ -810,8 +814,17 @@ $(document).ready(function () {
 
                     clear();
 
+
+
+
                 } else {
+
+                    //alert('duplicate');
+
+                    swal("Error!", result.Message, "error");
+
                     $("#lblMessage").text(result ? result.Message : "Unable to save.");
+
                 }
             },
 
