@@ -129,6 +129,12 @@ public partial class SanctionListing_V3 : System.Web.UI.Page
         public string sanction_segment { get; set; }
 
         public string booking_branch { get; set; }
+
+
+        public string sanction_date { get; set; }
+
+
+        
         
     }
 
@@ -242,12 +248,18 @@ public partial class SanctionListing_V3 : System.Web.UI.Page
                 ,s.loan_nature_edoc
                 ,[currency]
                 ,[amount]
-                ,convert(varchar(10),validity,23)validity
+                ,validity
+                --,convert(varchar(10),validity,23)validity
                 --,convert(date,validity)validity
 				,c.cus_type
 				,l.short_form
 	            ,(select top 1 sanction_segment from t_Sanction_Master m  where  s.edoc_id=m.edoc_id)sanction_segment
                 ,(select top 1 booking_branch from t_Sanction_Master m  where  s.edoc_id=m.edoc_id)booking_branch
+
+                ,(select top 1 convert(varchar(10),sanction_date,23) from t_Sanction_Master m  where  s.edoc_id=m.edoc_id)sanction_date
+
+                
+
         
         FROM 
             [dbo].[t_Sanction_Master_Details] s
@@ -299,7 +311,9 @@ public partial class SanctionListing_V3 : System.Web.UI.Page
                             short_form = GetString(dr, "short_form"),
                             sanction_segment = GetString(dr, "sanction_segment"),
 
-                            booking_branch = GetString(dr, "booking_branch")
+                            booking_branch = GetString(dr, "booking_branch"),
+
+                            sanction_date = GetString(dr, "sanction_date")
                             
 
                             
@@ -483,10 +497,13 @@ public partial class SanctionListing_V3 : System.Web.UI.Page
 
                         new SqlParameter("@limits",limits),
 
-                        new SqlParameter("@sanctionExpiries",sanctionExpiries),
+                        new SqlParameter("@sanction_expiries",sanctionExpiries),
 
                         new SqlParameter("@sanction_date",sanctionDates)
         
+
+
+
         
         
                     };

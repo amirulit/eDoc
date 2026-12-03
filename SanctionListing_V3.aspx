@@ -735,6 +735,9 @@
                             html += '<td>' + (item.sanction_segment == null ? '' : item.sanction_segment) + '</td>';
 
 
+                            html += '<td>' + (item.sanction_date == null ? '' : item.sanction_date) + '</td>';
+
+
 
                             html += '</tr>';
 
@@ -1018,10 +1021,7 @@
             $("#btnSave").on("click", function () {
 
 
-                var button = $(this);
-
-
-                button.prop("disabled", true);
+                
 
 
 
@@ -1053,6 +1053,17 @@
                     alert('Please select at least one security.');
                     return;
                 }
+
+
+
+
+                var button = $(this);
+
+
+                button.prop("disabled", true);
+
+
+
 
 
                 var tot_amt = 0.00;
@@ -1647,6 +1658,8 @@
                                 <th>Validity</th>
                                 <th>EDOC ID#</th>
                                 <th>Segment</th>
+
+                                <th>Date</th>
 
 
                             </tr>
