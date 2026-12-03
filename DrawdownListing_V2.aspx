@@ -782,7 +782,7 @@
 
                          alert(drawdownId);
 
-                         GenerateSSC(476);
+                         GenerateSSC(drawdownId);
 
 
                      });
@@ -792,7 +792,7 @@
 
                          $.ajax({
                              type: "POST",
-                             url: "SSCCreation.aspx/GenerateSSC",
+                             url: "SSCCreation.aspx/GenerateSSC_V2",
                              data: JSON.stringify({
                                  drawdownId: drawdownId
                              }),

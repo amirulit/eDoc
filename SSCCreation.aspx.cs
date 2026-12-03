@@ -24,7 +24,7 @@ public partial class SSCCreation : System.Web.UI.Page
         int drawdownId = Convert.ToInt32(476);
         //int sscNumber = GetNextSscNumber(); // your auto-generation logic
 
-        byte[] pdfBytes = SscPdfGenerator.GenerateUnconCentralizedSscPdf(drawdownId);
+        byte[] pdfBytes = SscPdfGenerator.Generate_Centralized_Uncon_SscPdf(drawdownId);
 
         Response.Clear();
         Response.ContentType = "application/pdf";
@@ -38,7 +38,7 @@ public partial class SSCCreation : System.Web.UI.Page
         int drawdownId = Convert.ToInt32(477);
         //int sscNumber = GetNextSscNumber(); // your auto-generation logic
 
-        byte[] pdfBytes = SscPdfGenerator.GenerateCondCentralizedSSCPdf(drawdownId);
+        byte[] pdfBytes = SscPdfGenerator.Generate_Centralized_Cond_SSCPdf(drawdownId);
 
         Response.Clear();
         Response.ContentType = "application/pdf";
@@ -53,7 +53,7 @@ public partial class SSCCreation : System.Web.UI.Page
         int drawdownId = Convert.ToInt32(476);
         //int sscNumber = GetNextSscNumber(); // your auto-generation logic
 
-        byte[] pdfBytes = SscPdfGenerator.GenerateUnconDeCentralizedSscPdf(drawdownId);
+        byte[] pdfBytes = SscPdfGenerator.Generate_Decentralized_Uncon_SscPdf(drawdownId);
 
         Response.Clear();
         Response.ContentType = "application/pdf";
@@ -67,7 +67,7 @@ public partial class SSCCreation : System.Web.UI.Page
         int drawdownId = Convert.ToInt32(477);
         //int sscNumber = GetNextSscNumber(); // your auto-generation logic
 
-        byte[] pdfBytes = SscPdfGenerator.GenerateCondDeCentralizedSSCPdf(drawdownId);
+        byte[] pdfBytes = SscPdfGenerator.Generate_Decentralized_Cond_SSCPdf(drawdownId);
 
         Response.Clear();
         Response.ContentType = "application/pdf";
@@ -81,7 +81,7 @@ public partial class SSCCreation : System.Web.UI.Page
     {
         int drawdownId = 476;
 
-        byte[] pdfBytes = SscPdfGenerator.GenerateUnconCentralizedSscPdf(drawdownId);
+        byte[] pdfBytes = SscPdfGenerator.Generate_Centralized_Uncon_SscPdf(drawdownId);
 
         // PDF storage location
         string folderPath = @"E:\eDoc_SSC";
@@ -116,7 +116,7 @@ public partial class SSCCreation : System.Web.UI.Page
         {
             // Generate PDF
             byte[] pdfBytes =
-                SscPdfGenerator.GenerateUnconCentralizedSscPdf(drawdownId);
+                SscPdfGenerator.Generate_Centralized_Uncon_SscPdf(drawdownId);
 
             // Storage location
             string folderPath = @"E:\eDoc_SSC";
@@ -148,14 +148,14 @@ public partial class SSCCreation : System.Web.UI.Page
 
 
     [WebMethod(EnableSession = true)]
-    public static string GenerateSSC(int drawdownId)
+    public static String GenerateSSC(int drawdownId)
     {
 
 
 
         try
         {
-            byte[] pdfBytes = SscPdfGenerator.GenerateUnconCentralizedSscPdf(drawdownId);
+            byte[] pdfBytes = SscPdfGenerator.Generate_Centralized_Uncon_SscPdf(drawdownId);
 
             string folderPath = @"E:\eDoc_SSC";
 
@@ -238,23 +238,24 @@ public partial class SSCCreation : System.Web.UI.Page
             {
                 if (conditional.Equals("Conditional", StringComparison.OrdinalIgnoreCase))
                 {
-                    pdfBytes = SscPdfGenerator.GenerateConditionalCentralizedSscPdf(drawdownId);
+                    pdfBytes = SscPdfGenerator.Generate_Centralized_Cond_SSCPdf(drawdownId);
                 }
                 else
                 {
-                    pdfBytes = SscPdfGenerator.GenerateUnconditionalCentralizedSscPdf(drawdownId);
+                    pdfBytes = SscPdfGenerator.Generate_Centralized_Uncon_SscPdf(drawdownId);
                 }
             }
             else if (mode.Equals("Decentralized", StringComparison.OrdinalIgnoreCase))
             {
                 if (conditional.Equals("Conditional", StringComparison.OrdinalIgnoreCase))
                 {
-                    pdfBytes = SscPdfGenerator.GenerateConditionalDecentralizedSscPdf(drawdownId);
+                    pdfBytes = SscPdfGenerator.Generate_Decentralized_Cond_SSCPdf(drawdownId);
                 }
                 else
                 {
-                    pdfBytes = SscPdfGenerator.GenerateUnconditionalDecentralizedSscPdf(drawdownId);
+                    pdfBytes = SscPdfGenerator.Generate_Decentralized_Uncon_SscPdf(drawdownId);
                 }
+
             }
             else
             {
@@ -264,38 +265,44 @@ public partial class SSCCreation : System.Web.UI.Page
 
 
             // 3. Save PDF
-            string folderPath = @"E:\eDoc_SSC";
+           String folderPath = @"E:\eDoc_SSC";
 
-            if (!Directory.Exists(folderPath))
-                Directory.CreateDirectory(folderPath);
+           if (!Directory.Exists(folderPath))
+           {
+               Directory.CreateDirectory(folderPath);
+           }
 
-            string fileName = "SSC_" + drawdownId + ".pdf";
-            string filePath = Path.Combine(folderPath, fileName);
+            String fileName = "SSC_" + drawdownId + ".pdf";
+            String filePath = Path.Combine(folderPath, fileName);
 
             File.WriteAllBytes(filePath, pdfBytes);
 
             // 4. Insert file information
-            string userName = HttpContext.Current.User.Identity.Name;
+            String userName = HttpContext.Current.User.Identity.Name;
 
-            int i = InsertSSCFile(
-                drawdownId,
-                fileName,
-                mode,
-                conditional,
-                userName
-            );
+            Int32 i = InsertSSCFile(
+                   drawdownId,
+                   fileName,
+                   mode,
+                   conditional,
+                   userName
+               );
 
             // 5. Return browser-accessible URL
-            string pdfUrl = VirtualPathUtility.ToAbsolute(
-                "~/ViewSSC.ashx?id=" + drawdownId
-            );
+            String pdfUrl = VirtualPathUtility.ToAbsolute("~/ViewSSC.ashx?id=" + drawdownId);
 
             return pdfUrl;
+
         }
+
+
         catch (Exception ex)
         {
             throw new Exception("PDF generation failed: " + ex.Message);
         }
+
+
+
     }
 
     public static int InsertSSCFile(

@@ -19,10 +19,10 @@ public class ViewSSC : IHttpHandler
         // TODO: Verify authenticated user's permission
         // to access this drawdownId.
 
-        string folderPath = @"E:\eDoc_SSC";
+        String folderPath = @"E:\eDoc_SSC";
 
-        string fileName = "SSC_" + drawdownId + ".pdf";
-        string filePath = Path.Combine(folderPath, fileName);
+        String fileName = "SSC_" + drawdownId + ".pdf";
+        String filePath = Path.Combine(folderPath, fileName);
 
         if (!File.Exists(filePath))
         {
@@ -32,9 +32,7 @@ public class ViewSSC : IHttpHandler
 
         context.Response.Clear();
         context.Response.ContentType = "application/pdf";
-        context.Response.AddHeader(
-            "Content-Disposition",
-            "inline; filename=" + fileName);
+        context.Response.AddHeader("Content-Disposition", "inline; filename=" + fileName);
 
         context.Response.TransmitFile(filePath);
         context.Response.Flush();
