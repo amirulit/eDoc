@@ -150,6 +150,9 @@ public partial class SSCCreation : System.Web.UI.Page
     [WebMethod(EnableSession = true)]
     public static string GenerateSSC(int drawdownId)
     {
+
+
+
         try
         {
             byte[] pdfBytes = SscPdfGenerator.GenerateUnconCentralizedSscPdf(drawdownId);
@@ -186,6 +189,112 @@ public partial class SSCCreation : System.Web.UI.Page
         {
             // Log exception
             throw new Exception("PDF generation failed." + ex.Message);
+        }
+    }
+
+
+
+
+
+
+    [WebMethod(EnableSession = true)]
+    public static string GenerateSSC_V2(int drawdownId)
+    {
+        try
+        {
+            string conditional = "";
+            string mode = "";
+
+            // 1. Get SSC type and mode from stored procedure
+            using (SqlConnection con = new SqlConnection(
+                ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString))
+            {
+                using (SqlCommand cmd = new SqlCommand("getSSC", con))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.Add("@drawdown_id", SqlDbType.Int).Value = drawdownId;
+
+                    con.Open();
+
+                    using (SqlDataReader dr = cmd.ExecuteReader())
+                    {
+                        if (dr.Read())
+                        {
+                            conditional = dr["typ"].ToString();
+                            mode = dr["mode"].ToString();
+                        }
+                        else
+                        {
+                            throw new Exception("SSC information not found.");
+                        }
+                    }
+                }
+            }
+
+            // 2. Call appropriate PDF generator
+            byte[] pdfBytes;
+
+            if (mode.Equals("Centralized", StringComparison.OrdinalIgnoreCase))
+            {
+                if (conditional.Equals("Conditional", StringComparison.OrdinalIgnoreCase))
+                {
+                    pdfBytes = SscPdfGenerator.GenerateConditionalCentralizedSscPdf(drawdownId);
+                }
+                else
+                {
+                    pdfBytes = SscPdfGenerator.GenerateUnconditionalCentralizedSscPdf(drawdownId);
+                }
+            }
+            else if (mode.Equals("Decentralized", StringComparison.OrdinalIgnoreCase))
+            {
+                if (conditional.Equals("Conditional", StringComparison.OrdinalIgnoreCase))
+                {
+                    pdfBytes = SscPdfGenerator.GenerateConditionalDecentralizedSscPdf(drawdownId);
+                }
+                else
+                {
+                    pdfBytes = SscPdfGenerator.GenerateUnconditionalDecentralizedSscPdf(drawdownId);
+                }
+            }
+            else
+            {
+                throw new Exception("Invalid SSC operation mode: " + mode);
+            }
+
+
+
+            // 3. Save PDF
+            string folderPath = @"E:\eDoc_SSC";
+
+            if (!Directory.Exists(folderPath))
+                Directory.CreateDirectory(folderPath);
+
+            string fileName = "SSC_" + drawdownId + ".pdf";
+            string filePath = Path.Combine(folderPath, fileName);
+
+            File.WriteAllBytes(filePath, pdfBytes);
+
+            // 4. Insert file information
+            string userName = HttpContext.Current.User.Identity.Name;
+
+            int i = InsertSSCFile(
+                drawdownId,
+                fileName,
+                mode,
+                conditional,
+                userName
+            );
+
+            // 5. Return browser-accessible URL
+            string pdfUrl = VirtualPathUtility.ToAbsolute(
+                "~/ViewSSC.ashx?id=" + drawdownId
+            );
+
+            return pdfUrl;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("PDF generation failed: " + ex.Message);
         }
     }
 
