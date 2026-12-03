@@ -1075,6 +1075,15 @@
 
 
 
+                var limits = [];
+                var sanctionExpiries = [];
+
+                
+                var sanctionDates = [];
+
+
+
+
 
                 //var targetTd = $('#tblSummary');
 
@@ -1118,15 +1127,26 @@
                     var sanction_segment = $row.find('td').eq(9).text().trim();
 
 
+                    var limit = $row.find('td').eq(6).text().trim();
+
+                    var expiry_date = $row.find('td').eq(7).text().trim();
+
+
+                    var sanction_date = $row.find('td').eq(10).text().trim();
+
 
 
                     // All selected row IDs
                     addUnique(rowIds, $row.attr("data-id"));
 
+
+                    addUnique(customerIds, cus_id);
+
+
                     addUnique(sanctionIds, sanction_id);
 
                     // Unique attribute values only
-                    addUnique(customerIds, cus_id);
+                    
                     addUnique(customerTypes, $row.attr("data-custype"));
                     addUnique(loanTypes, $row.attr("data-loantype"));
                     addUnique(securityTypes, $row.attr("data-securitytype"));
@@ -1136,6 +1156,15 @@
                     addUnique(branchCodes, $row.attr("data-branchcode"));
 
                     
+                    limits.push(limit);
+
+
+                    sanctionExpiries.push(expiry_date);
+
+
+                    sanctionDates.push(sanction_date);
+
+
 
                     var amt = $row.find('td').eq(6).text().trim();
 
@@ -1193,9 +1222,14 @@
                     loanTypes: loanTypes.join(","),
                     //securityTypes: v_sec
 
-                    securityTypes: v_chk_sec
+                    securityTypes: v_chk_sec,
 
 
+                    limits: limits.join(","),
+
+                    sanctionExpiries: sanctionExpiries.join(","),
+
+                    sanctionDates: sanctionDates.join(",")
 
 
                 };

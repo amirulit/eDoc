@@ -91,7 +91,13 @@ using System.Web;
                 //sigTable2.AddCell(uhCell2);
                 //doc.Add(sigTable2);
 
-                string sigFolder = HttpContext.Current.Server.MapPath("~/SOD_Signature");
+                //string sigFolder = HttpContext.Current.Server.MapPath("~/SOD_Signature");
+
+
+                String sigFolder = @"E:\eDoc_Signature";
+
+
+
                 //DataRow row = (data != null && data.BranchName.Length > 0);// ? data.Rows[0] : null;
 
                 //string docMgrId = Val(row, "DocManagerEmpId");
@@ -117,7 +123,7 @@ using System.Web;
 
                 sig.AddCell(SignCell("Document Manager", null, fSign, true));
                 sig.AddCell(EmptyCell());
-                sig.AddCell(SignCell("Unit Head", "Documentation & Custodian Unit", fSign, true));
+                sig.AddCell(SignCell("Unit Head", "Documentation Unit", fSign, true));
                 sig.AddCell(EmptyCell());
 
                 AddSpacerRow(sig, 4, 15f);
@@ -147,7 +153,10 @@ using System.Web;
         public static byte[] Generate_Centralized_Cond_SSCPdf(int drawdownId)
         {
             SSCData data = SscRepository.GetSscConditionalData(drawdownId);
-            if (data == null) throw new Exception("No record found for drawdown_id " + drawdownId);
+            if (data == null)
+            {
+                throw new Exception("No record found for drawdown_id " + drawdownId);
+            }
 
             using (var ms = new MemoryStream())
             {
@@ -246,7 +255,7 @@ using System.Web;
 
                 //var sigTable = new PdfPTable(2) { WidthPercentage = 100 };
                 //sigTable.AddCell(new PdfPCell(new Phrase("_______________________\nDocument Manager", fontLabel)) { Border = Rectangle.NO_BORDER });
-                //var uhCell = new PdfPCell(new Phrase("_______________________\nUnit Head\nDocumentation & Custodian Unit", fontLabel)) { Border = Rectangle.NO_BORDER, HorizontalAlignment = Element.ALIGN_RIGHT };
+                //var uhCell = new PdfPCell(new Phrase("_______________________\nUnit Head\nDocumentation Unit", fontLabel)) { Border = Rectangle.NO_BORDER, HorizontalAlignment = Element.ALIGN_RIGHT };
                 //sigTable.AddCell(uhCell);
                 //doc.Add(sigTable);
 
@@ -259,7 +268,12 @@ using System.Web;
                 //sigTable2.AddCell(uhCell2);
                 //doc.Add(sigTable2);
 
-                string sigFolder = HttpContext.Current.Server.MapPath("~/SOD_Signature");
+                //string sigFolder = HttpContext.Current.Server.MapPath("~/SOD_Signature");
+
+
+                String sigFolder = @"E:\eDoc_Signature";
+
+
                 //DataRow row = (data != null && data.BranchName.Length > 0);// ? data.Rows[0] : null;
 
                 //string docMgrId = Val(row, "DocManagerEmpId");
@@ -285,7 +299,7 @@ using System.Web;
 
                 sig.AddCell(SignCell("Document Manager", null, fSign, true));
                 sig.AddCell(EmptyCell());
-                sig.AddCell(SignCell("Unit Head", "Documentation & Custodian Unit", fSign, true));
+                sig.AddCell(SignCell("Unit Head", "Documentation Unit", fSign, true));
                 sig.AddCell(EmptyCell());
 
                 AddSpacerRow(sig, 4, 15f);
@@ -465,7 +479,7 @@ using System.Web;
 
                 //var sigTable = new PdfPTable(2) { WidthPercentage = 100 };
                 //sigTable.AddCell(new PdfPCell(new Phrase("_______________________\nDocument Manager", fontLabel)) { Border = Rectangle.NO_BORDER });
-                //var uhCell = new PdfPCell(new Phrase("_______________________\nUnit Head\nDocumentation & Custodian Unit", fontLabel)) { Border = Rectangle.NO_BORDER, HorizontalAlignment = Element.ALIGN_RIGHT };
+                //var uhCell = new PdfPCell(new Phrase("_______________________\nUnit Head\nDocumentation Unit", fontLabel)) { Border = Rectangle.NO_BORDER, HorizontalAlignment = Element.ALIGN_RIGHT };
                 //sigTable.AddCell(uhCell);
                 //doc.Add(sigTable);
 
@@ -479,7 +493,11 @@ using System.Web;
                 //doc.Add(sigTable2);
 
                 // ----- Signature blocks (2 x 2) with signature images -----
-                string sigFolder = HttpContext.Current.Server.MapPath("~/SOD_Signature");
+                //string sigFolder = HttpContext.Current.Server.MapPath("~/SOD_Signature");
+
+                String sigFolder = @"E:\eDoc_Signature";
+
+
                 //DataRow row = (data != null && data.BranchName.Length > 0);// ? data.Rows[0] : null;
 
                 //string docMgrId = Val(row, "DocManagerEmpId");
@@ -505,7 +523,7 @@ using System.Web;
 
                 sig.AddCell(SignCell("Document Manager", null, fSign, true));
                 sig.AddCell(EmptyCell());
-                sig.AddCell(SignCell("Unit Head", "Documentation & Custodian Unit", fSign, true));
+                sig.AddCell(SignCell("Unit Head", "Documentation Unit", fSign, true));
                 sig.AddCell(EmptyCell());
 
                 AddSpacerRow(sig, 4, 15f);
@@ -665,7 +683,7 @@ using System.Web;
                 //AddSpacerRow(sig, 4, 30f);
                 //sig.AddCell(SignCell("Document Manager", null, fSign, true));
                 //sig.AddCell(EmptyCell());
-                //sig.AddCell(SignCell("Unit Head", "Documentation & Custodian Unit", fSign, true));
+                //sig.AddCell(SignCell("Unit Head", "Documentation Unit", fSign, true));
                 //sig.AddCell(EmptyCell());
 
                 //AddSpacerRow(sig, 4, 45f);
@@ -677,7 +695,11 @@ using System.Web;
                 //doc.Add(sig);
 
                 // ----- Signature blocks (2 x 2) with signature images -----
-                string sigFolder = HttpContext.Current.Server.MapPath("~/SOD_Signature");
+                //string sigFolder = HttpContext.Current.Server.MapPath("~/SOD_Signature");
+
+                String sigFolder = @"E:\eDoc_Signature";
+
+
                 //DataRow row = (data != null && data.BranchName.Length > 0);// ? data.Rows[0] : null;
 
                 //string docMgrId = Val(row, "DocManagerEmpId");
@@ -703,7 +725,7 @@ using System.Web;
 
                 sig.AddCell(SignCell("Document Manager", null, fSign, true));
                 sig.AddCell(EmptyCell());
-                sig.AddCell(SignCell("Unit Head", "Documentation & Custodian Unit", fSign, true));
+                sig.AddCell(SignCell("Unit Head", "Documentation Unit", fSign, true));
                 sig.AddCell(EmptyCell());
 
                 AddSpacerRow(sig, 4, 15f);

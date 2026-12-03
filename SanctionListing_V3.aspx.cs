@@ -336,7 +336,18 @@ public partial class SanctionListing_V3 : System.Web.UI.Page
         String customerIds,
         String customerTypes,
         String loanTypes,
-        String securityTypes)
+        String securityTypes,
+
+
+        String limits,
+        String sanctionExpiries,
+
+           String sanctionDates
+        
+        
+        
+        
+        )
     {
         // Example:
         // rowIds         = "101,102,105"
@@ -432,7 +443,9 @@ public partial class SanctionListing_V3 : System.Web.UI.Page
                         //new SqlParameter("@cus_ids",Obj.cus_ids.ToString().Split(',')[0]), 
 
                         new SqlParameter("@sanction_ids",sanctionIds), 
+
                         new SqlParameter("@sanction_refno",sanctionRefNo), 
+
                         new SqlParameter("@edoc_refno",edocRefNo), 
 
 
@@ -466,11 +479,17 @@ public partial class SanctionListing_V3 : System.Web.UI.Page
 
                         new SqlParameter("@input_by_role",Role),
 
-                        new SqlParameter("@create_by",Inputter)
+                        new SqlParameter("@create_by",Inputter),
+
+                        new SqlParameter("@limits",limits),
+
+                        new SqlParameter("@sanctionExpiries",sanctionExpiries),
+
+                        new SqlParameter("@sanction_date",sanctionDates)
         
         
         
-        };
+                    };
 
 
             command.Parameters.AddRange(parameters);

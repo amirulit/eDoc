@@ -21,7 +21,7 @@ public partial class SSCCreation : System.Web.UI.Page
     }
     protected void btnDownload_Click(object sender, EventArgs e)
     {
-        int drawdownId = Convert.ToInt32(476);
+        int drawdownId = Convert.ToInt32(547);
         //int sscNumber = GetNextSscNumber(); // your auto-generation logic
 
         byte[] pdfBytes = SscPdfGenerator.Generate_Centralized_Uncon_SscPdf(drawdownId);
@@ -35,7 +35,7 @@ public partial class SSCCreation : System.Web.UI.Page
     }
     protected void btnDownloadCond_Click(object sender, EventArgs e)
     {
-        int drawdownId = Convert.ToInt32(477);
+        int drawdownId = Convert.ToInt32(547);
         //int sscNumber = GetNextSscNumber(); // your auto-generation logic
 
         byte[] pdfBytes = SscPdfGenerator.Generate_Centralized_Cond_SSCPdf(drawdownId);
@@ -50,7 +50,7 @@ public partial class SSCCreation : System.Web.UI.Page
 
     protected void btnDownloadUnConDeCenSSC_Click(object sender, EventArgs e)
     {
-        int drawdownId = Convert.ToInt32(476);
+        int drawdownId = Convert.ToInt32(547);
         //int sscNumber = GetNextSscNumber(); // your auto-generation logic
 
         byte[] pdfBytes = SscPdfGenerator.Generate_Decentralized_Uncon_SscPdf(drawdownId);
@@ -64,7 +64,7 @@ public partial class SSCCreation : System.Web.UI.Page
     }
     protected void btnDownloadConDeCenSSC_Click(object sender, EventArgs e)
     {
-        int drawdownId = Convert.ToInt32(477);
+        int drawdownId = Convert.ToInt32(547);
         //int sscNumber = GetNextSscNumber(); // your auto-generation logic
 
         byte[] pdfBytes = SscPdfGenerator.Generate_Decentralized_Cond_SSCPdf(drawdownId);
@@ -198,16 +198,15 @@ public partial class SSCCreation : System.Web.UI.Page
 
 
     [WebMethod(EnableSession = true)]
-    public static string GenerateSSC_V2(int drawdownId)
+    public static String GenerateSSC_V2(int drawdownId)
     {
         try
         {
-            string conditional = "";
-            string mode = "";
+            String conditional = "";
+            String mode = "";
 
             // 1. Get SSC type and mode from stored procedure
-            using (SqlConnection con = new SqlConnection(
-                ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString))
+            using (SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString))
             {
                 using (SqlCommand cmd = new SqlCommand("getSSC", con))
                 {
@@ -230,6 +229,9 @@ public partial class SSCCreation : System.Web.UI.Page
                     }
                 }
             }
+
+
+
 
             // 2. Call appropriate PDF generator
             byte[] pdfBytes;
@@ -265,12 +267,12 @@ public partial class SSCCreation : System.Web.UI.Page
 
 
             // 3. Save PDF
-           String folderPath = @"E:\eDoc_SSC";
+            String folderPath = @"E:\eDoc_SSC";
 
-           if (!Directory.Exists(folderPath))
-           {
-               Directory.CreateDirectory(folderPath);
-           }
+            if (!Directory.Exists(folderPath))
+            {
+                Directory.CreateDirectory(folderPath);
+            }
 
             String fileName = "SSC_" + drawdownId + ".pdf";
             String filePath = Path.Combine(folderPath, fileName);
@@ -300,9 +302,6 @@ public partial class SSCCreation : System.Web.UI.Page
         {
             throw new Exception("PDF generation failed: " + ex.Message);
         }
-
-
-
     }
 
     public static int InsertSSCFile(
