@@ -2011,9 +2011,10 @@
 
                          <%--  <%=Role %><%=status %>--%>
                             
-                        <%  if (((Role == 57 || Role == 61 || Role == 65) && (status == 10 || status == 13 || status == 30 || status == 51)) ||
+                        <%  if (((Role == 57 || Role == 61 || Role == 65) && (status == 10 || status == 13 || status == 30 || status == 33 || status == 51)) ||
 
                                 ((Role == 5 || Role == 7) && (status == 9 || status == 15 || status == 17 || status == 20 || status == 28 || status == 34 || status == 51)))
+                                
                             {
                             
                             
@@ -2046,7 +2047,12 @@
 
 
                             <%
-                            } %>
+                                
+                            }
+                            
+                            
+                            
+                             %>
 
                         <a href="#"  class="btn btn-primary btn-xs view" cus-id="<%=TableData.Rows[data]["cus_ids"]%>" cus-type="<%=TableData.Rows[data]["drawdown_id"]%>" auto-id="<%=TableData.Rows[data]["id"]%>"  edoc-id="<%=TableData.Rows[data]["drawdown_id"]%>" drawdown-id="<%=TableData.Rows[data]["dd_id"]%>">View</a>                                    
 

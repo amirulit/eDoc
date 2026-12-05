@@ -89,6 +89,12 @@ Upload Not Required
 
     public bool Forward_Button_Enabled { get; set; }
 
+
+    public bool Decline_Button_Enabled { get; set; }
+
+
+     
+
     public String DomainID { get; set; }
 
     public String CustomerName;
@@ -1104,14 +1110,14 @@ OTHER DOCUMENTS
             GridView4.DataSource = TableData_Securities;
             GridView4.DataBind();
 
-
-
             TableData_Drawdown_Info = Ds.Tables[22];
-
 
             Status = Convert.ToInt32(TableData_Drawdown_Info.Rows[0]["status"].ToString());
 
             Forward_Button_Enabled = Forward_Button_Enable(Role, Status);
+
+
+            Decline_Button_Enabled = Decline_Button_Enable(Role, Status);
 
 
 
@@ -1150,6 +1156,31 @@ OTHER DOCUMENTS
 
         return false;
     }
+
+
+    protected bool Decline_Button_Enable(Int32 Role, Int32 Status)
+    {
+        //if (Role == 7 && Status == 15)
+        //return true; 
+        if (Role == 7 && Status == 15)
+            return true;
+        if ((Role == 9) && Status == 19)
+            return true;
+        if (Role == 11 && Status == 19)
+            return true;
+
+        if ((Role == 57 || Role == 61 || Role == 65) && (Status == 22 || Status == 31 || Status == 33))
+            return true;
+
+        if ((Role == 59 || Role == 63 || Role == 67) && (Status == 30 || Status == 31))
+            return true;
+
+
+        return false;
+
+    }
+
+
     public class Obj
     {
 

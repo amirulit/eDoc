@@ -1289,7 +1289,10 @@
 
                             //if (message == "Data Saved") {
 
-                            swal("Success!", "Data Saved Successfully. Drawdown ID : " + dd_id, "success");
+                            //swal("Success!", "Data Saved Successfully. Drawdown ID : " + dd_id, "success");
+
+
+                            swal("Success!", "Checklist Created Successfully. Checklist ID : " + dd_id, "success");
 
 
                             //$("#btnUpload").css("display", "inline-block");

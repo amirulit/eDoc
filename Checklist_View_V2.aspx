@@ -1631,13 +1631,29 @@
         }
         %>--%>
 
-          <input type="button" value="Decline" id="btnDecline" class="btn btn-primary" /> 
+        <% if (Decline_Button_Enabled)
+           { %>
 
-        <% if (Role==59 || Role==63 || Role== 67) { %>
+           <input type="button" value="Decline" id="btnDecline" class="btn btn-primary" /> 
+
+        <%} %>
+      
+
+        <% if ((Role==59 || Role==63 || Role== 67)  && (Status==30  ||  Status==31 )) {
+                %>
+
+
+      
+
+
          <input type="button" value="Approve" id="btnApprove" class="btn btn-success" />
 
 
-        <%} %>
+        <%
+        }
+        
+        
+         %>
 
 
 

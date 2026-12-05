@@ -304,41 +304,12 @@ public partial class SSCCreation : System.Web.UI.Page
         }
     }
 
-
-
-    private static void UpdateSSCFile(
-    int drawdownId,
-    string fileName,
-    string mode,
-    string type,
-    string createBy)
-    {
-        using (SqlConnection con = new SqlConnection(
-            ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString))
-        {
-            using (SqlCommand cmd = new SqlCommand("SP_Update_SSC_File", con))
-            {
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                cmd.Parameters.Add("@DrawdownId", SqlDbType.Int).Value = drawdownId;
-                cmd.Parameters.Add("@FileName", SqlDbType.VarChar, 255).Value = fileName;
-                cmd.Parameters.Add("@Mode", SqlDbType.VarChar, 50).Value = mode;
-                cmd.Parameters.Add("@Type", SqlDbType.VarChar, 50).Value = type;
-                cmd.Parameters.Add("@CreateBy", SqlDbType.VarChar, 100).Value = createBy;
-
-                con.Open();
-                cmd.ExecuteNonQuery();
-            }
-        }
-    }
-
-
     public static Int32 InsertSSCFile(
-    Int32 drawdownId,
-    String fileName,
-    String sscMode,
-    String type,
-    String createBy)
+   Int32 drawdownId,
+   String fileName,
+   String sscMode,
+   String type,
+   String createBy)
     {
         String cs = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
 
@@ -368,4 +339,33 @@ public partial class SSCCreation : System.Web.UI.Page
             }
         }
     }
+
+    private static void UpdateSSCFile(
+    int drawdownId,
+    string fileName,
+    string mode,
+    string type,
+    string createBy)
+    {
+        using (SqlConnection con = new SqlConnection(
+            ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString))
+        {
+            using (SqlCommand cmd = new SqlCommand("SP_Update_SSC_File", con))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.Add("@DrawdownId", SqlDbType.Int).Value = drawdownId;
+                cmd.Parameters.Add("@FileName", SqlDbType.VarChar, 255).Value = fileName;
+                cmd.Parameters.Add("@Mode", SqlDbType.VarChar, 50).Value = mode;
+                cmd.Parameters.Add("@Type", SqlDbType.VarChar, 50).Value = type;
+                cmd.Parameters.Add("@CreateBy", SqlDbType.VarChar, 100).Value = createBy;
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+    }
+
+
+   
 }
