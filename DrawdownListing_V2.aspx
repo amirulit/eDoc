@@ -504,6 +504,8 @@
                              facilitiesHTML: facilitiesHTML,
                              remarksHTML: remarksHTML
 
+
+
                          };
 
                          console.log("Sending data:", requestData);
@@ -518,9 +520,7 @@
                              dataType: "json",
 
                              beforeSend: function () {
-                                 $("#btnSaveLLI_Complete")
-                                     .prop("disabled", true)
-                                     .text("Saving...");
+                                 $("#btnSaveLLI_Complete").prop("disabled", true).text("Saving...");
                              },
 
                              success: function (response) {
@@ -538,15 +538,13 @@
                              error: function (xhr, status, error) {
 
                                  console.log(xhr.responseText);
-                                 alert("Error saving data: " + error);
+                                 alert("Error geenrating LLI: " + error);
 
                              },
 
                              complete: function () {
 
-                                 $("#btnSaveLLI_Complete")
-                                     .prop("disabled", false)
-                                     .text("Save");
+                                 $("#btnSaveLLI_Complete").prop("disabled", false).text("Save");
 
                              }
                          });

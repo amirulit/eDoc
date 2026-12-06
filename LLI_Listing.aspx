@@ -3,6 +3,13 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="Server">
 
+
+        
+    <script src="sweet_alert.js" type="text/javascript"></script>
+    <link href="sweet_alert.css" rel="stylesheet" type="text/css" />
+
+
+
     <style type="text/css">
 
 
@@ -59,6 +66,89 @@
 
     </style>
     
+
+
+
+
+    <script type="text/javascript">
+
+
+        $(document).on('click', '#btnLLI_Auth, #btnLLI_Review, #btnLLI_Approve', function () {
+
+            var drawdownId = parseInt($('#lblIDLLI').text());
+            var status = parseInt($(this).attr('data-status'));
+
+            var status_text = "";
+
+            if (status == 2)
+                status_text = "Authorized";
+
+            if (status == 3)
+                status_text = "Reviewed";
+
+            if (status == 4)
+                status_text = "Approved";
+
+            var buttonText = $(this).text().trim();
+
+            if (!drawdownId || !status) {
+                swal("Error!", "Invalid Drawdown ID or Status.", "error");
+                return;
+            }
+            /*
+            swal({
+                title: "Are you sure?",
+                text: "Do you want to " + buttonText + "?",
+                icon: "warning",
+                buttons: true,
+                dangerMode: false
+            }).then(function (confirm) {
+            
+
+                if (confirm) {
+                */
+
+            $.ajax({
+                type: "POST",
+                url: "LLI_Listing.aspx/ProcessLLI",
+                data: JSON.stringify({
+                    drawdownId: drawdownId,
+                    status: status
+                }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+
+                success: function (response) {
+
+                    if (response.d.Success) {
+
+                        //swal("Success!", response.d.Message, "success");
+
+                        alert("LLI #" + drawdownId + " " + status_text + " Successfully");
+
+                        //$(this).hide();
+
+                        location.reload();
+                    }
+                    else {
+                        swal("Error!", response.d.Message, "error");
+                    }
+                },
+
+                error: function (xhr) {
+                    swal("Error!", "Unable to process LLI.", "error");
+                }
+            });
+            //}
+            //});
+
+        });
+
+
+    </script>
+
+
+
  
     <script type="text/javascript">
 
@@ -67,7 +157,33 @@
 
         $(document).on("click", ".view", function () {
 
-            var drawdownid = $(this).attr("data-drawdownid");
+            var drawdownid = $(this).attr("data-drawdownid"); 
+
+            var status = $(this).attr("data-status");
+
+            //alert(status);
+
+            //var status = parseInt($('#lblStatusLLI').text());
+
+            $('#btnLLI_Auth, #btnLLI_Review, #btnLLI_Approve').hide();
+
+            if (status == 1) {
+                $('#btnLLI_Auth').show();
+            }
+            else if (status == 2) {
+                $('#btnLLI_Review').show();
+            }
+            else if (status == 3) {
+                $('#btnLLI_Approve').show();
+            }
+
+
+            $("#lblIDLLI").text(drawdownid);
+
+            //alert(drawdownid + '-' + status);
+
+            //return false;
+
 
             $.ajax({
 
@@ -921,8 +1037,8 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
 
-            <div class="modal-header">
-                <h5 class="modal-title">Saved Drawdown Information</h5>
+            <div class="modal-header bg-primary ">
+                <h5 class="modal-title">LLI Information</h5>
                 <button type="button" class="close" data-dismiss="modal">
                     <span>&times;</span>
                 </button>
@@ -931,7 +1047,7 @@
             <div class="modal-body">
 
 
-               
+          Checklist ID # <span id="lblIDLLI" class="badge badge-success"></span>
 
 
 
@@ -952,13 +1068,41 @@
 
             </div>
 
-            <div class="modal-footer">
-                <button type="button"
-                        class="btn btn-secondary"
-                        data-dismiss="modal">
-                    Close
-                </button>
-            </div>
+          
+ <div class="modal-footer" style="background:#f4f4f4; text-align:center;">
+
+
+     <% if (Role ==59 ||Role ==63 ||Role ==67 ) {%>
+
+    <button type="button" class="btn btn-success btn-sm"   data-status="2" id ="btnLLI_Auth">
+        <i class="fa fa-save"></i>Authorize LLI
+    </button>
+
+
+     <%
+     }
+        %>
+
+        <% if (Role ==81) {%>
+     <button type="button" class="btn btn-success btn-sm" data-status="3" id="btnLLI_Review">
+        <i class="fa fa-save"></i>Review LLI
+    </button>
+
+       <%
+     }
+        %>
+        <% if (Role ==83 ) {%>
+     <button type="button" class="btn btn-success btn-sm" data-status="4" id="btnLLI_Approve">
+        <i class="fa fa-save"></i>Approve LLI
+    </button>
+         <%
+         }
+        %>
+    <button type="button" class="btn btn-danger btn-sm" data-dismiss="modal">
+        <i class="fa fa-times"></i> Close
+    </button>
+
+</div>
 
         </div>
     </div>
@@ -1156,8 +1300,10 @@
                                 <th>Role</th>
                                 <th>Branch Code</th>
                                 <th>Branch Name</th>
-                                <th>Status</th>
+                                    
                                     -->
+
+                                <th>Status</th>
                             	<th>Action</th>
                                 </tr>
                         	</thead>
@@ -1182,16 +1328,28 @@
     <td class="emp-id">
         <%=TableData.Rows[data]["id"]%>
     </td>
+       
 
     <td class="emp-code">
         <%=TableData.Rows[data]["DrawdownId"]%>
     </td> 
+
+
+          <td class="emp-code">
+        <%=TableData.Rows[data]["Status2"]%>
+    </td> 
+
+
+
     <td>
-        <button type="button" data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>"class="btn btn-success btn-xs view">View</button>
+
+
+        <button type="button" data-status="<%=TableData.Rows[data]["Status"] %>"  data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>" class="btn btn-success btn-xs view">View</button>
 
         <button type="button" data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>"class="btn btn-success btn-xs Pdf">Pdf</button>
 
         <button type="button" data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>"class="btn btn-success btn-xs ssc">View(SSC)</button>
+
 
     </td>
 

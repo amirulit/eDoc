@@ -8,13 +8,20 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Configuration;
 using System.Web.Services;
+using System.Web.Script.Services;
 
 public partial class LLI_Listing : System.Web.UI.Page
 {
     public DataTable TableData;
 
+
+    public Int32 Role { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
+
+        Role = Convert.ToInt32(Session["Role"].ToString());
+
+
         TableData = Listing();
     }
 
@@ -286,5 +293,55 @@ public partial class LLI_Listing : System.Web.UI.Page
         }
         return ds.Tables[0];
 
+    }
+
+
+    [WebMethod(EnableSession = true)]
+    [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+    public static Object ProcessLLI(int drawdownId, int status)
+    {
+        try
+        {
+            String user = HttpContext.Current.Session["DomainID"] != null ? HttpContext.Current.Session["DomainID"].ToString() : "";
+
+            if (string.IsNullOrEmpty(user))
+            {
+                return new
+                {
+                    Success = false,
+                    Message = "Session expired. Please login again."
+                };
+            }
+
+            using (SqlConnection con = new SqlConnection(
+                ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString))
+            {
+                using (SqlCommand cmd = new SqlCommand("usp_LLI_Process", con))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    cmd.Parameters.Add("@DrawdownId", SqlDbType.Int).Value = drawdownId;
+                    cmd.Parameters.Add("@Status", SqlDbType.Int).Value = status;
+                    cmd.Parameters.Add("@By", SqlDbType.VarChar, 500).Value = user;
+
+                    con.Open();
+                    cmd.ExecuteNonQuery();
+                }
+            }
+
+            return new
+            {
+                Success = true,
+                Message = "LLI processed successfully."
+            };
+        }
+        catch (Exception ex)
+        {
+            return new
+            {
+                Success = false,
+                Message = ex.Message
+            };
+        }
     }
 }

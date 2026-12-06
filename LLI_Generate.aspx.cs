@@ -143,6 +143,11 @@ public partial class LLI_Generate : System.Web.UI.Page
     [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
     public static object SaveLLIComplete_V2(LLIRequest request)
     {
+
+
+        String Inputter = HttpContext.Current.Session["DomainID"].ToString();
+
+
         try
         {
             if (request == null || request.master == null)
@@ -177,7 +182,10 @@ public partial class LLI_Generate : System.Web.UI.Page
             {
                 con.Open();
 
-                string query = @"
+                String query = @"
+
+                delete t_LLI_Submissions where DrawdownId=@DrawdownId
+
                 INSERT INTO t_LLI_Submissions
                 (
                     DrawdownId,    
@@ -187,22 +195,32 @@ public partial class LLI_Generate : System.Web.UI.Page
                     MasterHTML,
                     FacilitiesHTML,
                     RemarksHTML,
-                    CreatedAt
+                    CreatedAt,
+                    CreatedBy,
+                    Status
                 )
+
                 VALUES
                 (
                     @DrawdownId,
                     @MasterJson,
                     @FacilitiesJson,
                     @RemarksJson,
- @MasterHTML,
+                    @MasterHTML,
                     @FacilitiesHTML,
                     @RemarksHTML,
-                    GETDATE()
+                    GETDATE(),
+                    @CreatedBy,
+                    1
                 );
 
                 SELECT CAST(SCOPE_IDENTITY() AS INT);
-            ";
+
+                update t_Drawdown_V2  set status=42 where drawdown_id=" + drawdown_id + @"
+
+
+
+";
 
                 using (SqlCommand cmd = new SqlCommand(query, con))
                 {
@@ -215,15 +233,18 @@ public partial class LLI_Generate : System.Web.UI.Page
                     cmd.Parameters.Add("@MasterHTML", SqlDbType.NVarChar, -1).Value = masterHTML;
                     cmd.Parameters.Add("@FacilitiesHTML", SqlDbType.NVarChar, -1).Value = facilitiesHTML;
                     cmd.Parameters.Add("@RemarksHTML", SqlDbType.NVarChar, -1).Value = remarksHTML;
+                    cmd.Parameters.Add("@CreatedBy", SqlDbType.NVarChar, -1).Value = Inputter;
 
                     int savedId = Convert.ToInt32(cmd.ExecuteScalar());
 
                     return new
                     {
                         Success = true,
-                        Message = "Data saved successfully.",
+                        Message = "LLI generated successfully.",
                         Id = savedId
                     };
+
+
                 }
             }
         }
@@ -233,7 +254,7 @@ public partial class LLI_Generate : System.Web.UI.Page
             return new
             {
                 Success = false,
-                Message = "Unable to save data."
+                Message = "Unable to generate LLI:" + ex.Message
             };
         }
     }
@@ -246,25 +267,26 @@ public partial class LLI_Generate : System.Web.UI.Page
     {
         try
         {
-            string connectionString =
-                ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+            String connectionString = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
 
             using (SqlConnection con = new SqlConnection(connectionString))
             {
                 con.Open();
 
-                string query = @"
-                SELECT DrawdownId,
+                String query = @"
+
+                SELECT 
+                    DrawdownId,
                     MasterJson,
                     FacilitiesJson,
                     RemarksJson,
-MasterHtml,
-FacilitiesHtml,
-RemarksHtml
-
-
-                FROM t_LLI_Submissions
-                WHERE DrawdownId = @DrawdownId
+                    MasterHtml,
+                    FacilitiesHtml,
+                    RemarksHtml
+                FROM 
+                    t_LLI_Submissions
+                WHERE 
+                    DrawdownId = @DrawdownId
             ";
 
                 using (SqlCommand cmd = new SqlCommand(query, con))
@@ -1391,8 +1413,11 @@ RemarksHtml
 
             // TABLE 3: Normal query
             String sql3 = @"
-            SELECT top 10 *
-            FROM dbo.t_Group where mother_com_cus_code!=''
+            --SELECT top 10 *
+            --FROM dbo.t_Group where mother_com_cus_code!=''
+
+
+            select  [drawdown_id] checklist_id, cus_ids, cus_names from [dbo].[v_drawdown_cus_details] where drawdown_id=" + drawdown_id + @"
 
 
         ";
