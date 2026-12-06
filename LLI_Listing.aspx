@@ -12,20 +12,32 @@
 
     <style type="text/css">
 
+ 
 
-        .assign-panel {
-    width: 300px;
-    padding: 10px;
-    background: #f4f6f9;
-    border: 1px solid #ddd;
-    border-radius: 4px;
+
+.assign-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.assign-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 5px;
+    width: 340px;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.20);
+    z-index: 99999;
 }
 
 .ddlLimitManager {
     width: 100%;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
 }
-
 
 
         .updated-row {
@@ -150,7 +162,9 @@
 
             html += '</div>';
 
-            btn.after(html);
+            //btn.after(html);
+
+            btn.closest('.assign-wrapper').append(html);
 
         });
 
@@ -1553,8 +1567,10 @@
 
         <% if (Role==83){ %>
 
-        <button type="button"  data-id="<%=TableData.Rows[data]["Id"] %>" data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>" class="btn btn-warning btn-xs assign">Assign Limit Manager</button>
+        <div class="assign-wrapper">
 
+        <button type="button"  data-id="<%=TableData.Rows[data]["Id"] %>" data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>" class="btn btn-warning btn-xs assign">Assign Limit Manager</button>
+</div>
         <%
         }
          %>

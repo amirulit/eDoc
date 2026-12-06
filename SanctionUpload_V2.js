@@ -286,6 +286,15 @@ function renderTable() {
         $("<td>").text(loan.Validity).appendTo(tr);
         $("<td>").text(loan.ProposalType).appendTo(tr);
 
+
+        var checkbox = $("<input>", {
+            type: "checkbox",
+            class: "loan-checkbox",
+            value: index
+        });
+
+        $("<td>").append(checkbox).appendTo(tr);
+
         var removeButton = $("<button>", {
             type: "button",
             class: "btn btn-danger btn-sm",

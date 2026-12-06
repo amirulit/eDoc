@@ -27,6 +27,9 @@ delete   t_Drawdown_Officers
 delete   t_Drawdown_Document_Master
 
 
+
+
+
 select status,* from t_Drawdown_V2 order by 1 asc
 
 delete t_Drawdown_V2  where id=3
@@ -75,6 +78,13 @@ truncate table t_Drawdown_CusTypes
 truncate table t_Drawdown_LoanTypes
 
 truncate table t_Drawdown_SecTypes
+
+
+truncate table  t_LLI_Submissions
+
+truncate table  t_SSC_Files
+
+
 
 select * from t_Drawdown_V2
 

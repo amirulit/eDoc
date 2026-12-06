@@ -271,6 +271,13 @@ Upload Not Required
                 String name = Convert.ToString(row["name"]);
                 String required = Convert.ToString(row["required"]);
                 String status = Convert.ToString(row["status"]);
+
+                if (required == "N")
+                    status = "N/A";
+
+                if (status == "Part")
+                    status = "Not Obtained";
+
                 String reason = Convert.ToString(row["reason"]);
                 String remarks = Convert.ToString(row["remarks"]);
 
@@ -278,7 +285,7 @@ Upload Not Required
                 String primary_key = Convert.ToString(row["primary_key"]);
 
 
-                 String file_name = Convert.ToString(row["file_name"]);
+                String file_name = Convert.ToString(row["file_name"]);
 
                 sb.AppendLine("<tr>");
 
@@ -1141,7 +1148,7 @@ OTHER DOCUMENTS
     {
         //if (Role == 7 && Status == 15)
         //return true; 
-        if (Role == 7)
+        if (Role == 7 && Status == 15)
             return true;
         if (Role == 9 && Status == 19)
             return true;
@@ -1153,9 +1160,7 @@ OTHER DOCUMENTS
 
 
         return false;
-
     }
-
 
     protected bool Decline_Button_Enable(Int32 Role, Int32 Status)
     {
@@ -1168,7 +1173,7 @@ OTHER DOCUMENTS
         if (Role == 11 && Status == 19)
             return true;
 
-        if ((Role == 57 || Role == 61 || Role == 65) && (Status == 22 || Status == 31 || Status == 33))
+        if ((Role == 57 || Role == 61 || Role == 65) && (Status == 22 ||   Status == 33))
             return true;
 
         if ((Role == 59 || Role == 63 || Role == 67) && (Status == 30 || Status == 31))

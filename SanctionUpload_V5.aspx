@@ -1156,6 +1156,7 @@ label {
             <th>Amount</th>
             <th>Validity</th>
             <th>Proposal Type</th>
+              <th>Parent Limit</th>
             <th>Action</th>
         </tr>
     </thead>

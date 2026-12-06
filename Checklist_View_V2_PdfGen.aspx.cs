@@ -491,16 +491,16 @@ font-family:Cambria
                 String required = Convert.ToString(row["required"]);
 
 
-                if (required == "Y")
-                {
-                    required = "Yes";
-                }
-                else
-                {
-                    required = "No";
-                }
+                
 
-                String status = Convert.ToString(row["status"]); 
+                String status = Convert.ToString(row["status"]);
+
+
+                if (required == "N")
+                    status = "N/A";
+
+                if (status == "Part")
+                    status = "Not Obtained";
 
                 String documents = Convert.ToString(row["file_name"]);
 

@@ -70,7 +70,7 @@
 
                             alert("Checklist Approved Successfully!");
 
-                            //location.reload();
+                            location.reload();
 
                         }
                         else {
@@ -159,7 +159,7 @@
                             $("#modalUpdateform").modal("hide");
 
                             // Do whatever you want after save
-                            // location.reload();
+                           location.reload();
                         }
                         else {
                             alert(msg);
@@ -285,7 +285,7 @@
 
                         if (msg === "Data Saved") {
 
-                            alert("Forwarded saved successfully.");
+                            alert("Forwarded successfully.");
 
                             // Close modal if required
 
@@ -294,6 +294,8 @@
                             // Do whatever you want after save
                             // location.reload();
 
+
+                            location.reload();
 
 
                         }

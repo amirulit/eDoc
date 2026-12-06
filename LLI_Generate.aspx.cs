@@ -411,6 +411,10 @@ public partial class LLI_Generate : System.Web.UI.Page
             StringBuilder html = new StringBuilder();
 
             html.Append(@"
+
+
+
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -730,7 +734,9 @@ virtually confirmed by CAD.
     </div>
 
     <div class='signature-line'>
-        Document Manager
+ Document Manager
+</br>&nbsp;
+        
     </div>
 
 </td>
@@ -761,8 +767,9 @@ virtually confirmed by CAD.
         <img src='" + limitManagerUrl + @"' />
     </div>
 
-    <div class='signature-line'>
-        Limit Manager
+    <div class='signature-line'>Limit Manager
+</br>
+   &nbsp;
     </div>
 
 </td>
