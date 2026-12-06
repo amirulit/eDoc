@@ -68,7 +68,7 @@
 
                         if (response.d == "success") {
 
-                            alert("Drawdown Approved Successfully!");
+                            alert("Checklist Approved Successfully!");
 
                             //location.reload();
 

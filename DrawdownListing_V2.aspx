@@ -1911,7 +1911,7 @@
         	<div class="col-md-12">
             	<div class="box">
                 	<div class="box-header">
-                  		<h3 class="box-title">Drawdown Listing </h3>
+                  		<h3 class="box-title">Checklist Listing </h3>
                 	</div><!-- /.box-header -->
                 	<div class="box-body table-responsive"  >
                      <asp:Label ID="lblMsg" runat="server" Text=""></asp:Label>
@@ -1919,12 +1919,14 @@
                     		<thead>
                             <tr>
                         		<th>ID</th>
-                                <th>Drawdown ID</th>
-                                <th>Customer Type</th>
+                                <th>Checklist ID</th>
+                             
                             	<th>Customer ID</th>
                             	<th>Customer Name</th>
-                                <th>Loan Natures</th>
-                                <th>Branch Code</th>
+                             
+                                <th>Branch</th>
+                                     <th>Refernce</th>
+                                     <th>Segment</th>
                                    <th>Loan Amount</th>
                                    <%--   <th>Expiry Date</th>--%>
                                        <th>Status</th>
@@ -1959,12 +1961,16 @@
 
                         <td><%=TableData.Rows[data]["id"]%></td>
                         <td><%=TableData.Rows[data]["dd_id"]%></td>
-                        <td><%=TableData.Rows[data]["cus_types"]%></td>
-                        <td><%=TableData.Rows[data]["cus_ids"]%></td>
+                   
+                        <td><%=TableData.Rows[data]["cus_ids2"]%></td>
                         <td><%=TableData.Rows[data]["cus_names"]%></td>
                           
-                        <td><%=TableData.Rows[data]["loan_natures"]%></td>
-                        <td><%=TableData.Rows[data]["branch_code"]%></td>
+                       
+                        <td><%=TableData.Rows[data]["branch_name"]%></td>
+
+      <td><%=TableData.Rows[data]["sanction_refno"]%></td>
+      <td><%=TableData.Rows[data]["sanction_segment"]%></td>
+
                         <td><%=TableData.Rows[data]["loan_amount"]%></td>
                      <%--   <td><%=TableData.Rows[data]["exp_date_2"]%></td>--%>
 

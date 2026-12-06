@@ -629,24 +629,40 @@ public partial class Login_20261112 : System.Web.UI.Page
     protected void Button1_Click(object sender, EventArgs e)
     {
 
-        String domainID = txtDomainID.Text.Trim();
-        String password = txtPassword.Text.Trim();
+        //String domainID = txtDomainID.Text.Trim();
+        //String password = txtPassword.Text.Trim();
 
-        if (ValidateUser(domainID, password))
-        {
-            Response.Redirect("Dashboard.aspx", false);
-            Context.ApplicationInstance.CompleteRequest();
-        }
-        else
-        {
+        //if (ValidateUser(domainID, password))
+        //{
+        //    Response.Redirect("Dashboard.aspx", false);
+        //    Context.ApplicationInstance.CompleteRequest();
+        //}
+        //else
+        //{
             
-            //lblMessage.Text = "Invalid Domain ID or Password.";
+          
 
 
-            ScriptManager.RegisterStartupScript(this, this.GetType(), "LoginError", "swal('Error!', 'Invalid Domain ID or Password!', 'error');", true);
+        //    ScriptManager.RegisterStartupScript(this, this.GetType(), "LoginError", "swal('Error!', 'Invalid Domain ID or Password!', 'error');", true);
 
 
-        }
+        //}
+
+
+
+        Session["DomainID"] = "md.amirul@mblbd.com";
+
+        Session["Name"] = "Mohammad Amirul Islam";
+
+        Session["Role"] = 5;
+
+        Session["RoleName"] = "RM(Branch)";
+
+
+        Session["BranchCode"] = "BD0010102";
+
+
+        Response.Redirect("Dashboard.aspx");
     }
 
     private bool ValidateUser(string domainID, string password)

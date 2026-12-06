@@ -1141,7 +1141,7 @@ OTHER DOCUMENTS
     {
         //if (Role == 7 && Status == 15)
         //return true; 
-        if (Role == 5 || Role == 7)
+        if (Role == 7)
             return true;
         if (Role == 9 && Status == 19)
             return true;
@@ -1152,9 +1152,8 @@ OTHER DOCUMENTS
             return true;
 
 
-
-
         return false;
+
     }
 
 

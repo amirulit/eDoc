@@ -27,7 +27,8 @@ delete   t_Drawdown_Officers
 delete   t_Drawdown_Document_Master
 
 
-select * from t_Drawdown_V2 order by 1 asc
+select status,* from t_Drawdown_V2 order by 1 asc
+
 delete t_Drawdown_V2  where id=3
 
 select * from t_Drawdown_Officers order by 1 asc 
