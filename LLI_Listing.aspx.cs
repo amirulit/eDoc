@@ -406,6 +406,104 @@ public partial class LLI_Listing : System.Web.UI.Page
 
 
 
+
+
+    [WebMethod(EnableSession = true)]
+    [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+    public static object AssignLimitManager(
+        int id,
+        int drawdownId,
+        string employeeID)
+    {
+        try
+        {
+            string user = Convert.ToString(
+                HttpContext.Current.Session["DomainID"]);
+
+            if (string.IsNullOrEmpty(user))
+            {
+                return new
+                {
+                    Success = false,
+                    Message = "Session expired. Please login again."
+                };
+            }
+
+            // Validate employee
+            string[] allowedEmployees =
+        {
+            "20010416002",
+            "20211228049",
+            "20250407023"
+        };
+
+            if (Array.IndexOf(allowedEmployees, employeeID) < 0)
+            {
+                return new
+                {
+                    Success = false,
+                    Message = "Invalid Limit Manager."
+                };
+            }
+
+            using (SqlConnection con = new SqlConnection(
+                ConfigurationManager.ConnectionStrings[
+                    "dbconn"].ConnectionString))
+            {
+                using (SqlCommand cmd = new SqlCommand(@"
+                UPDATE dbo.t_LLI_Submissions
+                SET
+                    LimitManager = @DomainID
+                    --,AssignBy = @AssignBy,
+                    --AssignDate = GETDATE()
+                WHERE Id = @Id
+                AND DrawdownId = @DrawdownId
+            ", con))
+                {
+                    cmd.Parameters.Add("@DomainID",
+                        SqlDbType.VarChar, 20).Value = employeeID;
+
+                    cmd.Parameters.Add("@AssignBy",
+                        SqlDbType.VarChar, 100).Value = user;
+
+                    cmd.Parameters.Add("@Id",
+                        SqlDbType.Int).Value = id;
+
+                    cmd.Parameters.Add("@DrawdownId",
+                        SqlDbType.Int).Value = drawdownId;
+
+                    con.Open();
+
+                    int rows = cmd.ExecuteNonQuery();
+
+                    if (rows == 0)
+                    {
+                        return new
+                        {
+                            Success = false,
+                            Message = "Limit record not found."
+                        };
+                    }
+                }
+            }
+
+            return new
+            {
+                Success = true,
+                Message = "Limit Manager assigned successfully."
+            };
+        }
+        catch (Exception ex)
+        {
+            return new
+            {
+                Success = false,
+                Message = ex.Message
+            };
+        }
+    }
+
+
     public static byte[] GenerateSanctionPrimerPdf(int drawdownid)
     {
         String masterJson = "";

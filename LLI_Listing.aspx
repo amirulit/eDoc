@@ -11,6 +11,23 @@
 
 
     <style type="text/css">
+
+
+        .assign-panel {
+    width: 300px;
+    padding: 10px;
+    background: #f4f6f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.ddlLimitManager {
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+
+
         .updated-row {
             background-color: #d4edda !important;
             transition: background-color 0.3s ease;
@@ -63,7 +80,168 @@
         }
     </style>
 
+     <script type="text/javascript" language="javascript" >
 
+
+
+        var limitManagers = [
+            {
+                Name: "MD. RAIHAN REZA CHOWDHURY",
+                Designation: "PO",
+                EmployeeID: "20010416002",
+                Unit: "Limit Manager-Limit Unit"
+            },
+            {
+                Name: "MANIK GHOSH",
+                Designation: "EO",
+                EmployeeID: "20211228049",
+                Unit: "Limit Manager-Limit Unit"
+            },
+            {
+                Name: "MD. JAWWAD BIN ZAHIR",
+                Designation: "EO",
+                EmployeeID: "20250407023",
+                Unit: "Limit Manager-Limit Unit"
+            }
+        ];
+
+        // Show dropdown
+        $(document).on('click', '.assign', function () {
+
+            var btn = $(this);
+
+            var id = btn.data('id');
+            var drawdownId = btn.data('drawdownid');
+
+            // Avoid duplicate dropdown
+            if (btn.next('.assign-panel').length > 0) {
+                btn.next('.assign-panel').remove();
+                return;
+            }
+
+            $('.assign-panel').remove();
+
+            var html = '<div class="assign-panel" style="margin-top:10px;">';
+
+            html += '<select class="form-control input-sm ddlLimitManager">';
+
+            html += '<option value="">-- Select Limit Manager --</option>';
+
+            $.each(limitManagers, function (i, item) {
+
+                html += '<option value="' + item.EmployeeID + '">' +
+                    item.Name + ' (' + item.Designation + ') - ' +
+                    item.EmployeeID +
+                    '</option>';
+
+            });
+
+            html += '</select>';
+
+            html += '<button type="button" class="btn btn-success btn-xs btnConfirmAssign" ' +
+                'style="margin-top:5px;" ' +
+                'data-id="' + id + '" ' +
+                'data-drawdownid="' + drawdownId + '">' +
+                '<i class="fa fa-check"></i> Assign' +
+                '</button> ';
+
+            html += '<button type="button" class="btn btn-default btn-xs btnCancelAssign" ' +
+                'style="margin-top:5px;">Cancel</button>';
+
+            html += '</div>';
+
+            btn.after(html);
+
+        });
+
+
+        // Cancel dropdown
+        $(document).on('click', '.btnCancelAssign', function () {
+
+            $(this).closest('.assign-panel').remove();
+
+        });
+
+
+
+        $(document).on('click', '.btnConfirmAssign', function () {
+
+            var btn = $(this);
+
+            var id = btn.data('id');
+            var drawdownId = btn.data('drawdownid');
+
+            var employeeID = btn.closest('.assign-panel')
+                .find('.ddlLimitManager').val();
+
+            if (!employeeID) {
+                swal("Warning!", "Please select a Limit Manager.", "warning");
+                return;
+            }
+
+            /*
+            swal({
+                title: "Are you sure?",
+                text: "Do you want to assign this Limit Manager?",
+                icon: "warning",
+                buttons: true
+            }).then(function (confirm) {
+
+                if (!confirm) return;
+                */
+            $.ajax({
+
+                type: "POST",
+
+                url: "LLI_Listing.aspx/AssignLimitManager",
+
+                data: JSON.stringify({
+                    id: id,
+                    drawdownId: drawdownId,
+                    employeeID: employeeID
+                }),
+
+                contentType: "application/json; charset=utf-8",
+
+                dataType: "json",
+
+                success: function (response) {
+
+                    if (response.d.Success) {
+
+                        swal("Success!",
+                            response.d.Message,
+                            "success");
+
+                        btn.closest('.assign-panel').remove();
+
+                    }
+                    else {
+
+                        swal("Error!",
+                            response.d.Message,
+                            "error");
+
+                    }
+
+                },
+
+                error: function () {
+
+                    swal("Error!",
+                        "Unable to assign Limit Manager.",
+                        "error");
+
+                }
+                /*
+            });
+               */
+            });
+
+
+        });
+
+    </script>
 
 
 
