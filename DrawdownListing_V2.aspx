@@ -441,6 +441,7 @@
                                  });
                                  table.find("tbody").append(tr);
                              });
+
                              /**/
                              /*Option"3*/
                              //$.each(data, function (i, row) {
@@ -467,7 +468,7 @@
 
                          $("#tblFacilities tr").each(function (index) {
 
-                             if (index <= 4) {
+                             if (index <= 7) {
                                  $(this).find("input[type='text']").prop("readonly", true);
                              }
                          });

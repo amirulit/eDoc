@@ -1299,6 +1299,16 @@ RemarksHtml
                 Convert(varchar(10),validity,23)
             FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
 
+
+            UNION ALL
+
+            SELECT
+                ''customer_code'',
+                ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)),
+                CAST(customer_id AS NVARCHAR(MAX))
+            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
+
+
             UNION ALL
 
             SELECT
@@ -1307,14 +1317,7 @@ RemarksHtml
                 CAST(customer_name AS NVARCHAR(MAX))
             FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
 
-            UNION ALL
-
-            SELECT
-                ''limit_reference'',
-                ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)),
-                ''''
-            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
-
+          
 
 
             UNION ALL
@@ -1342,6 +1345,15 @@ RemarksHtml
                CAST(child_code AS NVARCHAR(MAX))
             FROM dbo.t_Sanction_Master_Details d join t_LoanNature_V2 l on d.loan_nature=l.id  where d.id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
 
+            UNION ALL
+
+            SELECT
+                ''limit_reference'',
+                ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY d.id) AS VARCHAR(10)),
+                CAST(customer_id AS NVARCHAR(MAX))+''.000''+CAST(parent_code AS NVARCHAR(MAX))+''.01''
+           FROM dbo.t_Sanction_Master_Details d join t_LoanNature_V2 l on d.loan_nature=l.id where d.id  in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
+
+
 
         ) AS SourceData
 
@@ -1354,8 +1366,12 @@ RemarksHtml
         WHEN ''loan_nature'' THEN 1
         WHEN ''amount'' THEN 2
         WHEN ''validity'' THEN 3
-        WHEN ''customer_name'' THEN 4
-        ELSE 5
+        WHEN ''customer_code'' THEN 4
+        WHEN ''customer_name'' THEN 5
+        WHEN ''child_code'' THEN 6
+        WHEN ''parent_code'' THEN 7
+
+        ELSE 8
     END;';
 
         EXEC sp_executesql @sql;
