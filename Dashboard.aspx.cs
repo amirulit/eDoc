@@ -21,6 +21,11 @@ public partial class Dashboard : System.Web.UI.Page
     public Int32 tot_ssc_completed { get; set; }
     public Int32 tot_user { get; set; }
 
+
+
+    public Int32 tot_ongoing_lli { get; set; }
+    public Int32 tot_lli { get; set; }
+
     protected void Page_Load(object sender, EventArgs e)
     {
 
@@ -202,11 +207,11 @@ public partial class Dashboard : System.Web.UI.Page
         using (SqlConnection con = new SqlConnection(connectionString))
         {
             using (SqlCommand cmd = new SqlCommand(
-                "usp_Dashboard_Credit_Division", con))
+                "usp_Dashboard_Limit_Unit", con))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
 
-                cmd.Parameters.Add("@Role", SqlDbType.Int).Value = Role;
+                //cmd.Parameters.Add("@Role", SqlDbType.Int).Value = Role;
 
                 con.Open();
 
@@ -214,11 +219,11 @@ public partial class Dashboard : System.Web.UI.Page
                 {
                     if (dr.Read())
                     {
-                        tot_uploaded = Convert.ToInt32(
-                            dr["uploaded_sanction_count"]);
+                        tot_ongoing_lli = Convert.ToInt32(
+                            dr["ongoing_lli"]);
 
-                        tot_pending = Convert.ToInt32(
-                            dr["pending_sanction_count"]);
+                        tot_lli = Convert.ToInt32(
+                            dr["total_lli"]);
 
                         tot_user = Convert.ToInt32(
                             dr["tot_user"]);

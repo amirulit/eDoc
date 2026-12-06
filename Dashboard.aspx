@@ -319,34 +319,67 @@
               
           { %>
 
-      <div class="row">
-        <div class="col-md-3 col-sm-6 col-xs-12">
-          <div class="info-box">
-            <span class="info-box-icon bg-aqua"><i class="ion ion-ios-gear-outline"></i></span>
+      
 
-            <div class="info-box-content">
-              <span class="info-box-text">Document Expiring</span>
-              <span class="info-box-number">90</span>
+
+
+        <div class="row">
+
+    <div class="col-lg-3 col-xs-6">
+        <div class="small-box bg-aqua">
+            <div class="inner">
+                <h3>
+                   <%-- <asp:Label ID="lblUploadedSanction" runat="server" Text="0"></asp:Label>--%><%=tot_lli %>
+                </h3>
+                <p>Total LLI</p>
             </div>
-            <!-- /.info-box-content -->
-          </div>
-          <!-- /.info-box -->
-        </div>
-        <!-- /.col -->
-        <div class="col-md-3 col-sm-6 col-xs-12">
-          <div class="info-box">
-            <span class="info-box-icon bg-red"><i class="fa fa-google-plus"></i></span>
-
-            <div class="info-box-content">
-              <span class="info-box-text">Completed SSC</span>
-              <span class="info-box-number">41</span>
+            <div class="icon">
+                <i class="ion ion-bag"></i>
             </div>
-            <!-- /.info-box-content -->
-          </div>
-          <!-- /.info-box -->
+           <a href="javascript:void(0);" class="small-box-footer" onclick="openNewWindow('Dashboard_Uploaded.aspx',1)">
+    More info <i class="fa fa-arrow-circle-right"></i>
+</a>
         </div>
+    </div>
 
+    <div class="col-lg-3 col-xs-6">
+        <div class="small-box bg-green">
+            <div class="inner">
+                <h3>
+                    <%--<asp:Label ID="lblPendingSanction" runat="server" Text="0"></asp:Label>--%>
+                    <%=tot_ongoing_lli %>
+                </h3>
+                <p>On Going LLI</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="#" class="small-box-footer" onclick="openNewWindow('Dashboard_Ongoing.aspx',0)">
+                More info <i class="fa fa-arrow-circle-right"></i>
+            </a>
         </div>
+    </div>
+ 
+
+        <div class="col-lg-3 col-xs-6">
+        <div class="small-box  bg-info">
+            <div class="inner">
+                <h3>
+                   <%-- <asp:Label ID="lblTotalUsers" runat="server" Text="0"></asp:Label>--%>
+                <%= tot_user %>
+                </h3>
+                <p>Total Users</p>
+            </div>
+            <div class="icon">
+                <i class="ion   ion-person-add"></i>
+            </div>
+            <a href="#" class="small-box-footer"  onclick="openNewWindow('Dashboard_UserList.aspx',1)">
+                More info <i class="fa fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+
+</div>
 
         
        <%

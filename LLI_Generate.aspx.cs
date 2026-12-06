@@ -384,197 +384,447 @@ public partial class LLI_Generate : System.Web.UI.Page
                 }
             }
 
+
+
+            String sigFolder = @"E:\eDoc_Signature";
+
+            String sigDocumentManager = System.IO.Path.Combine(sigFolder, "11.png");
+
+            String sigDocumentationHead = System.IO.Path.Combine(sigFolder, "12.png");
+
+            String sigLimitManager = System.IO.Path.Combine(sigFolder, "13.png");
+
+            String sigLimitHead = System.IO.Path.Combine(sigFolder, "14.png");
+
+
+            String docManagerUrl = new Uri(sigDocumentManager).AbsoluteUri;
+            String docHeadUrl = new Uri(sigDocumentationHead).AbsoluteUri;
+            String limitManagerUrl = new Uri(sigLimitManager).AbsoluteUri;
+            String limitHeadUrl = new Uri(sigLimitHead).AbsoluteUri;
+
+
+
             // 2. Build complete HTML document
+        
+
+
             StringBuilder html = new StringBuilder();
 
             html.Append(@"
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <meta charset='UTF-8' />
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='UTF-8' />
 
-            <style>
+<style>
 
-                body {
-                    font-family: Arial, sans-serif;
-                    font-size: 11px;
-                    color: #333;
-                }
+    body {
+        font-family: Arial, sans-serif;
+        font-size: 10px;
+        color: #222;
+    }
 
-                h2 {
-                    text-align: center;
-                    color: #174A7E;
-                    margin-bottom: 25px;
-                }
+    .annexure {
+        font-weight: bold;
+        font-size: 11px;
+        margin-bottom: 20px;
+    }
 
-                h3 {
-                    color: #174A7E;
-                    border-bottom: 2px solid #174A7E;
-                    padding-bottom: 6px;
-                    margin-top: 25px;
-                }
+    .header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
 
-                table {
-                    width: 100%;
-                    border-collapse: collapse;
-                    margin-top: 10px;
-                    margin-bottom: 15px;
-                }
+    .bank {
+        font-size: 18px;
+        font-weight: bold;
+    }
 
-                th {
-                    background-color: #174A7E;
-                    color: white;
-                    font-weight: bold;
-                    text-align: left;
-                }
+    .division {
+        font-size: 12px;
+        font-weight: bold;
+    }
 
-                th, td {
-                    border: 1px solid #ccc;
-                    padding: 7px;
-                    font-size: 10px;
-                    word-wrap: break-word;
-                }
+    .title {
+        font-size: 13px;
+        font-weight: bold;
+        margin-top: 12px;
+    }
 
-                tr {
-                    page-break-inside: avoid;
-                }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        margin-bottom: 15px;
+    }
 
-                thead {
-                    display: table-header-group;
-                }
+    th, td {
+        border: 1px solid #555;
+        padding: 5px 7px;
+        font-size: 9px;
+    }
 
-                .section {
-                    margin-bottom: 20px;
-                }
+    th {
+        background: #e5e5e5;
+        font-weight: bold;
+        text-align: left;
+    }
 
-            </style>
-        </head>
+    .label {
+        font-weight: bold;
+        width: 22%;
+    }
 
-        <body>
+    .value {
+        width: 28%;
+    }
 
-            <h2>Mercantile Bank PLC</h2>
-            <h5>Credit Adimistration Division</h5>
+    .section-title {
+        background: #c8c8c8;
+        font-weight: bold;
+        padding: 5px;
+        margin-top: 15px;
+    }
 
-            <div class='section'>
-                <h3>Master Information</h3>");
+    .declaration {
+        font-size: 10px;
+        font-weight: bold;
+        margin: 12px 0;
+        text-align: justify;
+    }
 
+    .request {
+        border: 1px solid #555;
+        padding: 8px;
+        margin-top: 10px;
+    }
+
+    .signature-table {
+        margin-top: 55px;
+        page-break-inside: avoid;
+    }
+
+    .signature-table td {
+        height: 85px;
+        width: 50%;
+        border: none;
+        vertical-align: bottom;
+        padding: 10px;
+    }
+
+    .signature-line {
+        border-top: 1px solid #222;
+        width: 190px;
+        padding-top: 5px;
+        font-weight: bold;
+    }
+
+    .signature-note {
+        font-weight: normal;
+        font-size: 9px;
+    }
+
+    tr {
+        page-break-inside: avoid;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #222;
+    line-height: 1.5;
+}
+
+.annexure {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.bank {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.division {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.title {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+th, td {
+    font-size: 12px;
+    padding: 7px 9px;
+}
+
+.section-title {
+    font-size: 13px;
+    font-weight: bold;
+    padding: 7px;
+}
+
+.declaration {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.request {
+    font-size: 12px;
+    padding: 10px;
+}
+
+.signature-line {
+    font-size: 12px;
+}
+
+.signature-note {
+    font-size: 11px;
+}
+
+
+
+
+.signature-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 35px;
+    page-break-inside: avoid;
+}
+
+.signature-table td {
+    width: 50%;
+    height: 125px;
+    border: none;
+    padding: 10px 15px;
+    vertical-align: bottom;
+}
+
+.signature-image {
+    height: 65px;
+    margin-bottom: 5px;
+}
+
+.signature-image img {
+    width: 150px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.signature-line {
+    border-top: 1px solid #333;
+    width: 210px;
+    padding-top: 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.signature-note {
+    font-size: 12px;
+    font-weight: normal;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class='annexure'>
+  
+</div>
+
+<div class='header'>
+
+    <div class='bank'>Mercantile Bank PLC</div>
+
+    <div class='division'>
+        Credit Administration Division
+    </div>
+
+    <div class='title'>
+        Limit Loading Instruction Reference
+    </div>
+
+</div>
+
+");
+
+            // Master Information
             html.Append(masterHtml);
 
+            // Customer Information
             html.Append(@"
-            </div>
-            We declare that all security documantation have been completed and physically checked by branch, virtually confimred by CAD.
-            <div class='section'>
-                <h3>Facilities Information</h3>");
+<div class='section-title'>Customer / Group Information</div>
+");
+
+            // Existing customer/group HTML
+            // Append your customer information HTML here
+
+            // Declaration
+            html.Append(@"
+<div class='declaration'>
+
+We declare that all security documentations have
+been completed and physically checked by Branch,
+virtually confirmed by CAD.
+
+</div>
+
+<div class='section-title'>Request for</div>
+
+<div class='request'>
+
+&#9633; New
+&nbsp;&nbsp;&nbsp;
+&#9633; Renewal/Reduction/Enhancement
+&nbsp;&nbsp;&nbsp;
+&#9633; Limit Reverse
+&nbsp;&nbsp;&nbsp;
+&#9633; Limit Rearrange
+
+<br/><br/>
+
+&#9633; Others Please Specify
+
+</div>
+");
+
+            // Facilities
+            html.Append(@"
+<div class='section-title'>
+    Facility Information
+</div>
+");
 
             html.Append(facilitiesHtml);
 
+            // Remarks
             html.Append(@"
-            </div>
-
-            <div class='section'>
-                <h3>Remarks Information</h3>");
+<div class='section-title'>
+    Remarks
+</div>
+");
 
             html.Append(remarksHtml);
 
-            html.Append(@"
-            </div>
-
-        </body>
-        </html>");
-
-
+            // Signatures
 
             html.Append(@"
 
-    <br/><br/>
+<table class='signature-table'>
 
-    <table style='width:100%; border-collapse:collapse;
-                  text-align:center; margin-top:40px;'>
+<tr>
 
-        <tr>
-            <td style='width:50%; border:1px solid #333;
-                       padding:15px 10px;'>
+<td>
 
-                <div style='height:65px;'></div>
+    <div class='signature-image'>
+        <img src='" + docManagerUrl + @"' />
+    </div>
 
-                <div style='border-top:1px solid #333;
-                            padding-top:8px;
-                            font-weight:bold;'>
-                    Document Manager
-                </div>
+    <div class='signature-line'>
+        Document Manager
+    </div>
 
-            </td>
+</td>
 
-            <td style='width:50%; border:1px solid #333;
-                       padding:15px 10px;'>
+<td>
 
-                <div style='height:65px;'></div>
+    <div class='signature-image'>
+        <img src='" + docHeadUrl + @"' />
+    </div>
 
-                <div style='border-top:1px solid #333;
-                            padding-top:8px;
-                            font-weight:bold;'>
-                    Unit Head<br/>
-                    Documentation Unit
-                </div>
+    <div class='signature-line'>
+        Unit Head
+        <br/>
+        <span class='signature-note'>
+            Documentation Unit
+        </span>
+    </div>
 
-            </td>
-        </tr>
+</td>
 
-        <tr>
-            <td style='width:50%; border:1px solid #333;
-                       padding:15px 10px;'>
+</tr>
 
-                <div style='height:65px;'></div>
+<tr>
 
-                <div style='border-top:1px solid #333;
-                            padding-top:8px;
-                            font-weight:bold;'>
-                    Limit Manager
-                </div>
+<td>
 
-            </td>
+    <div class='signature-image'>
+        <img src='" + limitManagerUrl + @"' />
+    </div>
 
-            <td style='width:50%; border:1px solid #333;
-                       padding:15px 10px;'>
+    <div class='signature-line'>
+        Limit Manager
+    </div>
 
-                <div style='height:65px;'></div>
+</td>
 
-                <div style='border-top:1px solid #333;
-                            padding-top:8px;
-                            font-weight:bold;'>
-                    Unit Head<br/>
-                    Limit Maintenance Unit
-                </div>
+<td>
 
-            </td>
-        </tr>
+    <div class='signature-image'>
+        <img src='" + limitHeadUrl + @"' />
+    </div>
 
-    </table>
+    <div class='signature-line'>
+        Unit Head
+        <br/>
+        <span class='signature-note'>
+            Limit Maintenance Unit
+        </span>
+    </div>
+
+</td>
+
+</tr>
+
+</table>
 
 ");
 
 
+
             // 3. Generate PDF
-            HtmlToPdfConverter pdfConverter = new HtmlToPdfConverter();
 
-            pdfConverter.Size = PageSize.A4;
-            pdfConverter.Orientation = PageOrientation.Landscape;
 
-            pdfConverter.Margins = new PageMargins
+
+            HtmlToPdfConverter pdf = new HtmlToPdfConverter();
+
+            pdf.Size = PageSize.A4;
+            pdf.Orientation = PageOrientation.Portrait;
+
+            pdf.Margins = new PageMargins
             {
                 Top = 12,
-                Bottom = 12,
-                Left = 10,
-                Right = 10
+                Bottom = 18,
+                Left = 12,
+                Right = 12
             };
 
-            pdfConverter.PageFooterHtml = @"
+            pdf.CustomWkHtmlArgs = "--enable-local-file-access";
 
-            <div style='font-family:Arial;font-size:9px; text-align:center;width:100%;'>Page <span class='page'></span>of <span class='topage'></span></div>";
+            pdf.PageFooterHtml = @"
+<div style='font-family:Arial;
+            font-size:10px;
+            text-align:center;
+            width:100%;'>
+    Page <span class='page'></span>
+    of <span class='topage'></span>
+</div>";
 
+
+
+            byte[] pdfBytes = pdf.GeneratePdf(html.ToString());
 
             // 4. Generate PDF bytes
-            byte[] pdfBytes = pdfConverter.GeneratePdf(html.ToString());
+            //byte[] pdfBytes = pdfConverter.GeneratePdf(html.ToString());
 
             // 5. Return Base64 PDF
             /*
@@ -592,9 +842,10 @@ public partial class LLI_Generate : System.Web.UI.Page
             {
                 Size = PageSize.Legal,
                 Orientation = PageOrientation.Portrait,
-                Margins = new PageMargins { Top = 20, Bottom = 20, Left = 15, Right = 15 }
+                Margins = new PageMargins { Top = 12, Bottom = 15, Left = 10, Right = 10 }
             };
 
+             
 
 
             htmlToPdf.CustomWkHtmlArgs = "--enable-local-file-access";
@@ -1404,9 +1655,16 @@ public partial class LLI_Generate : System.Web.UI.Page
 
             // TABLE 2: Normal query
             String sql2 = @"
-            SELECT id,	edoc_id,	edoc_refno,	booking_branch,	sanction_reference,convert(varchar(100),	sanction_date,23) sanction_date
-            FROM dbo.t_Sanction_Master
-            WHERE edoc_id in (select sanction_id from  t_Drawdown_SanctionIDs  where drawdown_id=" + drawdown_id + @")";
+
+            SELECT convert(varchar(10),getdate(),23) ""Date"",edoc_id,	edoc_refno,	branch_name ""Booking Branch"",	sanction_reference,convert(varchar(100),	sanction_date,23) sanction_date,sanction_approval_authority,
+			'' proposal_date,'' drawdown_ref_date
+            FROM dbo.t_Sanction_Master m
+			join
+				[dbo].[t_BranchInfo] b
+
+				on
+					m.booking_branch=b.[branch_code]
+            WHERE edoc_id in (select sanction_id from  t_Drawdown_SanctionIDs  where drawdown_id =" + drawdown_id + @")";
 
             result.Add("Master", GetTableData(con, sql2));
 

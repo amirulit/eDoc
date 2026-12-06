@@ -9,6 +9,11 @@ using System.Data.SqlClient;
 using System.Configuration;
 using System.Web.Services;
 using System.Web.Script.Services;
+ 
+using System.IO;
+using Newtonsoft.Json.Linq;
+using iTextSharp.text;
+using iTextSharp.text.pdf;
 
 public partial class LLI_Listing : System.Web.UI.Page
 {
@@ -343,5 +348,291 @@ public partial class LLI_Listing : System.Web.UI.Page
                 Message = ex.Message
             };
         }
+    }
+
+    [WebMethod]
+    [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+    public static object GenerateLLIPdf(int drawdownid)
+    {
+
+
+        try
+        {
+
+
+            byte[] pdfBytes = GenerateSanctionPrimerPdf(drawdownid);
+
+            String folderPath = @"E:\eDoc_LLI";
+
+            String filePath = System.IO.Path.Combine(folderPath, drawdownid + "_LLI.pdf");
+
+            //Create folder if it doesn't exist
+
+            if (!Directory.Exists(folderPath))
+            {
+                Directory.CreateDirectory(folderPath);
+            }
+
+            // Delete existing file
+            if (File.Exists(filePath))
+            {
+                File.Delete(filePath);
+            }
+
+            // Save PDF
+            File.WriteAllBytes(filePath, pdfBytes);
+
+
+            return new
+            {
+                Success = true,
+                FileName = drawdownid + "_LLI.pdf",
+                PdfBase64 = Convert.ToBase64String(pdfBytes)
+            }; 
+
+        }
+
+        catch (Exception ex)
+        {
+            // Log ex.ToString() on the server
+            return new
+            {
+                Success = false,
+                Message = "PDF generation failed:" + ex.Message
+            };
+        }
+
+    }
+
+
+
+    public static byte[] GenerateSanctionPrimerPdf(int drawdownid)
+    {
+        String masterJson = "";
+        String facilityJson = "";
+        String remarksJson = "";
+
+        String cs = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+
+        // 1. Get JSON from SQL Server
+
+        using (SqlConnection con = new SqlConnection(cs))
+        {
+            String sql = @"
+            SELECT DrawdownId,MasterJson, FacilitiesJson,RemarksJson,CreatedBy,AuthBy,ReviewBy,ApproveBy
+            FROM t_LLI_Submissions
+            WHERE DrawdownId = @DrawdownId";
+
+            using (SqlCommand cmd = new SqlCommand(sql, con))
+            {
+                cmd.Parameters.AddWithValue("@DrawdownId", drawdownid);
+
+                con.Open();
+
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    if (!dr.Read())
+                        throw new Exception("Sanction information not found.");
+
+                    masterJson = dr["MasterJson"].ToString();
+                    facilityJson = dr["FacilitiesJson"].ToString();
+                    remarksJson = dr["RemarksJson"].ToString();
+                }
+            }
+        }
+
+        // 2. Deserialize JSON
+
+        JObject master = JObject.Parse(masterJson);
+        JArray facilities = JArray.Parse(facilityJson);
+        JArray remartks = JArray.Parse(remarksJson);
+
+        // 3. PDF initialization
+
+        using (MemoryStream ms = new MemoryStream())
+        {
+            //Document doc = new Document(PageSize.A4.Rotate(), 25, 25, 30, 30);
+
+            Document doc = new Document(PageSize.A4, 50, 50, 50, 50);
+
+            PdfWriter writer = PdfWriter.GetInstance(doc, ms);
+
+            doc.Open();
+
+            // Fonts
+
+            Font titleFont = FontFactory.GetFont(FontFactory.HELVETICA_BOLD, 16);
+
+            Font headingFont = FontFactory.GetFont(FontFactory.HELVETICA_BOLD, 11);
+
+            Font labelFont = FontFactory.GetFont(FontFactory.HELVETICA_BOLD, 9);
+
+            Font normalFont = FontFactory.GetFont(FontFactory.HELVETICA, 9);
+
+            Font smallFont = FontFactory.GetFont(FontFactory.HELVETICA, 7);
+
+            // 4. PDF title
+
+            Paragraph title = new Paragraph("SANCTION PRIMER", titleFont);
+
+            title.Alignment = Element.ALIGN_CENTER;
+            title.SpacingAfter = 15;
+
+            doc.Add(title);
+
+            // 5. Master information heading
+
+            doc.Add(new Paragraph("SANCTION INFORMATION", headingFont));
+
+            doc.Add(new Paragraph(" "));
+
+            // Master information table
+
+            PdfPTable masterTable = new PdfPTable(2);
+
+            masterTable.WidthPercentage = 100;
+
+            masterTable.SetWidths(new float[] { 25f, 75f });
+
+            AddMasterRow(masterTable, "Sanction ID",master["id"], labelFont, normalFont);
+
+            AddMasterRow(masterTable, "eDoc ID",master["edoc_id"], labelFont, normalFont);
+
+            AddMasterRow(masterTable, "Reference No.",master["edoc_refno"], labelFont, normalFont);
+
+            AddMasterRow(masterTable, "Booking Branch",master["booking_branch"], labelFont, normalFont);
+
+            AddMasterRow(masterTable, "Sanction Reference",master["sanction_reference"], labelFont, normalFont);
+
+            AddMasterRow(masterTable, "Sanction Date",master["sanction_date"], labelFont, normalFont);
+
+            doc.Add(masterTable);
+
+            doc.Add(new Paragraph(" "));
+
+            doc.Add(new Paragraph("FACILITY INFORMATION", headingFont));
+
+            doc.Add(new Paragraph(" "));
+
+            // 6. Dynamic horizontal facility table
+
+            if (facilities.Count > 0)
+            {
+                int totalFacilities = facilities.Count;
+
+                PdfPTable facilityTable =new PdfPTable(totalFacilities);
+
+                facilityTable.WidthPercentage = 100;
+
+                float[] widths =    new float[totalFacilities];
+
+                for (int i = 0; i < totalFacilities; i++)
+                {
+                    widths[i] = 100f / totalFacilities;
+                }
+
+                facilityTable.SetWidths(widths);
+
+                // Facility header
+
+                for (int i = 0; i < totalFacilities; i++)
+                {
+                    PdfPCell cell = new PdfPCell(new Phrase("FACILITY " + (i + 1), labelFont));
+
+                    cell.BackgroundColor = new BaseColor(220, 230, 241);
+
+                    cell.HorizontalAlignment = Element.ALIGN_CENTER;
+
+                    cell.Padding = 6;
+
+                    facilityTable.AddCell(cell);
+                }
+
+                // Facility details - horizontal columns
+
+                foreach (JObject facility in facilities)
+                {
+
+
+                    PdfPCell cell = new PdfPCell();
+
+                    cell.Padding = 7;
+
+                    cell.VerticalAlignment = Element.ALIGN_TOP;
+
+                    cell.AddElement(new Paragraph(GetValue(facility, "loan_nature"), labelFont));
+
+                    cell.AddElement(new Paragraph("Amount: " + GetValue(facility, "amount"), normalFont));
+
+                    cell.AddElement(new Paragraph("Customer: " + GetValue(facility, "customer_name"), smallFont));
+
+                    cell.AddElement(new Paragraph("Validity: " + GetValue(facility, "validity"), smallFont));
+
+                    cell.AddElement(new Paragraph("Child Code: " + GetValue(facility, "child_code"), smallFont));
+
+                    cell.AddElement(new Paragraph("Parent Code: " + GetValue(facility, "parent_code"), smallFont));
+
+                    cell.AddElement(new Paragraph("Drawdown Asked For: " + GetValue(facility, "drawdown_asked_for"), smallFont));
+
+                    cell.AddElement(new Paragraph("Limit Reference: " + GetValue(facility, "limit_reference"), smallFont));
+
+                    facilityTable.AddCell(cell);
+
+
+                }
+
+                doc.Add(facilityTable);
+
+
+            }
+
+            doc.Close();
+
+            return ms.ToArray();
+        }
+    }
+
+
+    // Helper: Master information row
+
+    private static void AddMasterRow(
+        PdfPTable table,
+        string label,
+        JToken value,
+        Font labelFont,
+        Font valueFont)
+    {
+        PdfPCell c1 = new PdfPCell(
+            new Phrase(label, labelFont));
+
+        PdfPCell c2 = new PdfPCell(
+            new Phrase(
+                value == null ? "" : value.ToString(),
+                valueFont));
+
+        c1.Padding = 5;
+        c2.Padding = 5;
+
+        c1.BackgroundColor =
+            new BaseColor(240, 240, 240);
+
+        table.AddCell(c1);
+        table.AddCell(c2);
+    }
+
+
+    // Helper: Safe JSON value
+
+    private static string GetValue(
+        JObject obj,
+        string key)
+    {
+        JToken value = obj[key];
+
+        if (value == null ||
+            value.Type == JTokenType.Null)
+            return "";
+
+        return value.ToString();
     }
 }

@@ -4,15 +4,13 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="Server">
 
 
-        
+
     <script src="sweet_alert.js" type="text/javascript"></script>
     <link href="sweet_alert.css" rel="stylesheet" type="text/css" />
 
 
 
     <style type="text/css">
-
-
         .updated-row {
             background-color: #d4edda !important;
             transition: background-color 0.3s ease;
@@ -40,42 +38,42 @@
         }
 
         #pdfModal {
-    z-index: 1060 !important;
-}
+            z-index: 1060 !important;
+        }
 
-#pdfModal .modal-dialog {
-    z-index: 1061 !important;
-    width: 90%;
-}
+            #pdfModal .modal-dialog {
+                z-index: 1061 !important;
+                width: 90%;
+            }
 
-#pdfModal .modal-content {
-    position: relative;
-    z-index: 1062 !important;
-    background: #fff;
-}
+            #pdfModal .modal-content {
+                position: relative;
+                z-index: 1062 !important;
+                background: #fff;
+            }
 
-#pdfViewer {
-    display: block;
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    height: 75vh;
-    border: none;
-    background: #fff;
-}
-
+        #pdfViewer {
+            display: block;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 75vh;
+            border: none;
+            background: #fff;
+        }
     </style>
-    
 
 
 
 
-    <script type="text/javascript">
+
+    <script type="text/javascript" language="javascript" >
 
 
         $(document).on('click', '#btnLLI_Auth, #btnLLI_Review, #btnLLI_Approve', function () {
 
             var drawdownId = parseInt($('#lblIDLLI').text());
+
             var status = parseInt($(this).attr('data-status'));
 
             var status_text = "";
@@ -109,12 +107,16 @@
                 */
 
             $.ajax({
+
+
                 type: "POST",
                 url: "LLI_Listing.aspx/ProcessLLI",
                 data: JSON.stringify({
                     drawdownId: drawdownId,
                     status: status
                 }),
+
+
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
 
@@ -149,7 +151,7 @@
 
 
 
- 
+
     <script type="text/javascript">
 
 
@@ -320,7 +322,9 @@
 
                 type: "POST",
 
-                url: "LLI_Generate.aspx/GenerateLLIPdf_V2",
+                url: "LLI_Generate.aspx/GenerateLLIPdf",
+
+                //url: "LLI_Listing.aspx/GenerateLLIPdf",
 
                 data: JSON.stringify({ drawdownid: parseInt(drawdownid) }),
 
@@ -804,7 +808,7 @@
 
         });
 
-     </script>
+    </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
     <section class="content"> <!-- Start of table section -->
@@ -1033,16 +1037,24 @@
 </div>--%>
 
 
+
  <div class="modal" id="jsonPreviewModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
 
-            <div class="modal-header bg-primary ">
-                <h5 class="modal-title">LLI Information</h5>
-                <button type="button" class="close" data-dismiss="modal">
-                    <span>&times;</span>
-                </button>
+            
+
+
+            <div class="modal-header bg-blue">
+
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+                <h4 class="modal-title"><i class="fa fa-file-pdf-o"></i>LLI Information</h4>
+
             </div>
+
+
+
 
             <div class="modal-body">
 
@@ -1197,7 +1209,8 @@
     </div>
 
 </div>--%>
-        <div class="modal" id="pdfModal">
+
+<div class="modal" id="pdfModal">
     <div class="modal-dialog modal-lg" style="width:90%;">
         <div class="modal-content">
 
@@ -1231,7 +1244,7 @@
 </div>
 
 
-        <div class="modal" id="sscFilesModal">
+<div class="modal" id="sscFilesModal">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
 
@@ -1291,8 +1304,8 @@
                 		<table id="example1" class="table table-bordered table-striped">
                     		<thead>
                             <tr>
-                        		<th>ID</th>
-                                <th>Drawdown Id</th>
+                        		<th>ID#</th>
+                                <th>Checklist ID#</th>
                                 <!--
                             	<th>Name</th>
                             	<th>Designation</th>
@@ -1315,12 +1328,18 @@
            //var css = "";
 
            //var last_renew_dt = "";
-
+           
+           
+        Int32 status;
 
            if (TableData.Rows.Count > 0)
            {
                for (var data = 0; data < TableData.Rows.Count; data++)
                {
+
+                   status = Convert.ToInt32(TableData.Rows[data]["status"]);
+                   
+                   
                             
 %>
     <tr data-id="<%=TableData.Rows[data]["id"]%>">
@@ -1346,10 +1365,21 @@
 
         <button type="button" data-status="<%=TableData.Rows[data]["Status"] %>"  data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>" class="btn btn-success btn-xs view">View</button>
 
+       <%  if (status==4){ %>
+
         <button type="button" data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>"class="btn btn-success btn-xs Pdf">Pdf</button>
+
+        <%} %>
 
         <button type="button" data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>"class="btn btn-success btn-xs ssc">View(SSC)</button>
 
+        <% if (Role==83){ %>
+
+        <button type="button"  data-id="<%=TableData.Rows[data]["Id"] %>" data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>" class="btn btn-warning btn-xs assign">Assign Limit Manager</button>
+
+        <%
+        }
+         %>
 
     </td>
 
@@ -1362,11 +1392,7 @@
                         	</tbody>
                     	</table>	   
                         
-                        <button type="button" id="btnShowSSCFiles"
-        class="btn btn-info">
-    <i class="fa fa-folder-open"></i>
-    View SSC Files
-</button>
+                        <%--<button type="button" id="btnShowSSCFiles" class="btn btn-info"><i class="fa fa-folder-open"></i>View SSC Files</button>--%>
                         
                                      
                		</div>
