@@ -1452,7 +1452,7 @@
 
                 <hr />
 
-                <h6 class="text-primary">1. Drawdown Details</h6>
+                <h6 class="text-primary">1. Checklist Details</h6>
                 <table class="table table-bordered" id="tblMaster">
                     <thead></thead>
                     <tbody></tbody>
@@ -1488,7 +1488,7 @@
         </td>
         <td>
             <button type="button" id="btnSaveLLI_Remarks"
-                    class="btn btn-success">
+                    class="btn btn-primary">
                 <i class="fa fa-save"></i> Save
             </button>
         </td>
@@ -1513,20 +1513,17 @@
  </div>
 
 
+ <div class="modal-footer" style="background:#f4f4f4; text-align:center;">
 
-            <div class="modal-footer" style="background:#f4f4f4;">
+    <button type="button" class="btn btn-success btn-sm" id="btnSaveLLI_Complete">
+        <i class="fa fa-save"></i> Generate LLI
+    </button>
 
+    <button type="button" class="btn btn-danger btn-sm" data-dismiss="modal">
+        <i class="fa fa-times"></i> Close
+    </button>
 
-                 <button type="button" class="btn btn-primary btn-lg" id="btnSaveLLI_Complete"><i class="fa fa-save"></i> Save All
-                </button>
-
-
-                <button type="button" class="btn btn-default btn-lg" data-dismiss="modal"><i class="fa fa-times"></i> Close
-                </button>
-
-              
-
-            </div>
+</div>
         </div>
     </div>
 </div>
@@ -1925,10 +1922,10 @@
                             	<th>Customer Name</th>
                              
                                 <th>Branch</th>
-                                     <th>Refernce</th>
+                                     <th>Reference</th>
                                      <th>Segment</th>
                                    <th>Loan Amount</th>
-                                   <%--   <th>Expiry Date</th>--%>
+                                      <th>Mode</th>
                                        <th>Status</th>
 
 
@@ -1972,7 +1969,7 @@
       <td><%=TableData.Rows[data]["sanction_segment"]%></td>
 
                         <td><%=TableData.Rows[data]["loan_amount"]%></td>
-                     <%--   <td><%=TableData.Rows[data]["exp_date_2"]%></td>--%>
+                       <td><%=TableData.Rows[data]["cad_operation_mode"]%></td>
 
                        <td>
 
