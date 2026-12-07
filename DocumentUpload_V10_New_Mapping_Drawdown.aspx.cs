@@ -1496,6 +1496,8 @@ select id,doc_name,status,details,deadline from t_OtherDocuments where drawdown_
 
 
         //command.Parameters.AddRange(parameters);
+
+
         connection.Open();
         Int32 i = command.ExecuteNonQuery();
         connection.Close();

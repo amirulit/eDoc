@@ -184,6 +184,14 @@ public partial class LLI_Generate : System.Web.UI.Page
 
                 String query = @"
 
+declare
+     @dm_role int
+    ,@unit_head_role int
+
+
+select @dm_role=dm_role,@unit_head_role=unit_head_role from   t_Drawdown_V2 where drawdown_id=@DrawdownId
+
+
                 delete t_LLI_Submissions where DrawdownId=@DrawdownId
 
                 INSERT INTO t_LLI_Submissions
@@ -197,7 +205,9 @@ public partial class LLI_Generate : System.Web.UI.Page
                     RemarksHTML,
                     CreatedAt,
                     CreatedBy,
-                    Status
+                    Status,
+                    RM_Role,
+                    Unit_Head_Role
                 )
 
                 VALUES
@@ -211,7 +221,9 @@ public partial class LLI_Generate : System.Web.UI.Page
                     @RemarksHTML,
                     GETDATE(),
                     @CreatedBy,
-                    1
+                    1,
+                    @dm_role,
+                    @unit_head_role
                 );
 
                 SELECT CAST(SCOPE_IDENTITY() AS INT);
@@ -1633,7 +1645,15 @@ virtually confirmed by CAD.
                 CAST(customer_id AS NVARCHAR(MAX))+''.000''+CAST(parent_code AS NVARCHAR(MAX))+''.01''
            FROM dbo.t_Sanction_Master_Details d join t_LoanNature_V2 l on d.loan_nature=l.id where d.id  in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
 
+           UNION ALL
 
+            SELECT
+                ''proposal_type'',
+                ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)),
+                CAST(proposal_type AS NVARCHAR(MAX))
+            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=560)
+
+          
 
         ) AS SourceData
 
@@ -1643,11 +1663,11 @@ virtually confirmed by CAD.
             FOR FacilityNo IN (' + @cols + ')
         ) AS PivotTable  ORDER BY
     CASE Particulars
-        WHEN ''loan_nature'' THEN 1
+        WHEN ''loan_nature'' THEN 4
         WHEN ''amount'' THEN 2
         WHEN ''validity'' THEN 3
-        WHEN ''customer_code'' THEN 4
-        WHEN ''customer_name'' THEN 5
+        WHEN ''customer_code'' THEN 1
+        WHEN ''customer_name'' THEN 2
         WHEN ''child_code'' THEN 6
         WHEN ''parent_code'' THEN 7
 

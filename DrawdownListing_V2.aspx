@@ -542,7 +542,7 @@
 
                 $("#tblFacilities tr").each(function (index) {
 
-                    if (index <= 7) {
+                    if (index <= 8) {
                         $(this).find("input[type='text']").prop("readonly", true);
                     }
                 });

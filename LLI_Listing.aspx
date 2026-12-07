@@ -2147,6 +2147,7 @@
 
 
                             	<th>cus_ids</th>
+                                <th>cus_names</th>
                             	<th>loan_natures</th>
                                 <th>securities</th>
                                 
@@ -2203,11 +2204,15 @@
 
        
 
-        <td class="emp-code">
+    <td class="emp-code">
         <%=TableData.Rows[data]["sanction_refno"]%>
     </td> 
-        <td class="emp-code">
+    <td class="emp-code">
         <%=TableData.Rows[data]["cus_ids"]%>
+    </td> 
+
+           <td class="emp-code">
+        <%=TableData.Rows[data]["cus_names"]%>
     </td> 
         <td class="emp-code">
         <%=TableData.Rows[data]["loan_natures"]%>
