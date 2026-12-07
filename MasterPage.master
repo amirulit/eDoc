@@ -311,8 +311,8 @@
 
 
         .skin-blue .wrapper, .skin-blue .main-sidebar, .skin-blue .left-side {
-  background-color: #173b60;
-}
+            background-color: #173b60;
+        }
 
 
 
@@ -497,11 +497,22 @@
           </a>
         </li>
 
-      <%--  <%  
-            if (Role == 1 || Role == 2)
+        <%  
+            if (Role == 81 || Role == 83|| Role == 97 || Role == 99)
             {
-                 %>--%>
+                 %>
         
+
+         <%
+             
+            }
+            else { 
+             
+                   
+                
+             %>   
+
+
          <li>
           <a href="ProfileCreate.aspx">
             <i class="fa fa-arrow-circle-o-right"></i><span>Customer Profile Create</span>
@@ -521,10 +532,13 @@
           </a>
         </li>
 
-<%--
-         <%
-            }
-             %>--%>
+          <%
+          }
+          
+           %>
+      
+
+
 
                <%  
                    if (Role == 1)
@@ -840,8 +854,8 @@
     </section>
     <!-- /.sidebar -->
   </aside>
-            <div class="content-wrapper">
-                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            <div class="content-wrapper" >
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"> 
                 </asp:ContentPlaceHolder>
             </div>
             <footer class="main-footer">

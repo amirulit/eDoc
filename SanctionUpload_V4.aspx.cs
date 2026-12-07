@@ -209,16 +209,11 @@ public partial class SanctionUpload_V4 : System.Web.UI.Page
     {
         var items = new List<DropdownItem>();
 
-        string cs = ConfigurationManager
-            .ConnectionStrings["dbConn"].ConnectionString;
+        String cs = ConfigurationManager.ConnectionStrings["dbConn"].ConnectionString;
 
         using (SqlConnection con = new SqlConnection(cs))
         {
-            using (SqlCommand cmd = new SqlCommand(
-                @"
-            SELECT cus_code,
-                   cus_name + '-' + cus_code AS cid
-            FROM t_CustomerInfo", con))
+            using (SqlCommand cmd = new SqlCommand(@"SELECT cus_code,cus_name + '-' + cus_code AS cid FROM t_CustomerInfo", con))
             {
                 con.Open();
 
@@ -241,6 +236,8 @@ public partial class SanctionUpload_V4 : System.Web.UI.Page
         }
 
         return items;
+
+
     }
 
     [WebMethod]
@@ -249,12 +246,11 @@ public partial class SanctionUpload_V4 : System.Web.UI.Page
     {
         var items = new List<DropdownItem>();
 
-        string cs = ConfigurationManager
-            .ConnectionStrings["dbConn"].ConnectionString;
+        String cs = ConfigurationManager.ConnectionStrings["dbConn"].ConnectionString;
 
         using (SqlConnection con = new SqlConnection(cs))
         {
-            using (SqlCommand cmd = new SqlCommand(    @"SELECT LEFT(loan_nature, 70) AS name, id id FROM t_LoanNature_V2", con))
+            using (SqlCommand cmd = new SqlCommand(@"SELECT LEFT(loan_nature, 70)+'('+convert(varchar(50),child_code)+')' AS name, id id,* FROM t_LoanNature_V2", con))
             {
                 con.Open();
 

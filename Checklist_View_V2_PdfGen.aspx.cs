@@ -491,7 +491,11 @@ font-family:Cambria
                 String required = Convert.ToString(row["required"]);
 
 
-                
+                if (required == "Y")
+                    required = "Yes";
+
+                if (required == "N")
+                    required = "No";
 
                 String status = Convert.ToString(row["status"]);
 
@@ -853,15 +857,13 @@ sb.AppendLine("</tr></tbody></table>");
     
         */
 
-       sb.AppendLine(@"
-<table style='width:100%; border-collapse:collapse;'>
-<tbody><tr>");
+        sb.AppendLine(@"<table style='width:100%; border-collapse:collapse;'><tbody><tr>");
 
-for (int i = 0; i < files.Count; i++)
-{
-    string imagePath = "file:///E:/SOD_Signature/" + files[i].FileName;
+        for (int i = 0; i < files.Count; i++)
+        {
+            string imagePath = "file:///E:/SOD_Signature/" + files[i].FileName;
 
-    sb.AppendLine(String.Format(@"
+            sb.AppendLine(String.Format(@"
         <td style='width:25%; text-align:center; vertical-align:top; padding:10px;'>
             <img src='{0}' width='100' height='80' />
             <br/>
@@ -871,19 +873,19 @@ for (int i = 0; i < files.Count; i++)
             <br/>
             {3}
         </td>",
-        imagePath,
-        files[i].Name,
-        files[i].Designation,
-        files[i].Role
-    ));
+                imagePath,
+                files[i].Name,
+                files[i].Designation,
+                files[i].Role
+            ));
 
-    if ((i + 1) % 3 == 0 && i + 1 < files.Count)
-    {
-        sb.AppendLine("</tr><tr>");
-    }
-}
+            if ((i + 1) % 3 == 0 && i + 1 < files.Count)
+            {
+                sb.AppendLine("</tr><tr>");
+            }
+        }
 
-sb.AppendLine("</tr></tbody></table>");
+        sb.AppendLine("</tr></tbody></table>");
 
 
 
@@ -956,6 +958,7 @@ sb.AppendLine(String.Format(@"
 
 
         String folderPath = @"E:\eDoc_Checklist";
+
         String filePath = Path.Combine(folderPath, drawdown_id + "_Checklist.pdf");
 
         // Create folder if it doesn't exist
@@ -1043,6 +1046,7 @@ sb.AppendLine(String.Format(@"
             command.Parameters.Add(new SqlParameter("@expiry", expiry));
 
         }
+
         command.Parameters.Add(new SqlParameter("@remarks", Obj.remarks));
 
         command.Parameters.Add(new SqlParameter("@file_name", Obj.file_name));

@@ -215,7 +215,7 @@ public partial class LLI_Listing : System.Web.UI.Page
 
 
     [WebMethod(EnableSession = true)]
-    public static List<SSCFileInfo> GetSSCFiles()
+    public static List<SSCFileInfo> GetSSCFiles(Int32 drawdown_id)
     {
         List<SSCFileInfo> list = new List<SSCFileInfo>();
 
@@ -226,7 +226,7 @@ public partial class LLI_Listing : System.Web.UI.Page
         using (SqlCommand cmd = new SqlCommand(@"
         SELECT drawdown_id, file_name, ssc_mode,
                type, create_by, create_date
-        FROM dbo.t_SSC_Files
+        FROM dbo.t_SSC_Files where drawdown_id=" + drawdown_id + @"
         ORDER BY create_date DESC", con))
         {
             con.Open();
@@ -255,6 +255,81 @@ public partial class LLI_Listing : System.Web.UI.Page
         }
 
         return list;
+
+
+    }
+
+
+    [WebMethod(EnableSession = true)]
+    [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+    public static object SaveLLIQuery(int drawdownId, string reason)
+    {
+        try
+        {
+            if (HttpContext.Current.Session["DomainID"] == null)
+            {
+                return new
+                {
+                    Success = false,
+                    Message = "Session expired. Please login again."
+                };
+            }
+
+            if (drawdownId <= 0 || string.IsNullOrWhiteSpace(reason))
+            {
+                return new
+                {
+                    Success = false,
+                    Message = "Invalid query information."
+                };
+            }
+
+            string connectionString =
+                ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                using (SqlCommand cmd = new SqlCommand(@"
+                UPDATE t_LLI_Submissions
+                SET QueryBy_Limit_Unit_Head = @Reason,Status=11
+                WHERE DrawdownId = @DrawdownId", con))
+                {
+                    cmd.Parameters.Add("@Reason", SqlDbType.NVarChar, -1).Value =
+                        reason.Trim();
+
+                    cmd.Parameters.Add("@DrawdownId", SqlDbType.Int).Value =
+                        drawdownId;
+
+                    con.Open();
+
+                    int rows = cmd.ExecuteNonQuery();
+
+                    if (rows > 0)
+                    {
+                        return new
+                        {
+                            Success = true,
+                            Message = "LLI query submitted successfully."
+                        };
+                    }
+
+                    return new
+                    {
+                        Success = false,
+                        Message = "LLI submission record not found."
+                    };
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            // Log exception
+            return new
+            {
+                Success = false,
+                Message = "Unable to submit query. Please contact administrator."
+            };
+        }
     }
     public DataTable Listing()
     {

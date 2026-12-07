@@ -730,11 +730,15 @@
                             }
 
                             $("#btnUpload").attr("auto_id", $("#Hidden1").val());
+
                             $("#btnUpload").css("display", "block");
+
                         }
+
                         else {
                             swal("Error!", "Data not Saved!", "error")
                         }
+
 
                     },
                     error: function () {
@@ -856,9 +860,10 @@
 
                 //alert(cus_type);
 
-                var div = "#div" + cus_type;
+                //var div = "#div" + cus_type;
 
                 div = "#divOwnerInfo";
+
                 //alert(div);
 
 
@@ -866,7 +871,6 @@
                     "PRP": "Propreitorship Owner Info",
                     "PRT": "Partrner Info",
                     "PVT": "Management Body Info",
-                    "PUB": "Management Body Info",
                     "JV": "Joint Company Info",
                     "SOC": "Management Body Info",
                     "NGO": "Management Body Info",
@@ -893,17 +897,20 @@
 
 
 
-                $('#divOwnerInfo').on('shown.bs.modal', function () {
-
-                    $('#ContentPlaceHolder1_Select4,#Select5').select2({
-                        dropdownParent: $('#divOwnerInfo'),
-                        width: '100%' // Prevents 0px width bugs when initialized inside hidden containers
-                    });
-
-                });
 
 
             });
+
+
+            $('#divOwnerInfo').on('shown.bs.modal', function () {
+
+                $('#ContentPlaceHolder1_Select4,#Select5').select2({
+                    dropdownParent: $('#divOwnerInfo'),
+                    width: '100%' // Prevents 0px width bugs when initialized inside hidden containers
+                });
+
+            });
+
 
             $("#btnUpload").click(function () {
 
@@ -1295,7 +1302,7 @@
 <option  value="PRP">Propreitorship</option>
 <option  value="PRT">Partnership</option>
 <option  value="PVT">Private Ltd. Company</option>
-<option  value="PUB">Public Ltd. Company</option>
+<option  value="PVT">Public Ltd. Company</option>
 <option  value="JV">Joint Venture</option>
 <option  value="SOC">Society</option>
 <option  value="NGO">NGO</option>

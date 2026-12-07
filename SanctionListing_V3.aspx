@@ -404,6 +404,7 @@
                     var items = $('#ContentPlaceHolder1_chkList .chkSecurity');
 
                     var html = '<table class="table table-bordered table-condensed">';
+
                     html += '<tbody>';
 
                     for (var i = 0; i < items.length; i += 2) {

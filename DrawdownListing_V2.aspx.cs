@@ -438,6 +438,75 @@ public partial class DrawdownListing_V2 : System.Web.UI.Page
     //}
 
 
+
+
+    [WebMethod(EnableSession = true)]
+    [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+    public static object LockRecord(
+      
+        string drawdownId)
+    {
+        try
+        {
+            // Session validation
+            if (HttpContext.Current.Session["DomainID"] == null)
+            {
+                return new
+                {
+                    Success = false,
+                    Message = "Session expired. Please login again."
+                };
+            }
+
+            string userId = HttpContext.Current.Session["DomainID"].ToString();
+
+            using (SqlConnection con = new SqlConnection(
+                ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString))
+            {
+                using (SqlCommand cmd = new SqlCommand(
+                    @"UPDATE t_Drawdown_V2
+                  SET dm_domain_id = @dm_domain_id,
+                    
+                      locked_date = GETDATE()
+                  WHERE 
+                      drawdown_id = @DrawdownId
+                   ", con))
+                {
+
+                    cmd.Parameters.AddWithValue("@dm_domain_id", userId);
+
+                    con.Open();
+
+                    int result = cmd.ExecuteNonQuery();
+
+                    if (result > 0)
+                    {
+                        return new
+                        {
+                            Success = true,
+                            Message = "Record locked successfully."
+                        };
+                    }
+                    else
+                    {
+                        return new
+                        {
+                            Success = false,
+                            Message = "Record not found or already locked."
+                        };
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            return new
+            {
+                Success = false,
+                Message = "Unable to lock record."
+            };
+        }
+    }
     public DataTable Listing()
     {
 

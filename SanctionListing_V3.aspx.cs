@@ -899,7 +899,7 @@ public partial class SanctionListing_V3 : System.Web.UI.Page
 
         using (SqlConnection con = new SqlConnection(cs))
         {
-            string sql = @"select coll_type,col_type_short  from [dbo].[t_CollType] order by 1 asc ";
+            String sql = @"select coll_type,col_type_short  from [dbo].[t_CollType] order by 1 asc";
 
             using (SqlDataAdapter da = new SqlDataAdapter(sql, con))
             {

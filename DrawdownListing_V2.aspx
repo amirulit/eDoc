@@ -5,7 +5,8 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="Server">
 
 
-
+       <script src="sweet_alert.js" type="text/javascript"></script>
+    <link href="sweet_alert.css" rel="stylesheet" type="text/css" />
 
 
     <style type="text/css">
@@ -53,6 +54,79 @@
 
 
         $(document).ready(function () {
+
+
+
+            $(document).on("click", ".lock", function (e) {
+
+                e.preventDefault();
+
+                var btn = $(this);
+
+                //var autoId = btn.attr("auto-id");
+                //var cusId = btn.attr("cus-id");
+                //var edocId = btn.attr("edoc-id");
+                var drawdownId = btn.attr("drawdown-id");
+
+                swal({
+                    title: "Are you sure?",
+                    text: "Do you want to lock this record?",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#f0ad4e",
+                    confirmButtonText: "Yes, Lock it!",
+                    cancelButtonText: "Cancel",
+                    closeOnConfirm: false
+                },
+                function (isConfirm) {
+
+                    if (isConfirm) {
+
+                        $.ajax({
+                            type: "POST",
+                            url: "DrawdownListing_V2.aspx/LockRecord",
+                            data: JSON.stringify({
+                           
+                                drawdownId: drawdownId
+                            }),
+                            contentType: "application/json; charset=utf-8",
+                            dataType: "json",
+
+                            success: function (response) {
+
+                                if (response.d.Success) {
+
+                                    swal({
+                                        title: "Locked!",
+                                        text: response.d.Message,
+                                        type: "success"
+                                    });
+
+                                    btn
+                                        .removeClass("btn-warning")
+                                        .addClass("btn-default")
+                                        .removeClass("lock")
+                                        .text("Locked")
+                                        .attr("disabled", "disabled");
+
+                                }
+                                else {
+                                    swal("Error!", response.d.Message, "error");
+                                }
+                            },
+
+                            error: function (xhr) {
+                                swal("Error!", "Unable to lock record.", "error");
+                            }
+                        });
+                    }
+                });
+
+            });
+
+
+
+
 
             $('#btnSaveLLI_Remarks').click(function () {
 
@@ -475,6 +549,8 @@
             }
 
 
+
+
             $("#btnSaveLLI_Complete").click(function () {
 
 
@@ -778,8 +854,7 @@
 
                 var drawdownId = $("#btnSSCGenerate").attr("edoc-id");
 
-
-                alert(drawdownId);
+                //alert(drawdownId);
 
                 GenerateSSC(drawdownId);
 
@@ -1924,6 +1999,7 @@
                                      <th>Segment</th>
                                    <th>Loan Amount</th>
                                       <th>Mode</th>
+                                      <th>DM</th>
                                        <th>Status</th>
 
 
@@ -1968,6 +2044,8 @@
 
                         <td><%=TableData.Rows[data]["loan_amount"]%></td>
                        <td><%=TableData.Rows[data]["cad_operation_mode"]%></td>
+
+        <td><%=TableData.Rows[data]["dm_domain_id"]%></td>
 
                        <td>
 
@@ -2056,12 +2134,19 @@
 
                         <a href="#"  class="btn btn-primary btn-xs view" cus-id="<%=TableData.Rows[data]["cus_ids"]%>" cus-type="<%=TableData.Rows[data]["drawdown_id"]%>" auto-id="<%=TableData.Rows[data]["id"]%>"  edoc-id="<%=TableData.Rows[data]["drawdown_id"]%>" drawdown-id="<%=TableData.Rows[data]["dd_id"]%>">View</a>                                    
 
+                            <%  if (Role == 57 || Role == 61 || Role == 63){ %>
+
+                        <a href="#"  class="btn btn-warning btn-xs lock" cus-id="<%=TableData.Rows[data]["cus_ids"]%>" cus-type="<%=TableData.Rows[data]["drawdown_id"]%>" auto-id="<%=TableData.Rows[data]["id"]%>"  edoc-id="<%=TableData.Rows[data]["drawdown_id"]%>" drawdown-id="<%=TableData.Rows[data]["dd_id"]%>">Lock</a>                                    
+
+                            <%
+                            }
+                             %>
 
                         <a href="#"  class="btn btn-success btn-xs pdf" cus-id="<%=TableData.Rows[data]["cus_ids"]%>" cus-type="<%=TableData.Rows[data]["drawdown_id"]%>" auto-id="<%=TableData.Rows[data]["id"]%>"  edoc-id="<%=TableData.Rows[data]["drawdown_id"]%>" drawdown-id="<%=TableData.Rows[data]["dd_id"]%>">Checklist(PDF)</a>                                    
 
 
                          
-                        <a  href="javascript:void(0);"  class="btn btn-info btn-xs docview"  sanction-ids="<%=TableData.Rows[data]["sanction_ids"]%>"  cus-id="<%=TableData.Rows[data]["cus_ids"]%>" cus-type="<%=TableData.Rows[data]["drawdown_id"]%>" auto-id="<%=TableData.Rows[data]["id"]%>"  edoc-id="<%=TableData.Rows[data]["drawdown_id"]%>" drawdown-id="<%=TableData.Rows[data]["dd_id"]%>"  >View(Uploaded Docs)</a>                                    
+                        <a  href="javascript:void(0);"  class="btn btn-info btn-xs docview"  sanction-ids="<%=TableData.Rows[data]["sanction_ids"]%>"  cus-id="<%=TableData.Rows[data]["cus_ids"]%>" cus-type="<%=TableData.Rows[data]["drawdown_id"]%>" auto-id="<%=TableData.Rows[data]["id"]%>"  edoc-id="<%=TableData.Rows[data]["drawdown_id"]%>" drawdown-id="<%=TableData.Rows[data]["dd_id"]%>">View(Uploaded Docs)</a>                                    
  
 
 
@@ -2074,9 +2159,11 @@
                         
                          <a href="#modalSSCGen" data-toggle="modal" class="btn btn-success btn-xs ssc" cus-id="<%=TableData.Rows[data]["cus_ids"]%>" cus-type="<%=TableData.Rows[data]["drawdown_id"]%>" auto-id="<%=TableData.Rows[data]["id"]%>"  edoc-id="<%=TableData.Rows[data]["drawdown_id"]%>" drawdown-id="<%=TableData.Rows[data]["dd_id"]%>">SSC Creation</a>                                    
   
-
+                            <!--
                         <a href="SSCCreation.aspx?v=<%=TableData.Rows[data]["drawdown_id"]%>"  class="btn btn-success btn-xs ssc" cus-id="<%=TableData.Rows[data]["cus_ids"]%>" cus-type="<%=TableData.Rows[data]["drawdown_id"]%>" auto-id="<%=TableData.Rows[data]["id"]%>"  edoc-id="<%=TableData.Rows[data]["drawdown_id"]%>" drawdown-id="<%=TableData.Rows[data]["dd_id"]%>">SSC Creation</a>                                    
-  
+  -->
+
+
 
   <% 
                             }

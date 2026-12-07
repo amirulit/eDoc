@@ -8,8 +8,33 @@
     <script src="sweet_alert.js" type="text/javascript"></script>
     <link href="sweet_alert.css" rel="stylesheet" type="text/css" />
 
+        <script src="View2.js" type="text/javascript"></script>
 
 
+     <style type="text/css">
+
+
+        /* Main modal */
+.modal {
+    z-index: 1050;
+}
+
+/* Query modal should appear above main modal */
+#modalLLIQuery {
+    z-index: 1060;
+}
+
+/* Query modal backdrop */
+.modal-backdrop {
+    z-index: 1040;
+}
+
+/* When query modal is opened, its backdrop */
+.modal-backdrop + .modal-backdrop {
+    z-index: 1055;
+}
+
+    </style>
     <style type="text/css">
 
  
@@ -91,6 +116,253 @@
             background: #fff;
         }
     </style>
+
+       <script type="text/javascript" language="javascript" >
+
+           $(document).ready(function () {
+
+               $("body").on("click", ".lli", function () {
+
+
+                   var drawdown_id = $(this).attr("data-drawdownid");
+
+
+                   //alert(drawdown_id);
+
+
+                   //$("#btnSSCGenerate").attr("edoc-id", edoc_id);
+
+                   //var edoc_id = $("#btnSSCGenerate").attr("edoc-id");
+
+
+                   $("#lblIDLLI2").text(drawdown_id);
+
+                   //alert(drawdown_id);
+
+                   //LoadFacilities(drawdown_id);
+
+                   LoadFacilities_V2(drawdown_id);
+
+
+               });
+
+
+               var facilityData = [];
+
+
+               function LoadFacilities_V2(drawdown_id) {
+
+                   $.ajax({
+                       type: "POST",
+                       url: "LLI_Generate.aspx/GetFacilities_V2",
+                       data: JSON.stringify({
+                           drawdown_id: drawdown_id
+                       }),
+                       contentType: "application/json; charset=utf-8",
+                       dataType: "json",
+
+                       success: function (response) {
+
+                           var data = response.d;
+
+                           BindDynamicTable("tblFacilities", data.Facilities);
+
+                           BindDynamicTable("tblMaster", data.Master);
+
+                           BindDynamicTable("tblGroup", data.Group);
+
+
+
+
+                           $("#facilityModal").modal("show");
+                       },
+
+                       error: function (xhr) {
+                           console.log(xhr.responseText);
+                           alert("Error loading data");
+                       }
+
+                   });
+               }
+
+               function BindDynamicTable(tableId, data) {
+
+                   var table = $("#" + tableId);
+
+                   table.find("thead").empty();
+                   table.find("tbody").empty();
+
+                   if (!data || data.length === 0)
+                       return;
+
+                   var columns = Object.keys(data[0]);
+
+                   // Header
+                   var header = $("<tr>");
+
+                   $.each(columns, function (i, col) {
+                       header.append($("<th>").text(col));
+                   });
+
+                   table.find("thead").append(header);
+
+                   // Body
+
+                   if (tableId == 'tblMaster') {
+
+                       table.find("thead").empty();
+
+                       $.each(data, function (i, row) {
+
+                           $.each(columns, function (j, col) {
+
+                               var tr = $('<tr>');
+
+                               $('<th>')
+                                   .text(col)
+                                   .css({
+                                       'width': '30%',
+                                       'background-color': '#f5f5f5',
+                                       'font-weight': 'bold',
+                                       'padding': '10px',
+                                       'border': '1px solid #ddd'
+                                   })
+                                   .appendTo(tr);
+
+                               $('<td>')
+                                   .text(row[col] == null ? '' : row[col])
+                                   .css({
+                                       'padding': '10px',
+                                       'border': '1px solid #ddd'
+                                   })
+                                   .appendTo(tr);
+
+                               table.find('tbody').append(tr);
+
+                           });
+
+                       });
+
+                   }
+
+                   else if (tableId == 'tblGroup') {
+                       $.each(data, function (i, row) {
+
+                           var tr = $("<tr>");
+
+                           $.each(columns, function (j, col) {
+
+                               tr.append(
+                                   $("<td>").text(row[col] == null ? "" : row[col])
+                               );
+
+                           });
+
+                           table.find("tbody").append(tr);
+
+                       });
+
+                   }
+                   else {
+
+
+                       /*Option:1*/
+                       //$.each(data, function (i, row) {
+                       //    var tr = $("<tr>");
+                       //    $.each(columns, function (j, col) {
+                       //        var cellValue = row[col];
+                       //        if (j === 0) {
+                       //            tr.append(
+                       //                $("<td>").text(cellValue == null ? "" : cellValue)
+                       //            );
+
+                       //        } else {
+                       //            if (row.FieldName === 'drawdown_asked_for' || row.FieldName === 'limit_reference' || row.FieldName === 'customer_name') {
+                       //                console.log("Creating input for:", col);
+                       //                var input = $("<input>", {
+                       //                    type: "text",
+                       //                    class: "form-control facility-input",
+                       //                    "data-row": i,
+                       //                    "data-column": col
+                       //                });
+                       //                input.val(cellValue == null ? "" : cellValue);
+                       //                tr.append(
+                       //                    $("<td>").append(input)
+                       //                );
+
+                       //            } else {
+                       //                tr.append(
+                       //                    $("<td>").text(cellValue == null ? "" : cellValue)
+                       //                );
+                       //            }
+                       //        }
+                       //    });
+                       //    table.find("tbody").append(tr);
+                       //});
+                       /**/
+                       /*Option:2*/
+                       $.each(data, function (i, row) {
+                           var tr = $("<tr>");
+                           $.each(columns, function (j, col) {
+                               var cellValue = row[col];
+                               if (j === 0) {
+                                   tr.append(
+                                       $("<td>").text(cellValue == null ? "" : cellValue)
+                                   );
+
+                               } else {
+                                   var input = $("<input>", {
+                                       type: "text",
+                                       class: "form-control facility-input",
+                                       "data-row": i,
+                                       "data-column": col
+                                   });
+
+                                   input.val(row[col] == null ? "" : row[col]);
+
+                                   tr.append(
+                                       $("<td>").append(input)
+                                   );
+                               }
+                           });
+                           table.find("tbody").append(tr);
+                       });
+
+                       /**/
+                       /*Option"3*/
+                       //$.each(data, function (i, row) {
+                       //    var tr = $("<tr>");
+                       //    $.each(columns, function (j, col) {
+                       //        var cellValue = row[col];
+
+                       //        tr.append(
+                       //            $("<td>").text(cellValue == null ? "" : cellValue)
+                       //        );
+
+                       //    });
+                       //    table.find("tbody").append(tr);
+                       //});
+                       /**/
+                   }
+
+                   text_box_enable_disable();
+
+               }
+
+               function text_box_enable_disable() {
+
+
+                   $("#tblFacilities tr").each(function (index) {
+
+                       if (index <= 7) {
+                           $(this).find("input[type='text']").prop("readonly", true);
+                       }
+                   });
+               }
+
+           });
+
+    </script>
 
      <script type="text/javascript" language="javascript" >
 
@@ -364,7 +636,7 @@
             if (status == 1) {
                 $('#btnLLI_Auth').show();
             }
-            else if (status == 2) {
+            else if (status == 2 || status == 11) {
                 $('#btnLLI_Review').show();
             }
             else if (status == 3) {
@@ -588,12 +860,14 @@
         });
 
 
-        function LoadSSCFiles() {
+        function LoadSSCFiles(drawdown_id) {
 
             $.ajax({
                 type: "POST",
                 url: "LLI_Listing.aspx/GetSSCFiles",
-                data: "{}",
+                data: JSON.stringify({
+                    drawdown_id: drawdown_id
+                }),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
 
@@ -696,7 +970,7 @@
 
             //alert("Button clicked");
 
-            LoadSSCFiles();
+            LoadSSCFiles(drawdownid);
 
 
             $("#sscFilesModal").modal("show");
@@ -996,7 +1270,101 @@
 
             });
 
+            // Open Query Modal
+            $("#btnLLI_Query").on("click", function () {
 
+                $("#txtLLIQueryReason").val("");
+
+                $("#modalLLIQuery").modal("show");
+
+            });
+
+
+
+            //$('#modalLLIQuery').on('shown.bs.modal', function () {
+
+            //    var zIndex = 1060;
+
+            //    $(this).css('z-index', zIndex);
+
+            //    setTimeout(function () {
+
+            //        $('.modal-backdrop').last().css('z-index', 1055);
+
+            //    }, 0);
+
+            //});
+
+
+            // Submit Query
+            $("#btnSubmitLLIQuery").on("click", function () {
+
+                var reason = $.trim($("#txtLLIQueryReason").val());
+
+                if (reason == "") {
+
+                    swal("Warning!", "Please enter query reason.", "warning");
+                    return;
+                }
+
+                //var drawdownId = $("#hdnDrawdownId").val();
+
+
+                var drawdownId = parseInt($('#lblIDLLI').text());
+
+
+
+                if (!drawdownId) {
+                    swal("Error!", "Drawdown ID not found.", "error");
+                    return;
+                }
+
+                $.ajax({
+
+                    type: "POST",
+
+                    url: "LLI_Listing.aspx/SaveLLIQuery",
+
+                    data: JSON.stringify({
+                        drawdownId: parseInt(drawdownId),
+                        reason: reason
+                    }),
+
+                    contentType: "application/json; charset=utf-8",
+
+                    dataType: "json",
+
+                    success: function (response) {
+
+                        var result = response.d;
+
+                        if (result.Success) {
+
+                            $("#modalLLIQuery").modal("hide");
+
+                            swal("Success!", result.Message, "success");
+
+                            // Optional: Refresh LLI information
+                            // LoadLLIDetails();
+
+                        }
+                        else {
+
+                            swal("Error!", result.Message, "error");
+
+                        }
+
+                    },
+
+                    error: function (xhr) {
+
+                        swal("Error!", "Unable to submit LLI query.", "error");
+
+                    }
+
+                });
+
+            });
 
         });
 
@@ -1006,6 +1374,101 @@
     <section class="content"> <!-- Start of table section -->
 
 
+        
+
+ <div class="modal" id="documentModal" tabindex="-1" role="dialog">
+
+  <div class="modal-dialog modal-lg" style="width:90%;">
+
+        <div class="modal-content">
+
+           <div class="modal-header bg-blue">
+                <button type="button" class="close" data-dismiss="modal">
+                    &times;
+                </button>
+                <h4 class="modal-title">Uploaded Documents</h4>
+            </div>
+
+            <div class="modal-body">
+
+                <!-- Document List -->
+                <div id="documentListSection">
+
+                   
+
+                        <div id="documentList"></div>
+                  
+
+                </div>
+
+                <!-- PDF Viewer -->
+                <div id="pdfViewerSection" style="display:none;">
+
+                    <button type="button"
+                            class="btn btn-default btn-sm"
+                            id="btnBackDocuments">
+                        <i class="fa fa-arrow-left"></i> Back to Documents
+                    </button>
+
+                    <hr />
+
+                    <iframe id="pdfFrame"
+                            style="width:100%; height:550px; border:1px solid #ddd;"
+                            frameborder="0">
+                    </iframe>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"
+                        data-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+        <div class="modal" id="queryModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">
+                    &times;
+                </button>
+                <h4 class="modal-title">Query Details</h4>
+            </div>
+
+            <div class="modal-body">
+
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>SL</th>
+                            <th>Query</th>
+                            <th>Query By Role</th>
+                            <th>Create Date</th>
+                            <th>Create By</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="queryDetails">
+                    </tbody>
+                </table>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"
+                        data-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
 
    <div class="modal" id="employeeModal" tabindex="-1">
     <div class="modal-dialog">
@@ -1230,6 +1693,176 @@
 
 
 
+        
+   <div class="modal" id="facilityModal" tabindex="-1">
+
+
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header" style="background:#3c8dbc; color:white; padding:15px 20px;">
+
+                <button type="button" class="close"  data-dismiss="modal"      aria-label="Close" style="color:white; opacity:1; font-size:28px; margin-top:-5px;"><span aria-hidden="true">&times;</span></button>
+
+                <h4 class="modal-title" style="font-weight:bold;">
+                    <i class="fa fa-user-circle"></i>Customer Details
+                </h4>
+
+            </div>
+
+            <div class="modal-body">
+
+
+                ID # <span id="lblIDLLI2" class="badge badge-success"></span>
+
+                <div class="table-responsive">
+                                <table class="table table-bordered" id="tblFacilities_Org">
+                                    <thead class="table-light"></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+
+
+
+
+                
+
+                <hr />
+
+                <h6 class="text-primary">1. Checklist Details</h6>
+                <table class="table table-bordered" id="tblMaster">
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+
+                <hr />
+
+                <h6 class="text-primary">2. Group Info</h6>
+                <table class="table table-bordered" id="tblGroup">
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+
+                <br />
+
+                 <h6 class="text-primary">3. Facility Details</h6>
+                <table class="table table-bordered" id="tblFacilities">
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+
+              
+
+                <br />
+                
+    <h6 class="text-primary">4. Remarks</h6>
+<table class="table table-bordered">
+   
+    <tr>
+        <td>
+            <input id="txtRemarks" type="text" class="form-control"
+                   placeholder="Enter remarks" />
+        </td>
+        <td>
+            <button type="button" id="btnSaveLLI_Remarks"
+                    class="btn btn-primary">
+                <i class="fa fa-save"></i> Save
+            </button>
+        </td>
+    </tr>
+</table>
+
+<h4>Saved Remarks</h4>
+
+<table class="table table-bordered" id="tblRemarks">
+    <thead>
+        <tr>
+            <th>SL</th>
+            <th>Remarks</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="tbodyRemarks">
+    </tbody>
+</table>
+
+
+ </div>
+
+
+ <div class="modal-footer" style="background:#f4f4f4; text-align:center;">
+
+    <button type="button" class="btn btn-success btn-sm" id="btnSaveLLI_Complete">
+        <i class="fa fa-save"></i> Update LLI
+    </button>
+
+    <button type="button" class="btn btn-danger btn-sm" data-dismiss="modal">
+        <i class="fa fa-times"></i> Close
+    </button>
+
+</div>
+        </div>
+    </div>
+</div>
+
+
+
+ <div class="modal" id="modalLLIQuery" tabindex="-1" role="dialog">
+
+    <div class="modal-dialog" role="document">
+
+        <div class="modal-content">
+
+            <div class="modal-header" style="background:#f39c12;color:white;">
+
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+
+                <h4 class="modal-title">
+                    <i class="fa fa-question-circle"></i>
+                    LLI Query
+                </h4>
+
+            </div>
+
+            <div class="modal-body">
+
+                <label>Query Reason <span style="color:red;">*</span></label>
+
+                <textarea id="txtLLIQueryReason"
+                    class="form-control"
+                    rows="4"
+                    placeholder="Enter query reason..."></textarea>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn btn-warning btn-sm"
+                    id="btnSubmitLLIQuery">
+
+                    <i class="fa fa-save"></i> Submit Query
+
+                </button>
+
+                <button type="button" class="btn btn-default btn-sm"
+                    data-dismiss="modal">
+
+                    Close
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
  <div class="modal" id="jsonPreviewModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -1274,7 +1907,7 @@
 
           
  <div class="modal-footer" style="background:#f4f4f4; text-align:center;">
-
+    
 
      <% if (Role ==59 ||Role ==63 ||Role ==67 ) {%>
 
@@ -1299,6 +1932,15 @@
      <button type="button" class="btn btn-success btn-sm" data-status="4" id="btnLLI_Approve">
         <i class="fa fa-save"></i>Approve LLI
     </button>
+
+
+      <button type="button" class="btn btn-warning btn-sm"
+        id="btnLLI_Query">
+        <i class="fa fa-question-circle"></i>Query
+    </button>
+
+
+
          <%
          }
         %>
@@ -1500,13 +2142,16 @@
                                 <th>Checklist ID#</th>
                            
                                 <th>branch_code</th>
+                                <th>sanction_id</th>
                                 <th>sanction_refno</th>
+
+
                             	<th>cus_ids</th>
                             	<th>loan_natures</th>
                                 <th>securities</th>
                                 
                                 
-                              
+                              <th>Query</th>
                                     
                                  
 
@@ -1551,6 +2196,13 @@
     <td class="emp-code">
         <%=TableData.Rows[data]["branch_code"]%>
     </td> 
+
+        <td class="emp-code">
+        <%=TableData.Rows[data]["sanction_ids"]%>
+    </td> 
+
+       
+
         <td class="emp-code">
         <%=TableData.Rows[data]["sanction_refno"]%>
     </td> 
@@ -1567,6 +2219,14 @@
     </td> 
 
 
+<td class="emp-code">
+        <%=TableData.Rows[data]["QueryBy_Limit_Unit_Head"]%>
+    </td> 
+
+
+
+        
+
     <td class="emp-code">
         <%=TableData.Rows[data]["Status2"]%>
     </td> 
@@ -1578,22 +2238,47 @@
 
         <button type="button" data-status="<%=TableData.Rows[data]["Status"] %>"  data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>" class="btn btn-success btn-xs view">View</button>
 
+             <%  if (Role==81)
+                 { %>
+
+         <button type="button" data-status="<%=TableData.Rows[data]["Status"] %>"  data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>" class="btn btn-success btn-xs lli">LLI</button>
+
+        <%} %>
+
+
+
+
+
        <%  if (status==4){ %>
 
         <button type="button" data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>"class="btn btn-success btn-xs Pdf">Pdf</button>
 
+
+
+
+
+
         <%} %>
+
+
+        <a  href="javascript:void(0);"  class="btn btn-info btn-xs docview"  sanction-ids="<%=TableData.Rows[data]["sanction_ids"]%>"   drawdown-id="<%=TableData.Rows[data]["DrawdownId"]%>"  >View(Uploaded Docs)</a>                                    
 
         <button type="button" data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>"class="btn btn-success btn-xs ssc">View(SSC)</button>
 
-        <% if (Role==83){ %>
+        <% 
+            
+           if (Role==83)
+           {
+               
+                %>
 
         <div class="assign-wrapper">
-
-        <button type="button"  data-id="<%=TableData.Rows[data]["Id"] %>" data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>" class="btn btn-warning btn-xs assign">Assign Limit Manager</button>
-</div>
+            <button type="button"  data-id="<%=TableData.Rows[data]["Id"] %>" data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>" class="btn btn-warning btn-xs assign">Assign Limit Manager</button>
+        </div>
         <%
+            
         }
+        
          %>
 
     </td>

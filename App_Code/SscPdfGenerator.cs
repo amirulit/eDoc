@@ -433,8 +433,8 @@ using System.Web;
 
                 AddRow(table, "CFR Number", data.CfrNo, fontLabel, fontValue);
                 AddRow(table, "Branch/Uposhakha Name", data.BranchName, fontLabel, fontValue);
-                AddRow(table, "RM Name", data.RmName, fontLabel, fontValue);
-                AddRow(table, "RM ID", data.RmId, fontLabel, fontValue);
+                //AddRow(table, "RM Name", data.RmName, fontLabel, fontValue);
+                //AddRow(table, "RM ID", data.RmId, fontLabel, fontValue);
                 AddRow(table, "Borrower Name", data.CustomerName, fontLabel, fontValue);
                 AddRow(table, "Approval Authority", data.SancAuthority, fontLabel, fontValue);
                 AddRow(table, "Sanction Reference", data.SancReferenceNo, fontLabel, fontValue);
@@ -442,7 +442,7 @@ using System.Web;
                 AddRow(table, "Nature of Facility", data.LoanNatures, fontLabel, fontValue);
                 AddRow(table, "Limit asked for", data.LoanAmount, fontLabel, fontValue);
                 AddRow(table, "Sanction Expiry", data.ExpDate.ToString(), fontLabel, fontValue);
-                AddRow(table, "CAD Office Note Ref. with Date", "CAD/2026/005", fontLabel, fontValue);
+                //AddRow(table, "CAD Office Note Ref. with Date", "CAD/2026/005", fontLabel, fontValue);
 
                 doc.Add(table);
 
@@ -647,8 +647,8 @@ using System.Web;
 
                 AddRow(table, "CFR Number", data.CfrNo, fontLabel, fontValue);
                 AddRow(table, "Branch/Uposhakha Name", data.BranchName, fontLabel, fontValue);
-                AddRow(table, "RM Name", data.RmName, fontLabel, fontValue);
-                AddRow(table, "RM ID", data.RmId, fontLabel, fontValue);
+                //AddRow(table, "RM Name", data.RmName, fontLabel, fontValue);
+                //AddRow(table, "RM ID", data.RmId, fontLabel, fontValue);
                 AddRow(table, "Borrower Name", data.CustomerName, fontLabel, fontValue);
                 AddRow(table, "Approval Authority", data.SancAuthority, fontLabel, fontValue);
                 AddRow(table, "Sanction Reference", data.SancReferenceNo, fontLabel, fontValue);

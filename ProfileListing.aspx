@@ -142,18 +142,6 @@
 
 
 
-                $("#customerModal").modal('show');
-
-                $('#customerModal').on('shown.bs.modal', function () {
-
-                    $('#ContentPlaceHolder1_Select4,#Select1').select2({
-                        dropdownParent: $('#customerModal'),
-                        width: '100%' // Prevents 0px width bugs when initialized inside hidden containers
-                    });
-
-
-                });
-                
 
 
                 //$('#tblDetails').hide();
@@ -176,6 +164,25 @@
 
 
             });
+
+
+            //$("#customerModal").modal('show');
+
+            $('#customerModal').on('shown.bs.modal', function () {
+
+                $('#ContentPlaceHolder1_Select4,#Select1').select2({
+                    dropdownParent: $('#customerModal'),
+                    width: '100%' // Prevents 0px width bugs when initialized inside hidden containers
+                });
+
+
+            });
+
+
+
+
+
+
 
             $("#ContentPlaceHolder1_Select4").on("change", function () {
 
@@ -542,18 +549,19 @@ $.each(data.Details, function (i, row) {
                                  
                                 <th><select id="Select1" class="form-control">
 
-                                             <option>Propreitorship owner</option>
+                                             <option value=""><--Select--></option>
+                                             <option  value="Propreitorship owner">Propreitorship owner</option>
 
-                                             <option>Partner</option>
-                                              <option>JV</option>
+                                             <option  value="Partner">Partner</option>
+                                              <option  value="JV">JV</option>
 
                                            
 
-<option>Chairman</option>
-<option>Managing Director</option>
-<option>Director</option>
-<option>Accountant</option>
-<option>Secretary</option>
+<option  value="Chairman">Chairman</option>
+<option  value="Managing Director">Managing Director</option>
+<option  value="Director">Director</option>
+<option value="Accountant">Accountant</option>
+<option value="Secretary">Secretary</option>
                                              <option>Others</option>
 
 </select> </th>

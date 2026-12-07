@@ -272,6 +272,12 @@ Upload Not Required
                 String required = Convert.ToString(row["required"]);
                 String status = Convert.ToString(row["status"]);
 
+                if (required == "Y")
+                    required = "Yes";
+
+                if (required == "N")
+                    required = "No";
+
                 if (required == "N")
                     status = "N/A";
 
