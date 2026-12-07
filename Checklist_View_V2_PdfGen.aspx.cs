@@ -739,24 +739,78 @@ font-family:Cambria
         sb.AppendLine("<br/>");
 
 
-
-       String[] files =
+        List<SignatureInfo> files = new List<SignatureInfo>
 {
-    "20060630001_Scan_0002.jpg.jpg",
-    "20070610002_Scan_0001.jpg.jpg"
+    new SignatureInfo
+    {
+        FileName = "20060630001_Scan_0002.jpg.jpg",
+        Name = "MD.SAZZADUR RAHMAN",
+        Designation = "PO",
+        Role = "DM-CAD"
+    },
+
+    new SignatureInfo
+    {
+        FileName = "20070610002_Scan_0001.jpg.jpg",
+        Name = "KALI PADA MOHANTA",
+        Designation = "AVP",
+        Role = "Unit-Head CAD"
+    }
 };
 
-       if (Checklist_File_Type == "Decentralized")
+        if (Checklist_File_Type == "Decentralized")
         {
-            files = new String[]
-    {
-        "20060630001_Scan_0002.jpg.jpg",
-        "20070610002_Scan_0001.jpg.jpg",
-        "20100816035_Signature Khurshed.jpg.jpg",
-        "20130331001_Sig_Misbah.jpg.jpg",
-        "20150406003_Sig_Pallab.jpg.jpg"
-    };
+
+            files = new List<SignatureInfo>();
+
+            files.Add(new SignatureInfo
+            {
+                FileName = "20100816035_Signature Khurshed.jpg.jpg",
+                Name = "Khurshed",
+                Designation = "EO",
+                Role = "RM-Branch"
+            });
+
+            files.Add(new SignatureInfo
+            {
+                FileName = "20130331001_Sig_Misbah.jpg.jpg",
+                Name = "Misbah",
+                Designation = "FAVP",
+                Role = "Credit Incharge"
+            });
+
+            files.Add(new SignatureInfo
+            {
+                FileName = "20150406003_Sig_Pallab.jpg.jpg",
+                Name = "Pallab",
+                Designation = "AVP",
+                Role = "Head Of Branch"
+            });
+
+
+
+
+            files.Add(new SignatureInfo
+            {
+                FileName = "20060630001_Scan_0002.jpg.jpg",
+                Name = "MD.SAZZADUR RAHMAN",
+                Designation = "PO",
+                Role = "DM-CAD"
+            });
+
+            files.Add(new SignatureInfo
+            {
+                FileName = "20070610002_Scan_0001.jpg.jpg",
+                Name = "KALI PADA MOHANTA",
+                Designation = "AVP",
+                Role = "Unit-Head CAD"
+            });
+
+
+
         }
+
+
 
         //If approved
         if (Status == 36)
@@ -799,21 +853,37 @@ sb.AppendLine("</tr></tbody></table>");
     
         */
 
-        sb.AppendLine("<table style='width:100%; border-collapse:collapse;'><tbody><tr>");
+       sb.AppendLine(@"
+<table style='width:100%; border-collapse:collapse;'>
+<tbody><tr>");
 
-        for (int i = 0; i < files.Length; i++)
-        {
-            String imagePath = "file:///E:/SOD_Signature/" + files[i];
+for (int i = 0; i < files.Count; i++)
+{
+    string imagePath = "file:///E:/SOD_Signature/" + files[i].FileName;
 
-            sb.AppendLine(String.Format(@"
-        <td style='width:25%; text-align:center; vertical-align:top;'>
+    sb.AppendLine(String.Format(@"
+        <td style='width:25%; text-align:center; vertical-align:top; padding:10px;'>
             <img src='{0}' width='100' height='80' />
-            <br />
-            Name
-            <br />
-            Designation
-            <br />
-        </td>", imagePath));
+            <br/>
+            <strong>{1}</strong>
+            <br/>
+            {2}
+            <br/>
+            {3}
+        </td>",
+        imagePath,
+        files[i].Name,
+        files[i].Designation,
+        files[i].Role
+    ));
+
+    if ((i + 1) % 3 == 0 && i + 1 < files.Count)
+    {
+        sb.AppendLine("</tr><tr>");
+    }
+}
+
+sb.AppendLine("</tr></tbody></table>");
 
 
 
@@ -845,15 +915,7 @@ sb.AppendLine(String.Format(@"
             */
 
 
-
-            if ((i + 1) % 4 == 0 && i + 1 < files.Length)
-            {
-                sb.AppendLine("</tr><tr>");
-            }
-        }
-
-        sb.AppendLine("</tr></tbody></table>");
-
+ 
 
 
 
@@ -931,6 +993,14 @@ sb.AppendLine(String.Format(@"
 
     }
 
+
+    public class SignatureInfo
+    {
+        public string FileName { get; set; }
+        public string Name { get; set; }
+        public string Designation { get; set; }
+        public string Role { get; set; }
+    }
 
 
     [WebMethod(EnableSession = true)]
@@ -1297,6 +1367,8 @@ OTHER DOCUMENTS
 
 
             Status = Convert.ToInt32(TableData_Drawdown_Info.Rows[0]["cad_operation_mode"].ToString());
+
+
 
             //GridView1.DataSource = Ds.Tables[18];
             //GridView1.DataBind();

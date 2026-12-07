@@ -1498,15 +1498,17 @@
                             <tr>
                         		<th>ID#</th>
                                 <th>Checklist ID#</th>
-                                <!--
-                            	<th>Name</th>
-                            	<th>Designation</th>
-                                <th>Domain ID</th>
-                                <th>Role</th>
-                                <th>Branch Code</th>
-                                <th>Branch Name</th>
+                           
+                                <th>branch_code</th>
+                                <th>sanction_refno</th>
+                            	<th>cus_ids</th>
+                            	<th>loan_natures</th>
+                                <th>securities</th>
+                                
+                                
+                              
                                     
-                                    -->
+                                 
 
                                 <th>Status</th>
                             	<th>Action</th>
@@ -1546,7 +1548,26 @@
     </td> 
 
 
-          <td class="emp-code">
+    <td class="emp-code">
+        <%=TableData.Rows[data]["branch_code"]%>
+    </td> 
+        <td class="emp-code">
+        <%=TableData.Rows[data]["sanction_refno"]%>
+    </td> 
+        <td class="emp-code">
+        <%=TableData.Rows[data]["cus_ids"]%>
+    </td> 
+        <td class="emp-code">
+        <%=TableData.Rows[data]["loan_natures"]%>
+    </td> 
+
+        
+    <td class="emp-code">
+        <%=TableData.Rows[data]["securities"]%>
+    </td> 
+
+
+    <td class="emp-code">
         <%=TableData.Rows[data]["Status2"]%>
     </td> 
 
