@@ -29,7 +29,20 @@
 
         $(document).ready(function () {
 
+            $(document).on("change", "input[type='file'][id^='fileInput_']", function () {
 
+                var docId = $(this).attr("id").replace("fileInput_", "");
+
+                var $saveButton = $("#btnSave_" + docId);
+
+                if (this.files && this.files.length > 0) {
+                    $saveButton.val("Upload & Save");
+                }
+                else {
+                    $saveButton.val("Save");
+                }
+
+            });
 
         });
 
@@ -410,8 +423,8 @@
 
 
 
-                alert(data_id);
-                alert(cus_id);
+                //alert(data_id);
+                //alert(cus_id);
 
                 //alert(div_name);
 
@@ -568,9 +581,9 @@
                     return false;
                 }
 
-                alert(required);
+                //alert(required);
 
-                alert(data_id + '-' + div_name);
+                //alert(data_id + '-' + div_name);
 
                 var expiry = $("#txtExpiry_" + data_id).val();
                 if (expiry_req == "Y") {
@@ -885,8 +898,28 @@
                         $('#tblAnyOthDoc').find('tbody').empty();
                         //console.log(data.d);
                         for (var i = 0; i < data.d.length; i++) {
+
+
+                            var row = data.d[i];
+
+
+                            /*
                             $("#tblAnyOthDoc").append(
                                 "<tr><td>" + data.d[i].doc_sl + "</td><td>" + data.d[i].doc_name + "</td><td>" + data.d[i].status + "</td><td>" + data.d[i].details + "</td><td>" + data.d[i].deadline + "</td></tr>");
+
+                                */
+
+
+                            $("#tblAnyOthDoc").append(
+                 "<tr>" +
+                 "<td>" + row.doc_sl + "</td>" +
+                 "<td>" + row.doc_name + "</td>" +
+                 "<td>" + row.status + "</td>" +
+                 "<td>" + row.details + "</td>" +
+                 "<td>" + row.deadline + "</td>" +
+                 "<td><button type='button' class='btn btn-danger btn-xs btnDeleteOtherDoc' data-id='" + row.id + "'>Delete</button></td>" +
+                 "</tr>"
+             );
                         }
                     },
                     error: function () {
@@ -898,6 +931,45 @@
 
 
             }
+
+
+
+
+
+            $(document).on("click", ".btnDeleteOtherDoc", function () {
+
+                var id = $(this).attr("data-id");
+
+                //alert(id);
+
+                if (!confirm("Are you sure you want to delete this document?")) {
+                    return;
+                }
+
+                $.ajax({
+                    type: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    url: "DocumentUpload_V10_New_Mapping_Drawdown.aspx/DeleteOtherDoc",
+                    data: JSON.stringify({ id: parseInt(id) }),
+                    dataType: "json",
+
+                    success: function (response) {
+
+                        if (response.d === true) {
+                            //alert("Document deleted successfully.");
+                            Load_AnyOthDoc_Status();
+                        }
+                        else {
+                            alert("Unable to delete document.");
+                        }
+                    },
+
+                    error: function () {
+                        alert("Error while deleting document.");
+                    }
+                });
+
+            });
 
             $(".confirm").click(function () {
 
@@ -1813,6 +1885,7 @@
 
                 //$row.find('.Delete').toggle(isNo);
 
+ 
             }
 
             // Apply rules to all rows on page load
@@ -2683,11 +2756,42 @@
                             <td class="tdTopLeft">
                                 <input id="txtExpiry_<%=doc_id %>" type="text" class="datepicker" style="width: 80px;"
                                     value="<%=expiry %>" <%= (expiry_req == "Y") ? "" : "disabled" %> />
+
+
                                 <% if (expiry_req == "Y")
                                    { %>
                                 <span style="color: Red; font-weight: bold;">***</span>
                                 <%} %>
+
+
                             </td>
+
+
+
+                            <!--
+
+
+                                <td class="tdTopLeft">
+
+    <input id="txtExpiry_<%=doc_id %>"
+           type="text"
+           class="<%= (expiry_req == "Y") ? "datepicker" : "" %>"
+           style="width:80px;"
+           value="<%=expiry %>"
+           <%= (expiry_req == "Y") ? "" : "disabled='disabled'" %> />
+
+    <% if (expiry_req == "Y") { %>
+        <span style="color:Red;font-weight:bold;">***</span>
+    <% } %>
+
+</td>
+
+
+                                -->
+
+
+
+
                             <td class="tdTopLeft">
                                 <input id="txtRemarks_<%=doc_id %>" type="text" value="<%=remarks %>" />
                             </td>
@@ -2698,6 +2802,7 @@
                                 <!-- <input id="btnSave_<%=doc_id%>" type="button" value="<%= TableData.Rows[data]["c_required"].ToString() == "Y" ? "Upload & Save" : "Save" %>" class="save" data-id="<%=doc_id%>" div-name="<%=DocType[i]%>" data-expiry="<%=expiry_req%>" /> -->
 
                                 <input id="btnSave_<%=doc_id%>" type="button" value="Save" class="save" data-id="<%=doc_id%>" div-name="<%=DocType[i]%>" data-expiry="<%=expiry_req%>" />
+
                                 <input id="btnView<%=DocType[i]%>_<%=doc_id %>" type="button" value="View" class="View"
                                     data-id="<%=doc_id%>" file-name="<%=file_name%>" <%  if (file_name!=""){ %> style="display: block;"
                                     <%}else{%> style="display: none;" <%} %> />
@@ -2812,7 +2917,7 @@
                                 SL
                             </th>
                             <th>
-                                Exception Details
+                                Document Name
                             </th>
                             <th>
                                 Status
@@ -2822,6 +2927,9 @@
                             </th>
                             <th>
                                 Comply Date
+                            </th>
+                             <th>
+                                Action
                             </th>
                         </tr>
                     </thead>
@@ -2846,6 +2954,14 @@
                             </td>
                             <td>
                                 <%=TableData_AnyOtherDocument.Rows[data]["deadline"]%>
+                            </td>
+                            <td>
+                                 <%=TableData_AnyOtherDocument.Rows[data]["deadline"]%>
+
+
+                                <button type='button' class='btn btn-danger btn-xs btnDeleteOtherDoc' data-id="<%=TableData_AnyOtherDocument.Rows[data]["id"]%>">Delete</button>
+
+
                             </td>
                         </tr>
                         <%
@@ -3004,6 +3120,42 @@
             <img id="imageViewer" src="" alt="Image" style="width: 100%; height: auto;" />
         </div>
     </div>
+
+
+
+        
+    <script type="text/javascript" language="javascript">
+      /*
+            $(document).ready(function () {
+
+                $("input[id^='txtExpiry_']").each(function () {
+                    if ($(this).is("[disabled]")) {
+                        $(this).datepicker("disable");
+                        $(this).prop("disabled", true);
+                    }
+
+
+                    console.log(
+    this.id,
+    $(this).attr("disabled"),
+    $(this).prop("disabled")
+);
+                });
+
+
+
+
+            });
+
+        
+        */
+
+
+
+
+        </script> 
+
+
     </form>
 </body>
 </html>

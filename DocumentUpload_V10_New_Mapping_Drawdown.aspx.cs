@@ -1113,7 +1113,7 @@ select id,doc_name,status,details,deadline from t_OtherDocuments where drawdown_
 
         command.Parameters.Add(new SqlParameter("@drawdown_id", Obj.drawdown_id));
         command.Parameters.Add(new SqlParameter("@doc_name", Obj.doc_name));
-        command.Parameters.Add(new SqlParameter("@status", Obj.status));
+        command.Parameters.Add(new SqlParameter("@status", Obj.status == "Part"?"Not Obtained":Obj.status));
         command.Parameters.Add(new SqlParameter("@details", Obj.details));
         command.Parameters.Add(new SqlParameter("@deadline", Obj.deadline));
         command.Parameters.Add(new SqlParameter("@input_by", "test"));
@@ -1348,6 +1348,8 @@ select id,doc_name,status,details,deadline from t_OtherDocuments where drawdown_
 
     public class ExceptionData
     {
+
+        public Int32 id;
         public Int32 doc_sl;
         public String doc_name;
         public String status;
@@ -1358,7 +1360,19 @@ select id,doc_name,status,details,deadline from t_OtherDocuments where drawdown_
 
     }
 
+    public class OtherData
+    {
 
+        public Int32 id;
+        public Int32 doc_sl;
+        public String doc_name;
+        public String status;
+        public String details;
+
+        public String deadline;
+
+
+    }
 
     /*
     [WebMethod]
@@ -1532,6 +1546,8 @@ select id,doc_name,status,details,deadline from t_OtherDocuments where drawdown_
 
         return msg;
 
+
+
     }
 
     [WebMethod(EnableSession = true)]
@@ -1585,13 +1601,15 @@ select id,doc_name,status,details,deadline from t_OtherDocuments where drawdown_
 
 
     [WebMethod]
-    public static ExceptionData[] GetDataAnyOthDoc(Int32 drawdown_id) //Show the details of the data after insert in HTML Table
+    public static OtherData[] GetDataAnyOthDoc(Int32 drawdown_id) //Show the details of the data after insert in HTML Table
     {
+
+
         String ConStr = @"Data Source=.;Initial Catalog=db_CAD;Integrated Security=False;User ID=sa;Password=Mbl@1234;Connection Timeout=0";
 
         DataTable TableData = new DataTable();
 
-        var details = new List<ExceptionData>();
+        var details = new List<OtherData>();
 
         using (var con = new SqlConnection(ConStr))
         {
@@ -1601,6 +1619,8 @@ select id,doc_name,status,details,deadline from t_OtherDocuments where drawdown_
             //const string query = "select row_number() over (order by id asc )  doc_sl  ,o.* from [dbo].[t_OtherDocuments] o  ";
             using (var cmd = new SqlCommand(query, con))
             {
+
+
                 cmd.Parameters.AddWithValue("@drawdown_id", drawdown_id);
 
 
@@ -1611,18 +1631,38 @@ select id,doc_name,status,details,deadline from t_OtherDocuments where drawdown_
                     TableData.Clear();
                     sda.Fill(TableData);
                     details.AddRange(from DataRow dtrow in TableData.Rows
-                                     select new ExceptionData
+                                     select new OtherData
                                      {
+                                         id = Convert.ToInt32(dtrow["id"]),
                                          doc_sl = Convert.ToInt32(dtrow["doc_sl"]),
                                          doc_name = dtrow["doc_name"].ToString(),
                                          status = dtrow["status"].ToString(),
                                          details = dtrow["details"].ToString(),
                                          deadline = dtrow["deadline"].ToString(),
                                      });
+
+
                 }
             }
         }
 
         return details.ToArray();
+    }
+
+
+    [WebMethod(EnableSession = true)]
+    public static bool DeleteOtherDoc(int id)
+    {
+        using (SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString))
+        {
+            using (SqlCommand cmd = new SqlCommand("DELETE FROM t_OtherDocuments WHERE id = @id", con))
+            {
+                cmd.Parameters.Add("@id", SqlDbType.Int).Value = id;
+
+                con.Open();
+
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
     }
 }
