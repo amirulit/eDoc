@@ -322,64 +322,55 @@
       
 
 
+      <div class="row">
+        <div class="col-md-3 col-sm-6 col-xs-12">
+          <div class="info-box">
+            <span class="info-box-icon bg-aqua"><i class="ion ion-ios-gear-outline"></i></span>
 
-        <div class="row">
-
-    <div class="col-lg-3 col-xs-6">
-        <div class="small-box bg-aqua">
-            <div class="inner">
-                <h3>
-                   <%-- <asp:Label ID="lblUploadedSanction" runat="server" Text="0"></asp:Label>--%><%=tot_lli %>
-                </h3>
-                <p>Total LLI</p>
+            <div class="info-box-content">
+              <span class="info-box-text">Total LLI</span>
+              <span class="info-box-number"><%=tot_lli %></span>
             </div>
-            <div class="icon">
-                <i class="ion ion-bag"></i>
-            </div>
-           <a href="javascript:void(0);" class="small-box-footer" onclick="openNewWindow('Dashboard_Uploaded.aspx',1)">
-    More info <i class="fa fa-arrow-circle-right"></i>
-</a>
+            <!-- /.info-box-content -->
+          </div>
+          <!-- /.info-box -->
         </div>
-    </div>
+        <!-- /.col -->
+        <div class="col-md-3 col-sm-6 col-xs-12">
+          <div class="info-box">
+            <span class="info-box-icon bg-red"><i class="fa fa-google-plus"></i></span>
 
-    <div class="col-lg-3 col-xs-6">
-        <div class="small-box bg-green">
-            <div class="inner">
-                <h3>
-                    <%--<asp:Label ID="lblPendingSanction" runat="server" Text="0"></asp:Label>--%>
-                    <%=tot_ongoing_lli %>
-                </h3>
-                <p>On Going LLI</p>
+            <div class="info-box-content">
+              <span class="info-box-text">On Going LLI</span>
+              <span class="info-box-number"><%=tot_ongoing_lli %></span>
             </div>
-            <div class="icon">
-                <i class="ion ion-stats-bars"></i>
-            </div>
-            <a href="#" class="small-box-footer" onclick="openNewWindow('Dashboard_Ongoing.aspx',0)">
-                More info <i class="fa fa-arrow-circle-right"></i>
-            </a>
+            <!-- /.info-box-content -->
+          </div>
+          <!-- /.info-box -->
         </div>
-    </div>
- 
+        <!-- /.col -->
 
-        <div class="col-lg-3 col-xs-6">
-        <div class="small-box  bg-info">
-            <div class="inner">
-                <h3>
-                   <%-- <asp:Label ID="lblTotalUsers" runat="server" Text="0"></asp:Label>--%>
-                <%= tot_user %>
-                </h3>
-                <p>Total Users</p>
+      
+
+        <div class="col-md-3 col-sm-6 col-xs-12">
+          <div class="info-box">
+            <span class="info-box-icon bg-green"><i class="ion ion-ios-cart-outline"></i></span>
+
+            <div class="info-box-content">
+              <span class="info-box-text">Total Users</span>
+              <span class="info-box-number"><%= tot_user %></span>
             </div>
-            <div class="icon">
-                <i class="ion   ion-person-add"></i>
-            </div>
-            <a href="#" class="small-box-footer"  onclick="openNewWindow('Dashboard_UserList.aspx',1)">
-                More info <i class="fa fa-arrow-circle-right"></i>
-            </a>
+            <!-- /.info-box-content -->
+          </div>
+          <!-- /.info-box -->
         </div>
-    </div>
+       
+      </div> 
 
-</div>
+
+
+        <!---->
+         
 
         
        <%
@@ -468,6 +459,57 @@
     </div>
 
 </div>
+
+
+
+        
+
+
+      <div class="row">
+        <div class="col-md-3 col-sm-6 col-xs-12">
+          <div class="info-box">
+            <span class="info-box-icon bg-aqua"><i class="ion ion-ios-gear-outline"></i></span>
+
+            <div class="info-box-content">
+              <span class="info-box-text">Total LLI</span>
+              <span class="info-box-number"><%=tot_lli %></span>
+            </div>
+            <!-- /.info-box-content -->
+          </div>
+          <!-- /.info-box -->
+        </div>
+        <!-- /.col -->
+        <div class="col-md-3 col-sm-6 col-xs-12">
+          <div class="info-box">
+            <span class="info-box-icon bg-red"><i class="fa fa-google-plus"></i></span>
+
+            <div class="info-box-content">
+              <span class="info-box-text">On Going LLI</span>
+              <span class="info-box-number"><%=tot_ongoing_lli %></span>
+            </div>
+            <!-- /.info-box-content -->
+          </div>
+          <!-- /.info-box -->
+        </div>
+        <!-- /.col -->
+
+      
+
+<%--        <div class="col-md-3 col-sm-6 col-xs-12">
+          <div class="info-box">
+            <span class="info-box-icon bg-green"><i class="ion ion-ios-cart-outline"></i></span>
+
+            <div class="info-box-content">
+              <span class="info-box-text">Total Users</span>
+              <span class="info-box-number"><%= tot_user %></span>
+            </div>
+         
+          </div>
+       
+        </div>
+       
+      </div> --%>
+
         
        <%
           }
@@ -595,7 +637,7 @@
           <!-- /.info-box -->
         </div>
         <!-- /.col -->
-      </div>--%>
+      </div> 
       
       
    <%-- <a href="#teacherDetails" data-toggle="modal" onclick="teacherDetails(this);" data-id="1">Test Modal</a>--%>

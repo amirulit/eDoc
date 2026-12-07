@@ -267,6 +267,13 @@ public partial class Dashboard : System.Web.UI.Page
                         //Response.Write("Uploaded: " + tot_uploaded + "<br/>");
                         //Response.Write("Pending: " + tot_pending + "<br/>");
                         //Response.Write("Total Users: " + tot_user + "<br/>");
+
+
+                        tot_ongoing_lli = Convert.ToInt32(
+                           dr["ongoing_lli"]);
+
+                        tot_lli = Convert.ToInt32(
+                            dr["total_lli"]);
                     }
                 }
             }
