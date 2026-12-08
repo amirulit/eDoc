@@ -290,7 +290,7 @@ function renderTable() {
         var checkbox = $("<input>", {
             type: "checkbox",
             class: "loan-checkbox",
-            value: index
+            value: "Y"
         });
 
         $("<td>").append(checkbox).appendTo(tr);
@@ -749,14 +749,23 @@ $(document).ready(function () {
             customerName = customerName.split("-")[0];
 
 
+
+            var isChecked = $row.find(".loan-checkbox").is(":checked");
+            var isInnerLimit = isChecked ? "Y" : "N";
+
+
+
             // Push the structured object into your loans array
+
+
             facilityDetails.push({
                 CustomerCode: customerCode,
                 CustomerName: customerName,
                 LoanNature: loanNature,
                 Currency: currency,
                 Amount: amount,
-                Validity: validity
+                Validity: validity,
+                InnerLimit: isInnerLimit
             });
 
 
