@@ -522,15 +522,15 @@ INSERT INTO [dbo].[t_Group]
 
                         childHtml.Append("<tr>");
 
-                        childHtml.Append("<td>");
+                        childHtml.Append("<td style='width:25%;'>");
                         childHtml.Append(HttpUtility.HtmlEncode(childCode));
                         childHtml.Append("</td>");
 
-                        childHtml.Append("<td>");
+                        childHtml.Append("<td style='width:25%;'>");
                         childHtml.Append(HttpUtility.HtmlEncode(childName));
                         childHtml.Append("</td>");
 
-                        childHtml.Append("<td>");
+                        childHtml.Append("<td style='width:25%;'>");
 
                         childHtml.Append("<button type='button' class='btn btn-danger btn-xs' ");
                         childHtml.Append("onclick=\"deleteChildCompany('");
@@ -610,14 +610,13 @@ INSERT INTO [dbo].[t_Group]
             }
 
 
-
+            /*
             foreach (DataRow single in dtSingle.Rows)
             {
                 DataRow newRow = dtMother.NewRow();
 
                 // First two columns remain empty
-                newRow[0] = DBNull.Value;
-
+                newRow[0] = DBNull.Value; 
                 newRow[1] = DBNull.Value;
 
                 // Third column contains both dtSingle columns
@@ -626,8 +625,41 @@ INSERT INTO [dbo].[t_Group]
                 dtMother.Rows.Add(newRow);
 
             }
+            */
 
+            foreach (DataRow single in dtSingle.Rows)
+            {
+                DataRow newRow = dtMother.NewRow();
 
+                newRow[0] = DBNull.Value;
+                newRow[1] = DBNull.Value;
+
+                StringBuilder sb = new StringBuilder();
+
+                sb.Append("<table class='table table-bordered table-condensed' ");
+
+                sb.Append("<tr>");
+
+                sb.Append("<td style='width:25%;'>");
+                sb.Append(HttpUtility.HtmlEncode(Convert.ToString(single[0])));
+                sb.Append("</td>");
+
+                sb.Append("<td style='width:25%;'>");
+                sb.Append(HttpUtility.HtmlEncode(Convert.ToString(single[1])));
+                sb.Append("</td>");
+
+                sb.Append("<td style='width:25%;'>");
+                sb.Append("");
+                sb.Append("</td>");
+
+                sb.Append("</tr>");
+
+                sb.Append("</table>");
+
+                newRow[2] = sb.ToString();
+
+                dtMother.Rows.Add(newRow);
+            }
 
             TableData = dtMother;
 

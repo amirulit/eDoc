@@ -1345,7 +1345,11 @@
 
                 var drawdown_id = $(this).attr("drawdown-id");
 
-                alert(drawdown_id);
+                var button = $(this);
+
+                button.prop("disabled", true);
+
+                //alert(drawdown_id);
 
                 $.ajax({
 

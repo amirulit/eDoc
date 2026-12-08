@@ -629,6 +629,9 @@
                 $.ajax({
 
                     url: 'WebService3.asmx/UploadFiles_6',
+
+                    //url: 'UploadFiles.ashx',
+
                     type: 'POST',
                     data: formData,
                     cache: false,
@@ -636,12 +639,27 @@
                     processData: false,
                     success: function (fileName) {
 
+                        /*
+                        
+                        
+        var result = typeof response === "string"
+            ? JSON.parse(response)
+            : response;
+
+        if (result.success) {
+            alert("File uploaded successfully: " + result.fileName);
+        }
+                        
+                        */
+
+
+
                         $("#div" + div_name + "StatusText_" + data_id).html('Uploaded');
 
                         //$("#fileProgress").hide();
                         //$("#lblMessage").html("<b>" + fileName + "</b> has been uploaded.");
 
-                        alert(cus_id);
+                        //alert(cus_id);
 
                         $("#btnView" + div_name + "_" + data_id).css("display", "block");
                         $("#btnView" + div_name + "_" + data_id).attr("cusid", cus_id);
