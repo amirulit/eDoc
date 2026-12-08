@@ -786,11 +786,9 @@ public partial class LLI_Listing : System.Web.UI.Page
 
                 using (SqlCommand cmd = new SqlCommand(query, con))
                 {
-                    cmd.Parameters.Add("@DrawdownId", SqlDbType.Int)
-                        .Value = drawdownid;
+                    cmd.Parameters.Add("@DrawdownId", SqlDbType.Int).Value = drawdownid;
 
-                    cmd.Parameters.Add("@FacilitiesJson", SqlDbType.NVarChar, -1)
-                        .Value = facilitiesJson;
+                    cmd.Parameters.Add("@FacilitiesJson", SqlDbType.NVarChar, -1).Value = facilitiesJson;
 
                     Int32 rows = cmd.ExecuteNonQuery();
 
