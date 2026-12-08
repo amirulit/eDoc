@@ -597,7 +597,7 @@ $(document).on('click', '.cancel-mother', function () {
                             <tr>
                         		<th>Group Code ID</th>
                             	<th>Group Name</th>
-                            	<th>Sister Company Deatils</th>
+                            	<th>Sister/Single Company Deatils</th>
               
                             <%--	<th>Action</th>--%>
                                 </tr>

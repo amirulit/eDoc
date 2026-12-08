@@ -481,12 +481,14 @@ INSERT INTO [dbo].[t_Group]
 
             DataTable dtMother = ds.Tables[0].Copy();
             DataTable dtChild = ds.Tables[1];
+            DataTable dtSingle = ds.Tables[2];
 
             if (!dtMother.Columns.Contains("ChildDetails"))
             {
                 dtMother.Columns.Add("ChildDetails", typeof(string));
             }
             StringBuilder childHtml = new StringBuilder();
+
             foreach (DataRow mother in dtMother.Rows)
             {
                 string motherCode = Convert.ToString(mother["cus_code"]).Trim();
@@ -510,7 +512,7 @@ INSERT INTO [dbo].[t_Group]
                 */
                 if (details.Length > 0)
                 {
-                    childHtml.Append("<table class='table table-bordered table-striped' id='tbl_"+motherCode+"'>");
+                    childHtml.Append("<table class='table table-bordered table-condensed' id='tbl_"+motherCode+"'>");
                     childHtml.Append("<tbody>");
 
                     foreach (DataRow detail in details)
@@ -540,6 +542,9 @@ INSERT INTO [dbo].[t_Group]
                         childHtml.Append("</td>");
 
                         childHtml.Append("</tr>");
+
+
+
                     }
 
 
@@ -555,7 +560,7 @@ INSERT INTO [dbo].[t_Group]
                     //childHtml.Append("<span class='text-muted'>No Child Company Found</span>");
                     //childHtml.Append("<span class='text-muted'></span>");
                     childHtml.Append("<div class='text-muted'>");
-                    childHtml.Append("<table class='table table-bordered table-striped' id='tbl_" + motherCode + "'>");
+                    childHtml.Append("<table class='table table-bordered table-condensed' id='tbl_" + motherCode + "'>");
                     childHtml.Append("</table>");
                     childHtml.Append("</div>");
 
@@ -589,7 +594,7 @@ INSERT INTO [dbo].[t_Group]
                 childHtml.Append("class='btn btn-success btn-xs save-child' ");
                 childHtml.Append("cus-id='");
                 childHtml.Append(HttpUtility.HtmlAttributeEncode(motherCode));
-                childHtml.Append("' style='margin-top:5px;'>Save</button>");
+                childHtml.Append("'style='margin-top:5px;'>Save</button>");
 
                 childHtml.Append("<button type='button' ");
                 childHtml.Append("class='btn btn-default btn-xs cancel-child' ");
@@ -603,6 +608,25 @@ INSERT INTO [dbo].[t_Group]
 
 
             }
+
+
+
+            foreach (DataRow single in dtSingle.Rows)
+            {
+                DataRow newRow = dtMother.NewRow();
+
+                // First two columns remain empty
+                newRow[0] = DBNull.Value;
+
+                newRow[1] = DBNull.Value;
+
+                // Third column contains both dtSingle columns
+                newRow[2] = Convert.ToString(single[0]) + " - " + Convert.ToString(single[1]);
+
+                dtMother.Rows.Add(newRow);
+
+            }
+
 
 
             TableData = dtMother;
