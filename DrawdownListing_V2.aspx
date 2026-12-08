@@ -68,6 +68,8 @@
                 //var edocId = btn.attr("edoc-id");
                 var drawdownId = btn.attr("drawdown-id");
 
+                //alert(drawdownId);
+
                 swal({
                     title: "Are you sure?",
                     text: "Do you want to lock this record?",
@@ -118,6 +120,7 @@
                             error: function (xhr) {
                                 swal("Error!", "Unable to lock record.", "error");
                             }
+
                         });
                     }
                 });
@@ -160,9 +163,12 @@
 
                 $(this).closest('tr').remove();
 
+
                 $('#tbodyRemarks tr').each(function (index) {
                     $(this).find('td:first').text(index + 1);
                 });
+
+
 
             });
 
@@ -237,6 +243,8 @@
                 //LoadFacilities(drawdown_id);
 
                 LoadFacilities_V2(drawdown_id);
+
+
 
 
             });
@@ -2020,12 +2028,14 @@
 
         //var last_renew_dt = "";
         int status;
+        string dm = "";
 
         if (TableData.Rows.Count > 0)
         {
             for (var data = 0; data < TableData.Rows.Count; data++)
             {
-
+                dm = TableData.Rows[data]["dm_domain_id"].ToString();
+                
                 status = Convert.ToInt32(TableData.Rows[data]["status"]);
                             
 %>
@@ -2049,7 +2059,7 @@
                         <td><%=TableData.Rows[data]["loan_amount"]%></td>
                        <td><%=TableData.Rows[data]["cad_operation_mode"]%></td>
 
-        <td><%=TableData.Rows[data]["dm_domain_id"]%></td>
+        <td><%=dm %></td>
 
                        <td>
 
@@ -2138,9 +2148,9 @@
 
                         <a href="#"  class="btn btn-primary btn-xs view" cus-id="<%=TableData.Rows[data]["cus_ids"]%>" cus-type="<%=TableData.Rows[data]["drawdown_id"]%>" auto-id="<%=TableData.Rows[data]["id"]%>"  edoc-id="<%=TableData.Rows[data]["drawdown_id"]%>" drawdown-id="<%=TableData.Rows[data]["dd_id"]%>">View</a>                                    
 
-                            <%  if (Role == 57 || Role == 61 || Role == 63){ %>
+                            <%  if ((Role == 57 || Role == 61 || Role == 63)&& (dm==""  || dm==null)  ){ %>
 
-                        <a href="#"  class="btn btn-warning btn-xs lock" cus-id="<%=TableData.Rows[data]["cus_ids"]%>" cus-type="<%=TableData.Rows[data]["drawdown_id"]%>" auto-id="<%=TableData.Rows[data]["id"]%>"  edoc-id="<%=TableData.Rows[data]["drawdown_id"]%>" drawdown-id="<%=TableData.Rows[data]["dd_id"]%>">Lock</a>                                    
+                                <a href="#"  class="btn btn-warning btn-xs lock" cus-id="<%=TableData.Rows[data]["cus_ids"]%>" cus-type="<%=TableData.Rows[data]["drawdown_id"]%>" auto-id="<%=TableData.Rows[data]["id"]%>"  edoc-id="<%=TableData.Rows[data]["drawdown_id"]%>" drawdown-id="<%=TableData.Rows[data]["dd_id"]%>">Start Processing</a>                                    
 
                             <%
                             }

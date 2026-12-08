@@ -458,7 +458,7 @@ public partial class DrawdownListing_V2 : System.Web.UI.Page
                 };
             }
 
-            string userId = HttpContext.Current.Session["DomainID"].ToString();
+            string DomainID = HttpContext.Current.Session["DomainID"].ToString();
 
             using (SqlConnection con = new SqlConnection(
                 ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString))
@@ -472,8 +472,8 @@ public partial class DrawdownListing_V2 : System.Web.UI.Page
                       drawdown_id = @DrawdownId
                    ", con))
                 {
-
-                    cmd.Parameters.AddWithValue("@dm_domain_id", userId);
+                    cmd.Parameters.AddWithValue("@DrawdownId", drawdownId);
+                    cmd.Parameters.AddWithValue("@dm_domain_id", DomainID);
 
                     con.Open();
 

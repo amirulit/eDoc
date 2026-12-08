@@ -236,7 +236,8 @@ Upload Not Required
         sb.AppendLine("<tbody>");
 
 
-        // Sections
+        //Sections
+
         for (int i = 0; i < docType.Length; i++)
         {
             DataTable tableData;
@@ -400,9 +401,15 @@ Upload Not Required
             }
         }
 
-        sb.AppendLine("<tr><td colspan='7'><h3>Confirmation</h3></td></tr>");
+        sb.AppendLine("</table>");
 
-        sb.AppendLine("<tr><td><b>SL</b></td><td><b>Question</b></td><td><b>Reply(Yes/No)</b></td><td><b>Initial</b></td><td><b>If no reasons</b></td><td><b>Initial</b></td><td></td></tr>");
+        sb.AppendLine("</br>");
+
+        sb.AppendLine("<table  class='table table-condensed my-table'>");
+
+        sb.AppendLine("<tr><td colspan='4'><h3>Confirmation</h3></td></tr>");
+
+        sb.AppendLine("<tr><td><b>SL</b></td><td><b>Question</b></td><td><b>Reply(Yes/No)</b></td><td><b>Reasons</b></td></tr>");
 
 
         foreach (DataRow row in TableData_Confirmation.Rows)
@@ -434,16 +441,13 @@ Upload Not Required
                 HttpUtility.HtmlEncode(reply)
             );
 
-            sb.AppendLine("<td></td>");
-
+         
             sb.AppendFormat(
                 "<td>{0}</td>",
                 HttpUtility.HtmlEncode(reason)
             );
 
-            sb.AppendLine("<td></td>");
-
-            sb.AppendLine("<td></td>");
+          
 
             sb.AppendLine("</tr>");
         }

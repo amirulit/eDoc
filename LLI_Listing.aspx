@@ -417,10 +417,54 @@
 
 
 
+            function GetFacilityHtml() {
+
+                // Clone the displayed table
+                var table = $("#tblFacilities").clone();
+
+                // Replace input elements with their current values
+                table.find("input").each(function () {
+
+                    var value = $(this).val();
+
+                    $(this).replaceWith(
+                        $("<span>").text(value)
+                    );
+
+                });
+
+                // Apply inline styling for standalone HTML/PDF use
+                table.attr("border", "1");
+
+                table.css({
+                    "width": "100%",
+                    "border-collapse": "collapse",
+                    "font-family": "Arial",
+                    "font-size": "10px"
+                });
+
+                table.find("th").css({
+                    "background-color": "#e9ecef",
+                    "font-weight": "bold",
+                    "text-align": "left",
+                    "padding": "7px",
+                    "border": "1px solid #ccc"
+                });
+
+                table.find("td").css({
+                    "padding": "7px",
+                    "border": "1px solid #ccc",
+                    "vertical-align": "middle"
+                });
+
+                return table.prop("outerHTML");
+            }
+
 
 
 
             $("#btnSaveLLI_Update").click(function () {
+
 
                 var drawdown_id = parseInt($('#lblIDLLI2').text());
 
@@ -429,7 +473,9 @@
 
 
 
-                var facilities = [];
+                var facilitiesJson = [];
+
+                var facilitiesHtml = [];
 
                 var facilityCount = $("#facilityHeader th").length - 1;
 
@@ -451,13 +497,20 @@
 
                     });
 
-                    facilities.push(facility);
+                    facilitiesJson.push(facility);
+
                 }
 
+              
+
+
                 // Convert array to JSON string
-                var facilitiesJson = JSON.stringify(facilities);
+                var facilitiesJson = JSON.stringify(facilitiesJson);
+               
+                var facilitiesHtml = GetFacilityHtml();
 
                 console.log(facilitiesJson);
+                console.log(facilitiesHtml);
 
                 //return;
 
@@ -470,7 +523,8 @@
 
                     data: JSON.stringify({
                         drawdownid: drawdown_id,
-                        facilitiesJson: facilitiesJson
+                        facilitiesJson: facilitiesJson,
+                        facilitiesHtml: facilitiesHtml
                     }),
 
                     contentType: "application/json; charset=utf-8",
@@ -483,7 +537,7 @@
 
                         if (result.Success) {
 
-                            alert("Facility information saved successfully.");
+                            alert("LLI updated successfully.");
 
                         }
                         else {

@@ -585,16 +585,18 @@ font-family:Cambria
 
 
 
-        sb.AppendLine("<b>Any other document(s) eequierd as per sanction but not incorporaetd in the checklist:</b>");
+        sb.AppendLine("<b>Any other document(s) requierd as per sanction but not incorporaetd in the checklist:</b>");
 
         if (TableData_AnyOtherDocument.Rows.Count == 0)
         {
-            sb.AppendLine("<table class='table table-condensed my-table'><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>");
+            //sb.AppendLine("<table class='table table-condensed my-table'><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>");
         }
         else
         {
 
             sb.AppendLine("<table  class='table table-condensed my-table'>");
+
+
 
             foreach (DataRow row in TableData_AnyOtherDocument.Rows)
             {
@@ -638,9 +640,15 @@ font-family:Cambria
             }
         }
 
-        sb.AppendLine("<tr><td colspan='6'><h3>Confirmation</h3></td></tr>");
+        sb.AppendLine("</table>");
 
-        sb.AppendLine("<tr><td><b>SL</b></td><td><b>Question</b></td><td><b>Reply(Yes/No)</b></td><td><b>Initial</b></td><td><b>If no reasons</b></td><td><b>Initial</b></td></tr>");
+        sb.AppendLine("</br>");
+
+        sb.AppendLine("<table  class='table table-condensed my-table'>");
+
+        sb.AppendLine("<tr><td colspan='4'><h3>Confirmation</h3></td></tr>");
+
+        sb.AppendLine("<tr><td><b>SL</b></td><td><b>Question</b></td><td><b>Reply(Yes/No)</b></td><td><b>Reasons</b></td></tr>");
 
 
         foreach (DataRow row in TableData_Confirmation.Rows)
@@ -651,7 +659,10 @@ font-family:Cambria
             String reply = Convert.ToString(row["reply"]);
             String reason = Convert.ToString(row["reason"]);
 
-
+            if (reply == "Y")
+                reply = "Yes";
+            else
+                reply = "No";
 
             sb.AppendLine("<tr>");
 
@@ -672,14 +683,14 @@ font-family:Cambria
                 HttpUtility.HtmlEncode(reply)
             );
 
-            sb.AppendLine("<td></td>");
+        
 
             sb.AppendFormat(
                 "<td>{0}</td>",
                 HttpUtility.HtmlEncode(reason)
             );
 
-            sb.AppendLine("<td></td>");
+         
 
             sb.AppendLine("</tr>");
         }

@@ -745,8 +745,13 @@ public partial class LLI_Listing : System.Web.UI.Page
     [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
     public static Object SaveLLI_Update(
         Int32 drawdownid,
-        String facilitiesJson)
+        String facilitiesJson, String facilitiesHtml)
     {
+
+
+        String DomainID = HttpContext.Current.Session["DomainID"] != null ? HttpContext.Current.Session["DomainID"].ToString() : "";
+
+
         try
         {
             if (String.IsNullOrEmpty(facilitiesJson))
@@ -772,8 +777,7 @@ public partial class LLI_Listing : System.Web.UI.Page
                 };
             }
 
-            String connectionString =
-                ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+            String connectionString = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
 
             using (SqlConnection con = new SqlConnection(connectionString))
             {
@@ -781,7 +785,11 @@ public partial class LLI_Listing : System.Web.UI.Page
 
                 String query = @"
                 UPDATE t_LLI_Submissions
-                SET FacilitiesJson = @FacilitiesJson
+                    SET 
+                        FacilitiesJson = @FacilitiesJson
+                        ,FacilitiesHtml=@FacilitiesHtml
+                        ,Updated_By=@DomainID
+
                 WHERE DrawdownId = @DrawdownId";
 
                 using (SqlCommand cmd = new SqlCommand(query, con))
@@ -789,6 +797,10 @@ public partial class LLI_Listing : System.Web.UI.Page
                     cmd.Parameters.Add("@DrawdownId", SqlDbType.Int).Value = drawdownid;
 
                     cmd.Parameters.Add("@FacilitiesJson", SqlDbType.NVarChar, -1).Value = facilitiesJson;
+
+                    cmd.Parameters.Add("FacilitiesHtml", SqlDbType.NVarChar, -1).Value = facilitiesHtml;
+
+                    cmd.Parameters.Add("@DomainID", SqlDbType.NVarChar, -1).Value = DomainID;
 
                     Int32 rows = cmd.ExecuteNonQuery();
 
