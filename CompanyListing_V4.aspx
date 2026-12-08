@@ -662,8 +662,7 @@ $(document).on('click', '.cancel-mother', function () {
 
 
                         
-                        <br />
-                        AAAA
+                        <br />      
                        
 
 

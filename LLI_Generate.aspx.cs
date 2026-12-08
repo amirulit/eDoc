@@ -693,7 +693,7 @@ been completed and physically checked by Branch,
 virtually confirmed by CAD.
 
 </div>
-
+<!--
 <div class='section-title'>Request for</div>
 
 <div class='request'>
@@ -710,7 +710,7 @@ virtually confirmed by CAD.
 
 &#9633; Others Please Specify
 
-</div>
+</div>-->
 ");
 
             // Facilities
