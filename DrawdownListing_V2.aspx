@@ -353,16 +353,20 @@
 
                         var data = response.d;
 
-                        BindDynamicTable("tblFacilities", data.Facilities);
+                        
 
                         BindDynamicTable("tblMaster", data.Master);
 
                         BindDynamicTable("tblGroup", data.Group);
 
+                        BindDynamicTable("tblFacilities", data.Facilities);
+
 
 
 
                         $("#facilityModal").modal("show");
+
+
                     },
 
                     error: function (xhr) {

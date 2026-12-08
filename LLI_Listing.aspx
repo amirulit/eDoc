@@ -8,61 +8,54 @@
     <script src="sweet_alert.js" type="text/javascript"></script>
     <link href="sweet_alert.css" rel="stylesheet" type="text/css" />
 
-        <script src="View2.js" type="text/javascript"></script>
+    <script src="View2.js" type="text/javascript"></script>
 
 
-     <style type="text/css">
-
-
+    <style type="text/css">
         /* Main modal */
-.modal {
-    z-index: 1050;
-}
+        .modal {
+            z-index: 1050;
+        }
 
-/* Query modal should appear above main modal */
-#modalLLIQuery {
-    z-index: 1060;
-}
+        /* Query modal should appear above main modal */
+        #modalLLIQuery {
+            z-index: 1060;
+        }
 
-/* Query modal backdrop */
-.modal-backdrop {
-    z-index: 1040;
-}
+        /* Query modal backdrop */
+        .modal-backdrop {
+            z-index: 1040;
+        }
 
-/* When query modal is opened, its backdrop */
-.modal-backdrop + .modal-backdrop {
-    z-index: 1055;
-}
-
+            /* When query modal is opened, its backdrop */
+            .modal-backdrop + .modal-backdrop {
+                z-index: 1055;
+            }
     </style>
     <style type="text/css">
+        .assign-wrapper {
+            position: relative;
+            display: inline-block;
+        }
 
- 
+        .assign-panel {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 5px;
+            width: 340px;
+            padding: 12px;
+            background: #ffffff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.20);
+            z-index: 99999;
+        }
 
-
-.assign-wrapper {
-    position: relative;
-    display: inline-block;
-}
-
-.assign-panel {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    margin-top: 5px;
-    width: 340px;
-    padding: 12px;
-    background: #ffffff;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.20);
-    z-index: 99999;
-}
-
-.ddlLimitManager {
-    width: 100%;
-    margin-bottom: 8px;
-}
+        .ddlLimitManager {
+            width: 100%;
+            margin-bottom: 8px;
+        }
 
 
         .updated-row {
@@ -117,254 +110,255 @@
         }
     </style>
 
-       <script type="text/javascript" language="javascript" >
+    <script type="text/javascript" language="javascript">
 
-           $(document).ready(function () {
+        $(document).ready(function () {
 
-               $("body").on("click", ".lli", function () {
+            $("body").on("click", ".lli", function () {
 
 
-                   var drawdown_id = $(this).attr("data-drawdownid");
+                var drawdown_id = $(this).attr("data-drawdownid");
 
 
-                   //alert(drawdown_id);
+                //alert(drawdown_id);
 
 
-                   //$("#btnSSCGenerate").attr("edoc-id", edoc_id);
+                //$("#btnSSCGenerate").attr("edoc-id", edoc_id);
 
-                   //var edoc_id = $("#btnSSCGenerate").attr("edoc-id");
+                //var edoc_id = $("#btnSSCGenerate").attr("edoc-id");
 
 
-                   $("#lblIDLLI2").text(drawdown_id);
+                $("#lblIDLLI2").text(drawdown_id);
 
-                   //alert(drawdown_id);
+                //alert(drawdown_id);
 
-                   //LoadFacilities(drawdown_id);
+                //LoadFacilities(drawdown_id);
 
-                   LoadFacilities_V2(drawdown_id);
+                LoadFacilities_V2(drawdown_id);
 
 
-               });
+            });
 
 
-               var facilityData = [];
+            var facilityData = [];
 
 
-               function LoadFacilities_V2(drawdown_id) {
+            function LoadFacilities_V2(drawdown_id) {
 
-                   $.ajax({
-                       type: "POST",
-                       url: "LLI_Generate.aspx/GetFacilities_V2",
-                       data: JSON.stringify({
-                           drawdown_id: drawdown_id
-                       }),
-                       contentType: "application/json; charset=utf-8",
-                       dataType: "json",
+                $.ajax({
+                    type: "POST",
+                    url: "LLI_Generate.aspx/GetFacilities_V2",
+                    data: JSON.stringify({
+                        drawdown_id: drawdown_id
+                    }),
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
 
-                       success: function (response) {
+                    success: function (response) {
 
-                           var data = response.d;
+                        var data = response.d;
 
-                           BindDynamicTable("tblFacilities", data.Facilities);
+                        BindDynamicTable("tblFacilities", data.Facilities);
 
-                           BindDynamicTable("tblMaster", data.Master);
+                        BindDynamicTable("tblMaster", data.Master);
 
-                           BindDynamicTable("tblGroup", data.Group);
+                        BindDynamicTable("tblGroup", data.Group);
 
 
 
 
-                           $("#facilityModal").modal("show");
-                       },
+                        $("#facilityModal").modal("show");
+                    },
 
-                       error: function (xhr) {
-                           console.log(xhr.responseText);
-                           alert("Error loading data");
-                       }
+                    error: function (xhr) {
+                        console.log(xhr.responseText);
+                        alert("Error loading data");
+                    }
 
-                   });
-               }
+                });
+            }
 
-               function BindDynamicTable(tableId, data) {
+            function BindDynamicTable(tableId, data) {
 
-                   var table = $("#" + tableId);
+                var table = $("#" + tableId);
 
-                   table.find("thead").empty();
-                   table.find("tbody").empty();
+                table.find("thead").empty();
+                table.find("tbody").empty();
 
-                   if (!data || data.length === 0)
-                       return;
+                if (!data || data.length === 0)
+                    return;
 
-                   var columns = Object.keys(data[0]);
+                var columns = Object.keys(data[0]);
 
-                   // Header
-                   var header = $("<tr>");
+                // Header
+                var header = $("<tr>");
 
-                   $.each(columns, function (i, col) {
-                       header.append($("<th>").text(col));
-                   });
+                $.each(columns, function (i, col) {
+                    header.append($("<th>").text(col));
+                });
 
-                   table.find("thead").append(header);
+                table.find("thead").append(header);
 
-                   // Body
+                // Body
 
-                   if (tableId == 'tblMaster') {
+                if (tableId == 'tblMaster') {
 
-                       table.find("thead").empty();
+                    table.find("thead").empty();
 
-                       $.each(data, function (i, row) {
+                    $.each(data, function (i, row) {
 
-                           $.each(columns, function (j, col) {
+                        $.each(columns, function (j, col) {
 
-                               var tr = $('<tr>');
+                            var tr = $('<tr>');
 
-                               $('<th>')
-                                   .text(col)
-                                   .css({
-                                       'width': '30%',
-                                       'background-color': '#f5f5f5',
-                                       'font-weight': 'bold',
-                                       'padding': '10px',
-                                       'border': '1px solid #ddd'
-                                   })
-                                   .appendTo(tr);
-
-                               $('<td>')
-                                   .text(row[col] == null ? '' : row[col])
-                                   .css({
-                                       'padding': '10px',
-                                       'border': '1px solid #ddd'
-                                   })
-                                   .appendTo(tr);
-
-                               table.find('tbody').append(tr);
-
-                           });
-
-                       });
-
-                   }
-
-                   else if (tableId == 'tblGroup') {
-                       $.each(data, function (i, row) {
-
-                           var tr = $("<tr>");
-
-                           $.each(columns, function (j, col) {
-
-                               tr.append(
-                                   $("<td>").text(row[col] == null ? "" : row[col])
-                               );
-
-                           });
-
-                           table.find("tbody").append(tr);
-
-                       });
-
-                   }
-                   else {
-
-
-                       /*Option:1*/
-                       //$.each(data, function (i, row) {
-                       //    var tr = $("<tr>");
-                       //    $.each(columns, function (j, col) {
-                       //        var cellValue = row[col];
-                       //        if (j === 0) {
-                       //            tr.append(
-                       //                $("<td>").text(cellValue == null ? "" : cellValue)
-                       //            );
-
-                       //        } else {
-                       //            if (row.FieldName === 'drawdown_asked_for' || row.FieldName === 'limit_reference' || row.FieldName === 'customer_name') {
-                       //                console.log("Creating input for:", col);
-                       //                var input = $("<input>", {
-                       //                    type: "text",
-                       //                    class: "form-control facility-input",
-                       //                    "data-row": i,
-                       //                    "data-column": col
-                       //                });
-                       //                input.val(cellValue == null ? "" : cellValue);
-                       //                tr.append(
-                       //                    $("<td>").append(input)
-                       //                );
-
-                       //            } else {
-                       //                tr.append(
-                       //                    $("<td>").text(cellValue == null ? "" : cellValue)
-                       //                );
-                       //            }
-                       //        }
-                       //    });
-                       //    table.find("tbody").append(tr);
-                       //});
-                       /**/
-                       /*Option:2*/
-                       $.each(data, function (i, row) {
-                           var tr = $("<tr>");
-                           $.each(columns, function (j, col) {
-                               var cellValue = row[col];
-                               if (j === 0) {
-                                   tr.append(
-                                       $("<td>").text(cellValue == null ? "" : cellValue)
-                                   );
-
-                               } else {
-                                   var input = $("<input>", {
-                                       type: "text",
-                                       class: "form-control facility-input",
-                                       "data-row": i,
-                                       "data-column": col
-                                   });
-
-                                   input.val(row[col] == null ? "" : row[col]);
-
-                                   tr.append(
-                                       $("<td>").append(input)
-                                   );
-                               }
-                           });
-                           table.find("tbody").append(tr);
-                       });
-
-                       /**/
-                       /*Option"3*/
-                       //$.each(data, function (i, row) {
-                       //    var tr = $("<tr>");
-                       //    $.each(columns, function (j, col) {
-                       //        var cellValue = row[col];
-
-                       //        tr.append(
-                       //            $("<td>").text(cellValue == null ? "" : cellValue)
-                       //        );
-
-                       //    });
-                       //    table.find("tbody").append(tr);
-                       //});
-                       /**/
-                   }
-
-                   text_box_enable_disable();
-
-               }
-
-               function text_box_enable_disable() {
-
-
-                   $("#tblFacilities tr").each(function (index) {
-
-                       if (index <= 7) {
-                           $(this).find("input[type='text']").prop("readonly", true);
-                       }
-                   });
-               }
-
-           });
+                            $('<th>')
+                                .text(col)
+                                .css({
+                                    'width': '30%',
+                                    'background-color': '#f5f5f5',
+                                    'font-weight': 'bold',
+                                    'padding': '10px',
+                                    'border': '1px solid #ddd'
+                                })
+                                .appendTo(tr);
+
+                            $('<td>')
+                                .text(row[col] == null ? '' : row[col])
+                                .css({
+                                    'padding': '10px',
+                                    'border': '1px solid #ddd'
+                                })
+                                .appendTo(tr);
+
+                            table.find('tbody').append(tr);
+
+                        });
+
+                    });
+
+                }
+
+                else if (tableId == 'tblGroup') {
+                    $.each(data, function (i, row) {
+
+                        var tr = $("<tr>");
+
+                        $.each(columns, function (j, col) {
+
+                            tr.append(
+                                $("<td>").text(row[col] == null ? "" : row[col])
+                            );
+
+                        });
+
+                        table.find("tbody").append(tr);
+
+                    });
+
+                }
+                else {
+
+
+                    /*Option:1*/
+                    //$.each(data, function (i, row) {
+                    //    var tr = $("<tr>");
+                    //    $.each(columns, function (j, col) {
+                    //        var cellValue = row[col];
+                    //        if (j === 0) {
+                    //            tr.append(
+                    //                $("<td>").text(cellValue == null ? "" : cellValue)
+                    //            );
+
+                    //        } else {
+                    //            if (row.FieldName === 'drawdown_asked_for' || row.FieldName === 'limit_reference' || row.FieldName === 'customer_name') {
+                    //                console.log("Creating input for:", col);
+                    //                var input = $("<input>", {
+                    //                    type: "text",
+                    //                    class: "form-control facility-input",
+                    //                    "data-row": i,
+                    //                    "data-column": col
+                    //                });
+                    //                input.val(cellValue == null ? "" : cellValue);
+                    //                tr.append(
+                    //                    $("<td>").append(input)
+                    //                );
+
+                    //            } else {
+                    //                tr.append(
+                    //                    $("<td>").text(cellValue == null ? "" : cellValue)
+                    //                );
+                    //            }
+                    //        }
+                    //    });
+                    //    table.find("tbody").append(tr);
+                    //});
+                    /**/
+                    /*Option:2*/
+                    $.each(data, function (i, row) {
+                        var tr = $("<tr>");
+                        $.each(columns, function (j, col) {
+                            var cellValue = row[col];
+                            if (j === 0) {
+                                tr.append(
+                                    $("<td>").text(cellValue == null ? "" : cellValue)
+                                );
+
+                            } else {
+                                var input = $("<input>", {
+                                    type: "text",
+                                    class: "form-control facility-input",
+                                    "data-row": i,
+                                    "data-column": col
+                                });
+
+                                input.val(row[col] == null ? "" : row[col]);
+
+                                tr.append(
+                                    $("<td>").append(input)
+                                );
+                            }
+                        });
+                        table.find("tbody").append(tr);
+                    });
+
+                    /**/
+                    /*Option"3*/
+                    //$.each(data, function (i, row) {
+                    //    var tr = $("<tr>");
+                    //    $.each(columns, function (j, col) {
+                    //        var cellValue = row[col];
+
+                    //        tr.append(
+                    //            $("<td>").text(cellValue == null ? "" : cellValue)
+                    //        );
+
+                    //    });
+                    //    table.find("tbody").append(tr);
+                    //});
+                    /**/
+                }
+
+                //text_box_enable_disable();
+
+            }
+            /*
+            function text_box_enable_disable() {
+
+
+                $("#tblFacilities tr").each(function (index) {
+
+                    if (index <= 7) {
+                        $(this).find("input[type='text']").prop("readonly", true);
+                    }
+                });
+            }
+            */
+
+        });
 
     </script>
 
-     <script type="text/javascript" language="javascript" >
+    <script type="text/javascript" language="javascript">
 
 
 
@@ -531,7 +525,7 @@
 
 
 
-    <script type="text/javascript" language="javascript" >
+    <script type="text/javascript" language="javascript">
 
 
         $(document).on('click', '#btnLLI_Auth, #btnLLI_Review, #btnLLI_Approve', function () {
@@ -620,10 +614,235 @@
 
 
 
+        $(document).ready(function () {
+
+
+            $("body").on("click", ".lli2", function () {
+
+
+                var drawdown_id = $(this).attr("data-drawdownid");
+
+
+                //alert(drawdown_id);
+
+
+                //$("#btnSSCGenerate").attr("edoc-id", edoc_id);
+
+                //var edoc_id = $("#btnSSCGenerate").attr("edoc-id");
+
+
+                $("#lblIDLLI2").text(drawdown_id);
+
+                //alert(drawdown_id);
+
+                //LoadFacilities(drawdown_id);
+
+                //LoadFacilities_V2(drawdown_id);
+
+                LoadFacilityDetails(drawdown_id);
+
+                //text_box_enable_disable();
+
+            });
+
+
+        });
+
+
+
+        function text_box_enable_disable() {
+
+
+            $("#tblFacilities2 tr").each(function (index) {
+               
+
+                if (index <= 8) {
+                    $(this).find("input[type='text']").prop("readonly", true);
+                }
+            });
+        }
+
+
+        function LoadFacilityDetails(drawdown_id) {
+
+            $.ajax({
+                type: "POST",
+                url: "LLI_Listing.aspx/GetFacilityDetails",
+                data: JSON.stringify({ drawdownid: drawdown_id }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+
+                success: function (response) {
+
+                    var result = response.d;
+
+                    if (!result.Success) {
+                        alert(result.Message || "No facility information found.");
+                        return;
+                    }
+
+                    // Parse JSON received from database
+                    var facilities = JSON.parse(result.FacilitiesJson || "[]");
+
+                    var fields = [
+                        { key: "loan_nature", label: "Loan Nature" },
+                        { key: "amount", label: "Amount" },
+                        { key: "validity", label: "Validity" },
+                        { key: "customer_code", label: "Customer Code" },
+                        { key: "customer_name", label: "Customer Name" },
+                        { key: "child_code", label: "Child Code" },
+                        { key: "parent_code", label: "Parent Code" },
+                        { key: "drawdown_asked_for", label: "Drawdown Asked For" },
+                        { key: "limit_reference", label: "Limit Reference" }
+                    ];
+
+                    var header = $("#facilityHeader");
+                    var body = $("#facilityBody");
+
+                    header.empty();
+                    body.empty();
+
+                    // Particulars heading
+                    $("<th>")
+                        .text("Particulars")
+                        .css("min-width", "185px")
+                        .appendTo(header);
+
+                    // Facility headings
+                    $.each(facilities, function (index, facility) {
+
+                        $("<th>")
+                            .text("Facility " + (index + 1))
+                            .css("min-width", "220px")
+                            .appendTo(header);
+
+                    });
+
+                    // Generate facility information rows
+                    $.each(fields, function (i, field) {
+
+                        var tr = $("<tr>");
+
+                        $("<td>")
+                            .css({
+                                "font-weight": "bold",
+                                "vertical-align": "middle"
+                            })
+                            .text(field.label)
+                            .appendTo(tr);
+
+                        $.each(facilities, function (index, facility) {
+
+                            var value = facility[field.key] == null
+                                ? ""
+                                : facility[field.key];
+
+                            var input = $("<input>")
+                                .attr("type", "text")
+                                .addClass("form-control input-sm")
+                                .prop("readonly", false)
+                                .val(value);
+
+                            $("<td>").append(input).appendTo(tr);
+
+                        });
+
+                        body.append(tr);
+
+                    });
+
+                    $("#facilityModal2").modal("show");
+
+                },
+
+                error: function (xhr) {
+                    console.log(xhr.responseText);
+                    alert("Unable to load facility information.");
+                }
+            });
+        }
+
+
+        $("#btnSaveLLI_Update").click(function () {
+
+            var facilities = [];
+
+            var facilityCount = $("#facilityHeader th").length - 1;
+
+            // Create facility objects
+            for (var i = 0; i < facilityCount; i++) {
+
+                var facility = {};
+
+                $("#facilityBody tr").each(function () {
+
+                    var input = $(this).find(
+                        'input[data-index="' + i + '"]'
+                    );
+
+                    if (input.length > 0) {
+
+                        var field = input.attr("data-field");
+
+                        facility[field] = input.val();
+                    }
+
+                });
+
+                facilities.push(facility);
+            }
+
+            // Convert array to JSON string
+            var facilitiesJson = JSON.stringify(facilities);
+
+            // Save to database
+            $.ajax({
+
+                type: "POST",
+
+                url: "LLI_Listing.aspx/SaveLLI_Update",
+
+                data: JSON.stringify({
+                    drawdownid: drawdown_id,
+                    facilitiesJson: facilitiesJson
+                }),
+
+                contentType: "application/json; charset=utf-8",
+
+                dataType: "json",
+
+                success: function (response) {
+
+                    var result = response.d;
+
+                    if (result.Success) {
+
+                        alert("Facility information saved successfully.");
+
+                    }
+                    else {
+
+                        alert(result.Message);
+                    }
+
+                },
+
+                error: function (xhr) {
+
+                    console.log(xhr.responseText);
+
+                    alert("Unable to save facility information.");
+
+                }
+
+            });
+
+        });
+
 
         $(document).on("click", ".view", function () {
 
-            var drawdownid = $(this).attr("data-drawdownid"); 
+            var drawdownid = $(this).attr("data-drawdownid");
 
             var status = $(this).attr("data-status");
 
@@ -655,7 +874,7 @@
 
                 type: "POST",
 
-                url: "LLI_Generate.aspx/GetLLIData",
+                url: "LLI_Listing.aspx/GetLLIData",
 
                 data: JSON.stringify({
                     drawdownid: parseInt(drawdownid)
@@ -979,7 +1198,7 @@
 
         });
 
-        
+
 
 
         $(document).ready(function () {
@@ -1034,7 +1253,7 @@
                         }
 
                         // Store all roles
-                         allRoles = data.Roles;
+                        allRoles = data.Roles;
 
                         //console.log(allRoles);
 
@@ -1792,6 +2011,122 @@
 
  <div class="modal-footer" style="background:#f4f4f4; text-align:center;">
 
+    <button type="button" class="btn btn-success btn-sm" id="btnSaveLLI_Update">
+        <i class="fa fa-save"></i> Update LLI
+    </button>
+
+    <button type="button" class="btn btn-danger btn-sm" data-dismiss="modal">
+        <i class="fa fa-times"></i> Close
+    </button>
+
+</div>
+        </div>
+    </div>
+</div>
+
+
+
+        
+
+        
+   <div class="modal" id="facilityModal2" tabindex="-1">
+
+
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header" style="background:#3c8dbc; color:white; padding:15px 20px;">
+
+                <button type="button" class="close"  data-dismiss="modal"      aria-label="Close" style="color:white; opacity:1; font-size:28px; margin-top:-5px;"><span aria-hidden="true">&times;</span></button>
+
+                <h4 class="modal-title" style="font-weight:bold;">
+                    <i class="fa fa-user-circle"></i>Customer Details
+                </h4>
+
+            </div>
+
+            <div class="modal-body">
+
+
+                ID # <span id="lblIDLLI22" class="badge badge-success"></span>
+
+                <div class="table-responsive">
+                                <table class="table table-bordered" id="tblFacilities_Org2">
+                                    <thead class="table-light"></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+
+
+
+
+                
+
+                <hr />
+
+                <h6 class="text-primary">1. Checklist Details</h6>
+                <table class="table table-bordered" id="tblMaster2">
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+
+                <hr />
+
+                <h6 class="text-primary">2. Group Info</h6>
+                <table class="table table-bordered" id="tblGroup2">
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+
+                <br />
+
+                 <h6 class="text-primary">3. Facility Details</h6>
+                <table class="table table-bordered" id="tblFacilities2">
+                    <thead id="facilityHeader"></thead>
+                    <tbody id="facilityBody"></tbody>
+                </table>
+
+              
+
+                <br />
+                
+    <h6 class="text-primary">4. Remarks</h6>
+<table class="table table-bordered">
+   
+    <tr>
+        <td>
+            <input id="txtRemarks2" type="text" class="form-control"
+                   placeholder="Enter remarks" />
+        </td>
+        <td>
+            <button type="button" id="btnSaveLLI_Remarks2"
+                    class="btn btn-primary">
+                <i class="fa fa-save"></i> Save
+            </button>
+        </td>
+    </tr>
+</table>
+
+<h4>Saved Remarks</h4>
+
+<table class="table table-bordered" id="tblRemarks2">
+    <thead>
+        <tr>
+            <th>SL</th>
+            <th>Remarks</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="tbodyRemarks2">
+    </tbody>
+</table>
+
+
+ </div>
+
+
+ <div class="modal-footer" style="background:#f4f4f4; text-align:center;">
+
     <button type="button" class="btn btn-success btn-sm" id="btnSaveLLI_Complete">
         <i class="fa fa-save"></i> Update LLI
     </button>
@@ -1804,6 +2139,8 @@
         </div>
     </div>
 </div>
+
+
 
 
 
@@ -1909,7 +2246,8 @@
  <div class="modal-footer" style="background:#f4f4f4; text-align:center;">
     
 
-     <% if (Role ==59 ||Role ==63 ||Role ==67 ) {%>
+     <% if (Role == 59 || Role == 63 || Role == 67)
+        {%>
 
     <button type="button" class="btn btn-success btn-sm"   data-status="2" id ="btnLLI_Auth">
         <i class="fa fa-save"></i>Authorize LLI
@@ -1917,18 +2255,20 @@
 
 
      <%
-     }
+        }
         %>
 
-        <% if (Role ==81) {%>
+        <% if (Role == 81)
+           {%>
      <button type="button" class="btn btn-success btn-sm" data-status="3" id="btnLLI_Review">
         <i class="fa fa-save"></i>Review LLI
     </button>
 
        <%
-     }
+           }
         %>
-        <% if (Role ==83 ) {%>
+        <% if (Role == 83)
+           {%>
      <button type="button" class="btn btn-success btn-sm" data-status="4" id="btnLLI_Approve">
         <i class="fa fa-save"></i>Approve LLI
     </button>
@@ -1942,7 +2282,7 @@
 
 
          <%
-         }
+           }
         %>
     <button type="button" class="btn btn-danger btn-sm" data-dismiss="modal">
         <i class="fa fa-times"></i> Close
@@ -2163,21 +2503,21 @@
                         	<tbody>
     <%
                     
-           //var sts = "";
-           //var id = "";
-           //var css = "";
+        //var sts = "";
+        //var id = "";
+        //var css = "";
 
-           //var last_renew_dt = "";
-           
-           
+        //var last_renew_dt = "";
+
+
         Int32 status;
 
-           if (TableData.Rows.Count > 0)
-           {
-               for (var data = 0; data < TableData.Rows.Count; data++)
-               {
+        if (TableData.Rows.Count > 0)
+        {
+            for (var data = 0; data < TableData.Rows.Count; data++)
+            {
 
-                   status = Convert.ToInt32(TableData.Rows[data]["status"]);
+                status = Convert.ToInt32(TableData.Rows[data]["status"]);
                    
                    
                             
@@ -2243,10 +2583,13 @@
 
         <button type="button" data-status="<%=TableData.Rows[data]["Status"] %>"  data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>" class="btn btn-success btn-xs view">View</button>
 
-             <%  if (Role==81)
+             <%  if (Role == 81)
                  { %>
 
          <button type="button" data-status="<%=TableData.Rows[data]["Status"] %>"  data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>" class="btn btn-success btn-xs lli">LLI</button>
+
+
+        <button type="button" data-status="<%=TableData.Rows[data]["Status"] %>"  data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>" class="btn btn-success btn-xs lli2">LLI2</button>
 
         <%} %>
 
@@ -2254,7 +2597,8 @@
 
 
 
-       <%  if (status==4){ %>
+       <%  if (status == 4)
+           { %>
 
         <button type="button" data-drawdownid="<%=TableData.Rows[data]["DrawdownId"] %>"class="btn btn-success btn-xs Pdf">Pdf</button>
 
@@ -2272,8 +2616,8 @@
 
         <% 
             
-           if (Role==83)
-           {
+                   if (Role == 83)
+                   {
                
                 %>
 
@@ -2282,7 +2626,7 @@
         </div>
         <%
             
-        }
+           }
         
          %>
 
@@ -2290,9 +2634,9 @@
 
 </tr>
      <%
-            }
+               }
 
-        }
+           }
                                                    %>
                         	</tbody>
                     	</table>	   

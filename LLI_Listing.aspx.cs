@@ -14,6 +14,7 @@ using System.IO;
 using Newtonsoft.Json.Linq;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
+using System.Web.Script.Serialization;
 
 public partial class LLI_Listing : System.Web.UI.Page
 {
@@ -577,6 +578,254 @@ public partial class LLI_Listing : System.Web.UI.Page
             };
         }
     }
+
+
+
+    [WebMethod]
+    [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+    public static object GetLLIData(int drawdownid)
+    {
+        try
+        {
+            String connectionString = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                con.Open();
+
+                String query = @"
+
+                SELECT 
+                    DrawdownId,
+                    MasterJson,
+                    FacilitiesJson,
+                    RemarksJson,
+                    MasterHtml,
+                    FacilitiesHtml,
+                    RemarksHtml
+                FROM 
+                    t_LLI_Submissions
+                WHERE 
+                    DrawdownId = @DrawdownId
+            ";
+
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.Add("@DrawdownId", SqlDbType.Int).Value = drawdownid;
+
+                    using (SqlDataReader dr = cmd.ExecuteReader())
+                    {
+                        if (dr.Read())
+                        {
+                            return new
+                            {
+                                Success = true,
+                                DrawdownId = dr["DrawdownId"].ToString(),
+                                MasterJson = dr["MasterJson"].ToString(),
+                                FacilitiesJson = dr["FacilitiesJson"].ToString(),
+                                RemarksJson = dr["RemarksJson"].ToString(),
+
+                                MasterHtml = dr["MasterHtml"].ToString(),
+                                FacilitiesHtml = dr["FacilitiesHtml"].ToString(),
+                                RemarksHtml = dr["RemarksHtml"].ToString()
+
+
+                            };
+                        }
+                    }
+                }
+            }
+
+            return new
+            {
+                Success = false,
+                Message = "No record found."
+            };
+        }
+        catch (Exception ex)
+        {
+            // Log ex on server
+            return new
+            {
+                Success = false,
+                Message = "Unable to retrieve data."
+            };
+        }
+    }
+
+
+
+    public class FacilityInfo
+    {
+        public string loan_nature { get; set; }
+        public string amount { get; set; }
+        public string validity { get; set; }
+        public string customer_code { get; set; }
+        public string customer_name { get; set; }
+        public string child_code { get; set; }
+        public string parent_code { get; set; }
+        public string drawdown_asked_for { get; set; }
+        public string limit_reference { get; set; }
+    }
+
+
+
+    [WebMethod]
+    [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+    public static Object GetFacilityDetails(int drawdownid)
+    {
+        try
+        {
+            String connectionString =
+                ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                con.Open();
+
+                String query = @"
+                SELECT
+                    DrawdownId,
+                    MasterJson,
+                    FacilitiesJson,
+                    RemarksJson,
+                    MasterHtml,
+                    FacilitiesHtml,
+                    RemarksHtml
+                FROM t_LLI_Submissions
+                WHERE DrawdownId = @DrawdownId";
+
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.Add("@DrawdownId", SqlDbType.Int).Value = drawdownid;
+
+                    using (SqlDataReader dr = cmd.ExecuteReader())
+                    {
+                        if (dr.Read())
+                        {
+                            return new
+                            {
+                                Success = true,
+
+                                DrawdownId = dr["DrawdownId"].ToString(),
+
+                                MasterJson = dr["MasterJson"] == DBNull.Value
+                                    ? ""
+                                    : dr["MasterJson"].ToString(),
+
+                                FacilitiesJson = dr["FacilitiesJson"] == DBNull.Value
+                                    ? "[]"
+                                    : dr["FacilitiesJson"].ToString(),
+
+                                RemarksJson = dr["RemarksJson"] == DBNull.Value
+                                    ? ""
+                                    : dr["RemarksJson"].ToString(),
+
+                                MasterHtml = dr["MasterHtml"].ToString(),
+                                FacilitiesHtml = dr["FacilitiesHtml"].ToString(),
+                                RemarksHtml = dr["RemarksHtml"].ToString()
+                            };
+                        }
+                    }
+                }
+            }
+
+            return new { Success = false, Message = "No data found." };
+        }
+        catch (Exception ex)
+        {
+            return new { Success = false, Message = ex.Message };
+        }
+    }
+
+
+
+
+    [WebMethod]
+    [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+    public static Object SaveLLI_Update(
+        Int32 drawdownid,
+        String facilitiesJson)
+    {
+        try
+        {
+            if (String.IsNullOrEmpty(facilitiesJson))
+            {
+                return new
+                {
+                    Success = false,
+                    Message = "Facility information is empty."
+                };
+            }
+
+            // Validate JSON
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+
+            Object jsonData = serializer.DeserializeObject(facilitiesJson);
+
+            if (!(jsonData is Object[]))
+            {
+                return new
+                {
+                    Success = false,
+                    Message = "Invalid facility JSON format."
+                };
+            }
+
+            String connectionString =
+                ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                con.Open();
+
+                String query = @"
+                UPDATE t_LLI_Submissions
+                SET FacilitiesJson = @FacilitiesJson
+                WHERE DrawdownId = @DrawdownId";
+
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.Add("@DrawdownId", SqlDbType.Int)
+                        .Value = drawdownid;
+
+                    cmd.Parameters.Add("@FacilitiesJson", SqlDbType.NVarChar, -1)
+                        .Value = facilitiesJson;
+
+                    Int32 rows = cmd.ExecuteNonQuery();
+
+                    if (rows > 0)
+                    {
+                        return new
+                        {
+                            Success = true,
+                            Message = "Facility information updated successfully."
+                        };
+                    }
+                    else
+                    {
+                        return new
+                        {
+                            Success = false,
+                            Message = "No matching DrawdownId found."
+                        };
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            return new
+            {
+                Success = false,
+                Message = ex.Message
+            };
+        }
+    }
+
+
+
+
 
 
     public static byte[] GenerateSanctionPrimerPdf(int drawdownid)
