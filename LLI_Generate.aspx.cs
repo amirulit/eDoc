@@ -1541,6 +1541,8 @@ virtually confirmed by CAD.
 
         using (SqlConnection con = new SqlConnection(conStr))
         {
+
+
             con.Open();
 
             // TABLE 1: Dynamic PIVOT Query
@@ -1643,7 +1645,7 @@ virtually confirmed by CAD.
                 ''limit_reference'',
                 ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY d.id) AS VARCHAR(10)),
                 CAST(customer_id AS NVARCHAR(MAX))+''.000''+CAST(parent_code AS NVARCHAR(MAX))+''.01''
-           FROM dbo.t_Sanction_Master_Details d join t_LoanNature_V2 l on d.loan_nature=l.id where d.id  in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=" + drawdown_id + @")
+           FROM dbo.t_Sanction_Master_Details d join t_LoanNature_V2 l on d.loan_nature=l.id where d.id  in (select row_id from   t_Drawdown_RowIDs   where drawdown_id=" + drawdown_id + @")
 
            UNION ALL
 
@@ -1651,7 +1653,7 @@ virtually confirmed by CAD.
                 ''proposal_type'',
                 ''Facility'' + CAST(ROW_NUMBER() OVER (ORDER BY id) AS VARCHAR(10)),
                 CAST(proposal_type AS NVARCHAR(MAX))
-            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs  where drawdown_id=560)
+            FROM dbo.t_Sanction_Master_Details  where id in (select row_id from   t_Drawdown_RowIDs   where drawdown_id=" + drawdown_id + @")
 
           
 
@@ -1675,6 +1677,8 @@ virtually confirmed by CAD.
     END;';
 
         EXEC sp_executesql @sql;
+
+
         ";
 
             result.Add("Facilities", GetTableData(con, sql1));
@@ -1711,7 +1715,12 @@ virtually confirmed by CAD.
         }
 
         return result;
+
+
     }
+
+
+
 
     private static List<Dictionary<string, object>> GetTableData(SqlConnection con, string sql)
     {
@@ -1739,4 +1748,74 @@ virtually confirmed by CAD.
 
         return result;
     }
+
+    public static Object GetFacilities_V3(Int32 drawdown_id)
+    {
+        Dictionary<String, Object> result =
+            new Dictionary<String, Object>();
+
+        String conStr = ConfigurationManager
+            .ConnectionStrings["dbconn"].ConnectionString;
+
+        using (SqlConnection con = new SqlConnection(conStr))
+        {
+            con.Open();
+
+            using (SqlCommand cmd = new SqlCommand(
+                "SP_GetFacilities_For_LLI_V2", con))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.Add("@drawdown_id", SqlDbType.Int).Value =
+                    drawdown_id;
+
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    // TABLE 1: Facilities
+                    result.Add("Facilities", GetTableData(dr));
+
+                    // TABLE 2: Master
+                    if (dr.NextResult())
+                        result.Add("Master", GetTableData(dr));
+                    else
+                        result.Add("Master",
+                            new List<Dictionary<string, object>>());
+
+                    // TABLE 3: Group
+                    if (dr.NextResult())
+                        result.Add("Group", GetTableData(dr));
+                    else
+                        result.Add("Group",
+                            new List<Dictionary<string, object>>());
+                }
+            }
+        }
+
+        return result;
+    }
+
+
+    private static List<Dictionary<string, object>> GetTableData(
+    SqlDataReader dr)
+    {
+        List<Dictionary<string, object>> result =
+            new List<Dictionary<string, object>>();
+
+        while (dr.Read())
+        {
+            Dictionary<string, object> row =
+                new Dictionary<string, object>();
+
+            for (int i = 0; i < dr.FieldCount; i++)
+            {
+                row[dr.GetName(i)] =
+                    dr.IsDBNull(i) ? null : dr.GetValue(i);
+            }
+
+            result.Add(row);
+        }
+
+        return result;
+    }
+
 }
