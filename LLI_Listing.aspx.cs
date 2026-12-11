@@ -355,7 +355,7 @@ public partial class LLI_Listing : System.Web.UI.Page
         //command.Parameters.Add(new SqlParameter("@branchcode", Session["BranchCode"]));
         //command.Parameters.Add(new SqlParameter("@status", Status));
 
-        //command.Parameters.Add(new SqlParameter("@ValueDate", ValueDate));
+        command.Parameters.Add(new SqlParameter("@Role", Role));
         //SqlCommand cmd = new SqlCommand("select * from t_FundRequsition", connection);
         //SqlCommand cmd = new SqlCommand(Sql, connection);
 

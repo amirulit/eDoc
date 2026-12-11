@@ -1749,6 +1749,7 @@ virtually confirmed by CAD.
         return result;
     }
 
+    [WebMethod]
     public static Object GetFacilities_V3(Int32 drawdown_id)
     {
         Dictionary<String, Object> result =

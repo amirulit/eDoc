@@ -2240,6 +2240,8 @@
                                 <th>cus_names</th>
                             	<th>loan_natures</th>
                                 <th>securities</th>
+
+                                   <th>Segment</th>
                                 
                                 
                               <th>Query</th>
@@ -2311,6 +2313,11 @@
         
     <td class="emp-code">
         <%=TableData.Rows[data]["securities"]%>
+    </td> 
+
+              
+    <td class="emp-code">
+        <%=TableData.Rows[data]["segment"]%>
     </td> 
 
 

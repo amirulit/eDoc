@@ -355,7 +355,7 @@
 
                 $.ajax({
                     type: "POST",
-                    url: "LLI_Generate.aspx/GetFacilities_V2",
+                    url: "LLI_Generate.aspx/GetFacilities_V3",
                     data: JSON.stringify({
                         drawdown_id: drawdown_id
                     }),
