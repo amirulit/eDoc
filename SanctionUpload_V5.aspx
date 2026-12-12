@@ -286,7 +286,13 @@ label {
                 buttonImage: "calender.gif",
                 buttonText: "Calendar",
                 changeMonth: true,
-                changeYear: true
+                changeYear: true,
+                yearRange: "1950:2050",
+                constrainInput: false
+
+
+
+
 
             });
 
@@ -814,10 +820,14 @@ label {
                    <div class="row">
                    
 
-                   <div class="col-md-3"> <div class="form-group"  >
+                   <div class="col-md-3">
+
+                       <div class="form-group">
                       			<label for="">Santion Date</label>
                       			<input type="text" class="form-control" id="txtSanctionDate" placeholder="Enter Santion Date" name="admission_fee" autocomplete="off"/>
-                    		</div></div>
+                      </div>
+
+                      </div>
                    
                       <div class="col-md-3">    
                              <div class="form-group"  >

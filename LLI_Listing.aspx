@@ -10,6 +10,23 @@
 
     <script src="View2.js" type="text/javascript"></script>
 
+    
+    <style type="text/css">
+        @media (min-width: 768px) {
+            .modal-extra-lg {
+                width: 95%;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .modal-extra-lg {
+                width: 90%;
+                max-width: 1600px;
+            }
+        }
+    </style>
+
+
 
     <style type="text/css">
         /* Main modal */

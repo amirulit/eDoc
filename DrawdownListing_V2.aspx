@@ -10,6 +10,7 @@
 
 
     <style type="text/css">
+
         @media (min-width: 768px) {
             .modal-extra-lg {
                 width: 95%;
@@ -22,9 +23,11 @@
                 max-width: 1600px;
             }
         }
+
     </style>
 
     <style type="text/css">
+
         #tblOtherDetails {
             width: 100%;
             border-collapse: collapse;
@@ -55,7 +58,7 @@
 
         $(document).ready(function () {
 
-
+           
 
             $(document).on("click", ".lock", function (e) {
 
@@ -67,6 +70,10 @@
                 //var cusId = btn.attr("cus-id");
                 //var edocId = btn.attr("edoc-id");
                 var drawdownId = btn.attr("drawdown-id");
+
+                var cus_ids = btn.attr("cus-id");
+
+
 
                 //alert(drawdownId);
 
@@ -88,7 +95,7 @@
                             type: "POST",
                             url: "DrawdownListing_V2.aspx/LockRecord",
                             data: JSON.stringify({
-                           
+
                                 drawdownId: drawdownId
                             }),
                             contentType: "application/json; charset=utf-8",
@@ -106,14 +113,26 @@
 
                                     btn
                                         .removeClass("btn-warning")
-                                        .addClass("btn-default")
+                                        .addClass("btn-danger")
                                         .removeClass("lock")
                                         .text("Locked")
                                         .attr("disabled", "disabled");
 
 
 
+                                    url = "DocumentUpload_V10_New_Mapping_Drawdown.aspx?var=" + drawdownId + "&var1=" + cus_ids;
 
+
+                                    var width = screen.availWidth - 100;
+                                    var height = screen.availHeight - 100;
+                                    var left = parseInt((screen.availWidth / 2) - (width / 2));
+                                    var top = parseInt((screen.availHeight / 2) - (height / 2));
+                                    var windowFeatures = "width=" + width + ", height=" + height + ", status, resizable, screenX=" + left + ", screenY=" + top;
+
+                                    newwindow = window.open(url, '_blank', 'height=' + height + ', width=' + width + ', left=' + left + ', top=' + top + ', resizable=yes, scrollbars=yes, toolbar=no, status=yes, menubar=no');
+
+                                    newwindow.focus();
+                                     
 
 
                                 }
@@ -229,6 +248,9 @@
         var drawdown_id;
 
         $(document).ready(function () {
+
+
+
 
 
             $("body").on("click", ".lli", function () {
@@ -814,6 +836,52 @@
             }
 
 
+
+
+
+            function GetFacilitiesInfoHTML_V2() {
+
+                // Clone the displayed table
+                var table = $("#tblFacilities").clone();
+
+                // Replace input elements with their current values
+                table.find("input").each(function () {
+
+                    var value = $(this).val();
+
+                    $(this).replaceWith(
+                        $("<span>").text(value)
+                    );
+
+                });
+
+                // Apply inline styling for standalone HTML/PDF use
+                table.attr("border", "1");
+
+                table.css({
+                    "width": "100%",
+                    "border-collapse": "collapse",
+                    "font-family": "Arial",
+                    "font-size": "10px"
+                });
+
+                table.find("th").css({
+                    "background-color": "#e9ecef",
+                    "font-weight": "bold",
+                    "text-align": "left",
+                    "padding": "7px",
+                    "border": "1px solid #ccc"
+                });
+
+                table.find("td").css({
+                    "padding": "7px",
+                    "border": "1px solid #ccc",
+                    "vertical-align": "middle"
+                });
+
+                return table.prop("outerHTML");
+            }
+
             function GetRemarksListHTML() {
 
                 var html = '<table class="table table-bordered table-striped">';
@@ -851,6 +919,8 @@
 
                 var edoc_id = $(this).attr("edoc-id");
 
+                //alert(edoc_id);
+
                 $("#btnSSCGenerate").attr("edoc-id", edoc_id);
 
                 //var edoc_id = $("#btnSSCGenerate").attr("edoc-id");
@@ -862,8 +932,11 @@
                 //var $row = $(element).closest("tr");
 
 
-                //LoadSSCConditions();
 
+                LoadSSCConditions_Existing();
+
+
+                //LoadSSCConditions();
 
             });
 
@@ -919,7 +992,7 @@
             }
 
 
-
+            /*
             $("input[name='conditionType']").change(function () {
 
                 var conditionType = $(this).val();
@@ -940,11 +1013,13 @@
                 }
 
             });
+            */
 
-            // Load records when page/modal opens
+
+            //Load records when page/modal opens
             //LoadSSCConditions();
 
-            // SAVE
+            //SAVE
             $("#btnSaveConditions").click(function () {
 
                 var drawdown_id = parseInt($("#lblIDSSC").text().trim());
@@ -975,7 +1050,9 @@
                         deadline: deadline
 
                     }),
+
                     contentType: "application/json; charset=utf-8",
+
                     dataType: "json",
 
                     success: function (response) {
@@ -1026,6 +1103,7 @@
                     success: function (response) {
 
                         var data = response.d;
+
                         var html = "";
 
                         if (data.length > 0) {
@@ -1050,6 +1128,7 @@
                                 $("<td>").append(deleteBtn).appendTo(tr);
 
                                 $("#tbodyConditions").append(tr);
+
                             });
 
                         }
@@ -1057,6 +1136,78 @@
                             html = '<tr><td colspan="6" class="text-center">No records found</td></tr>';
                             $("#tbodyConditions").html(html);
                         }
+
+                    },
+
+                    error: function () {
+                        alert("Error loading conditions");
+                    }
+                });
+
+            }
+
+
+
+
+            // LOAD TABLE
+            function LoadSSCConditions_Existing() {
+
+
+                $("#tbodyConditionsExisting").empty();
+
+                var drawdown_id = parseInt($("#lblIDSSC").text().trim());
+
+                if (isNaN(drawdown_id) || drawdown_id <= 0)
+                    return;
+
+                $.ajax({
+                    type: "POST",
+                    url: "DrawdownListing_V2.aspx/GetSSCConditions_Existing",
+                    data: JSON.stringify({
+                        drawdown_id: drawdown_id
+                    }),
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+
+                    success: function (response) {
+
+                        var data = response.d;
+                        var html = "";
+
+                        if (data.length > 0) {
+
+
+
+                            $.each(data, function (i, item) {
+
+                                var tr = $("<tr>");
+
+                                $("<td>").text(i + 1).appendTo(tr);
+                                $("<td>").text(item.conditions).appendTo(tr);
+                                $("<td>").text(item.status).appendTo(tr);
+                                $("<td>").text(item.reason).appendTo(tr);
+                                $("<td>").text(item.deadline).appendTo(tr);
+
+                                /*
+                                var deleteBtn = $("<button>")
+                                    .attr("type", "button")
+                                    .addClass("btn btn-danger btn-sm btnDelete")
+                                    .text("Delete")
+                                    .attr("data-id", item.condition_id);
+
+                                $("<td>").append(deleteBtn).appendTo(tr);
+                                */
+
+                                $("#tbodyConditionsExisting").append(tr);
+                            });
+
+                        }
+                            
+                        else {
+                            html = '<tr><td colspan="6" class="text-center">No existing conditions found</td></tr>';
+                            $("#tbodyConditionsExisting").html(html);
+                        }
+                       
 
                     },
 
@@ -1636,7 +1787,7 @@
 
 
 
-
+<!--
 
 
                                <div class="form-group">
@@ -1658,8 +1809,32 @@
     </label>
 </div>
 
+    -->
+
+                                 <h4>Existing Conditions</h4>
+
+                                <table class="table table-bordered table-striped" id="tblConditionsExisting">
+        <thead>
+            <tr>
+                <th>SL</th>
+                <th>Conditions</th>
+                 <th>Status</th>
+                 <th>Reason</th>
+                <th>Deadline</th>
+              
+             
+            </tr>
+        </thead>
+        <tbody id="tbodyConditionsExisting">
+        </tbody>
+    </table>
+
 <!-- Show only when Conditional = Yes -->
-<div id="divConditionsEntry" style="display:none;">
+
+                                <h4>New Conditions</h4>
+
+
+<div id="divConditionsEntry" style="display:block;">
 
 
     <table class="table table-condensed table-responsive "><tr><td>Conditions</td><td>Status</td><td>Reason</td><td>Deadline</td><td> </td></tr>

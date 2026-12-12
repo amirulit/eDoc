@@ -597,10 +597,9 @@ $.each(data.Details, function (i, row) {
 
 
 
-            <div class="modal-footer" style="background:#f4f4f4;">
+            <div class="modal-footer" style="background:#f4f4f4; text-align:center; ">
 
-                <button type="button" class="btn btn-default btn-lg"
-                        data-dismiss="modal">
+                <button type="button" class="btn btn-danger btn-sm"  data-dismiss="modal">
                     <i class="fa fa-times"></i> Close
                 </button>
 

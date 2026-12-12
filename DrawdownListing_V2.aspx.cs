@@ -344,6 +344,82 @@ public partial class DrawdownListing_V2 : System.Web.UI.Page
     }
 
 
+
+    [WebMethod]
+    public static List<SSCCondition> GetSSCConditions_Existing(Int32 drawdown_id)
+    {
+        List<SSCCondition> list = new List<SSCCondition>();
+
+        string cs = ConfigurationManager.ConnectionStrings["dbConn"].ConnectionString;
+
+        using (SqlConnection con = new SqlConnection(cs))
+        {
+            String sql = @"
+ 
+
+
+select 
+	row_number() over (order by id asc )  doc_sl
+	,*
+from 
+(
+select
+	e.id
+	,e.name doc_name
+	,e.status
+	,e.reason details
+	,convert(varchar(10),e.date,103)deadline
+from
+(
+
+select e.*,m.name from t_Drawdown_Document_Master m
+join
+(
+
+select * from [dbo].[t_Uploads_Drawdown] d where required='Y' and  status in ('Part','Not')   and drawdown_id=@drawdown_id
+union 
+select * from [dbo].[t_Uploads_Drawdown] o where required='Y' and  o.status not in  ('Obtained') and drawdown_id=@drawdown_id
+
+
+)e
+on
+e.doc_id=m.primary_key
+)e
+union
+
+select id,doc_name,status,details,deadline from t_OtherDocuments where drawdown_id=@drawdown_id and status in ('Part','Not')
+)e
+";
+
+            using (SqlCommand cmd = new SqlCommand(sql, con))
+            {
+                cmd.Parameters.AddWithValue("@drawdown_id", drawdown_id);
+
+                con.Open();
+
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    while (dr.Read())
+                    {
+                        list.Add(new SSCCondition
+                        {
+                            condition_id = Convert.ToInt32(dr["id"]),
+                            conditions = dr["conditions"].ToString(),
+                            status = dr["status"].ToString(),
+                            reason = dr["reason"].ToString(),
+                            deadline = dr["deadline"].ToString()
+                            //deadline = dr["deadline"] == DBNull.Value ? "" : Convert.ToDateTime(dr["deadline"]).ToString("dd-MMM-yyyy"),
+                            //remarks = dr["remarks"] == DBNull.Value ? "" : dr["remarks"].ToString()
+                        });
+                    }
+                }
+            }
+        }
+
+        return list;
+    }
+
+
     [WebMethod]
     public static string DeleteSSCConditions(int condition_id, int drawdown_id)
     {
