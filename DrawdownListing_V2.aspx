@@ -5,7 +5,7 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="Server">
 
 
-       <script src="sweet_alert.js" type="text/javascript"></script>
+    <script src="sweet_alert.js" type="text/javascript"></script>
     <link href="sweet_alert.css" rel="stylesheet" type="text/css" />
 
 
@@ -58,7 +58,13 @@
 
         $(document).ready(function () {
 
-           
+            $("#ContentPlaceHolder1_ddlStatus").select2({
+                placeholder: "<--Select-->",
+                allowClear: true,
+                width: "100%"
+            });
+
+
 
             $(document).on("click", ".lock", function (e) {
 
@@ -2169,13 +2175,130 @@
     </div>
 </div>
 
+
+        
+        <div class="modal" id="modal-default">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Search (Advance)</h4>
+              </div>
+              <div class="modal-body">
+                
+                
+               
+
+                    <div class="form-group row">
+                        <label class="control-label col-md-3" for="ddlStatus">Checklist Status</label>
+                        <div class="col-md-9">
+            
+<select id="ddlStatus"   multiple class="form-control" runat="server">
+<option></option>
+
+</select>
+
+
+                        </div>
+                    </div>
+                   
+                   <!--
+                      <div class="form-group row">
+        <label for="lname" class="control-label col-sm-2">Last Name</label>
+        <div class="col-sm-10">
+          <input type="text" class="form-control" id="lname" placeholder="Last name">
+        </div>
+    </div>
+    <div class="form-group row">
+        <label for="email" class="control-label col-sm-2">Email</label>
+        <div class="col-sm-10">
+         <input type="email" class="form-control" id="email" placeholder="Your email">
+        </div>
+    </div>
+    <div class="form-group row">
+        <label for="password" class="control-label col-sm-2">Password</label>
+        <div class="col-sm-10">
+         <input type="email" class="form-control" id="password" placeholder="Your password">
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="offset-sm-2 col-sm-10 pull-right">
+            <button type="submit" class="btn btn-primary">Sign up</button>
+        </div>
+    </div>
+    -->
+               
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+           
+                  
+                  <asp:Button ID="btnSearchAdvance" runat="server" class="btn btn-primary" Text="Filter Listing" OnClick="btnSearchAdvance_Click"></asp:Button>
+                      </div>
+            </div>
+            <!-- /.modal-content -->
+          </div>
+          <!-- /.modal-dialog -->
+        </div>
+        <!-- /.modal -->
+
+        <!---->
+
+        
+        <div class="modal" id="modal-default2">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Search (Advance)</h4>
+              </div>
+              <div class="modal-body">
+                
+                
+               
+
+                    <div class="form-group row">
+                        <label class="control-label col-md-3" for="ddlStatus">Received Date</label>
+                        <div class="col-md-9"><input name="ctl00$ContentPlaceHolder1$txtReceivedDate" type="text" id="ContentPlaceHolder1_txtReceivedDate" class="form-control" />
+                           
+                        </div>
+                    </div>
+                   
+               
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+				
+				 <input type="submit" name="ctl00$ContentPlaceHolder1$btnSearch" value="Filter Listing" id="ContentPlaceHolder1_btnSearch" class="btn btn-success" />
+				
+              
+              </div>
+            </div>
+            <!-- /.modal-content -->
+          </div>
+          <!-- /.modal-dialog -->
+        </div>
+        <!-- /.modal -->
+
+        <!---->
+        
+
+
+
     	<div class="row" id="table1"><!--MSK-000132-1-->
         	<div class="col-md-12">
             	<div class="box">
                 	<div class="box-header">
-                  		<h3 class="box-title">Checklist Listing </h3>
+                  		<h3 class="box-title">Checklist Listing </h3>    
                 	</div><!-- /.box-header -->
                 	<div class="box-body table-responsive"  >
+
+
+             <a href="#" class="btn btn-info" data-toggle="modal" data-target="#modal-default"> <i class="fa fa-filter"></i></a>
+                 <%--   <a href="#" class="btn btn-info" data-toggle="modal" data-target="#modal-default2"> <i class="fa fa-filter"></i></a>--%>
+
                      <asp:Label ID="lblMsg" runat="server" Text=""></asp:Label>
                 		<table id="example1" class="table table-bordered table-striped">
                     		<thead>

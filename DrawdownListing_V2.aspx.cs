@@ -12,7 +12,7 @@ using System.Web.Script.Services;
 
 public partial class DrawdownListing_V2 : System.Web.UI.Page
 {
-    public DataTable TableData;
+    public DataTable TableData { get; set; }
 
     public Int32 Role { get; set; }
 
@@ -23,8 +23,70 @@ public partial class DrawdownListing_V2 : System.Web.UI.Page
 
 
 
+      
+
         TableData = Listing();
 
+
+        if (!IsPostBack)
+        {
+
+            DataTable dt = LoadStatus();
+
+            ddlStatus.DataSource = dt;
+            ddlStatus.DataTextField = "status_desc";   // The column name to display (e.g., "CategoryName")
+            ddlStatus.DataValueField = "status_code"; // The column name for the value (e.g., "CategoryID")
+            ddlStatus.DataBind();
+        }
+
+    }
+
+
+
+    public DataTable LoadStatus()
+    {
+
+
+        //if (Session["UserType"].ToString() == "Admin")
+        //    Status = "A";
+        //else if (Session["UserType"].ToString() == "Admin(Back Office)")
+        //    Status = "Approved";
+        //else
+        //    Status = "ALL";
+
+        //String ConStr = @"Data Source=.;Initial Catalog=db_CAD;Integrated Security=False;User ID=sa;Password=Mbl@1234;Connection Timeout=0";
+
+        String ConStr = ConfigurationManager.ConnectionStrings["dbConn"].ConnectionString;
+
+
+
+        SqlConnection connection = new SqlConnection(ConStr);
+
+        SqlCommand command = new SqlCommand();
+        command.CommandType = CommandType.StoredProcedure;
+        command.CommandText = "usp_StatusList";
+        command.Connection = connection;
+        //command.Parameters.Add(new SqlParameter("@Working_Area", Working_Area));
+        //command.Parameters.Add(new SqlParameter("@status", Status));
+
+        //command.Parameters.Add(new SqlParameter("@ValueDate", ValueDate));
+        //SqlCommand cmd = new SqlCommand("select * from t_FundRequsition", connection);
+        //SqlCommand cmd = new SqlCommand(Sql, connection);
+
+
+        SqlDataAdapter sda = new SqlDataAdapter(command);
+        DataSet ds = new DataSet();
+
+        try
+        {
+            sda.Fill(ds);
+            //ErrorMSG = "";
+        }
+        catch (Exception ex)
+        {
+            //ErrorMSG = ex.Message;
+        }
+        return ds.Tables[0];
 
     }
     public class DeclineReason
@@ -859,5 +921,21 @@ select id,doc_name,status,details,deadline from t_OtherDocuments where drawdown_
 
 
 
+    protected void btnSearchAdvance_Click(object sender, EventArgs e)
+    {
+
+        List<string> selectedValues = ddlStatus.Items
+    .Cast<ListItem>()
+    .Where(x => x.Selected)
+    .Select(x => x.Value)
+    .ToList();
+
+        string status = String.Join(",", selectedValues);
+
+
+        Response.Write("Statuses:" + status);
+
+
+    }
 }
 
