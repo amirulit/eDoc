@@ -439,6 +439,10 @@
                         $("#mApprovalAuthority").text(data.Master.sanction_approval_authority);
                         $("#select1").val(data.Master.sanction_approval_authority).trigger("change");
 
+
+                        $("#mProposalDate").text(data.Master.proposal_date);
+                        $("#txtProposalDate").val(data.Master.proposal_date);
+
                     }
 
                     // =========================
@@ -1532,6 +1536,16 @@
                         <input type="text" class="form-control edit2 date"
                                id="txtSanctionDate"
                                placeholder="Enter Santion Date"
+                               name="admission_fee" autocomplete="off"/>
+                    </div>
+
+
+                     <div class="col-md-12">
+                        <label>Proposal Date</label>
+                        <p id="mProposalDate" class="display"></p>
+                        <input type="text" class="form-control edit2 date"
+                               id="txtProposalDate"
+                               placeholder="Enter Proposal Date"
                                name="admission_fee" autocomplete="off"/>
                     </div>
 

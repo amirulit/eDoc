@@ -390,6 +390,9 @@ public partial class SanctionListing_V2 : System.Web.UI.Page
         public string sanction_date { get; set; }
         public string sanction_segment { get; set; }
         public string sanction_approval_authority { get; set; }
+
+        public string proposal_date { get; set; }
+        
     }
 
     public class DetailModel
@@ -453,10 +456,14 @@ public partial class SanctionListing_V2 : System.Web.UI.Page
 
                             sanction_segment = Convert.ToString(dr["sanction_segment"]),
 
-                            sanction_approval_authority = Convert.ToString(dr["sanction_approval_authority"])
+                            sanction_approval_authority = Convert.ToString(dr["sanction_approval_authority"]),
+
+                            proposal_date = Convert.ToDateTime(dr["proposal_date"]).ToString("yyyy-MM-dd")
 
 
                         };
+
+
                     }
 
                     // Second result set: Details
@@ -504,20 +511,17 @@ public partial class SanctionListing_V2 : System.Web.UI.Page
     [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
     public static string UpdateFinal(int edoc_id, string edoc_refno)
     {
-        string connectionString =
-            ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+        String connectionString = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
 
         using (SqlConnection con = new SqlConnection(connectionString))
         {
-            using (SqlCommand cmd = new SqlCommand(
-                "usp_Update_Final_Sanction", con))
+            using (SqlCommand cmd = new SqlCommand("usp_Update_Final_Sanction", con))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
 
                 cmd.Parameters.Add("@edoc_id", SqlDbType.Int).Value = edoc_id;
 
-                cmd.Parameters.Add("@edoc_refno", SqlDbType.VarChar, 100).Value =
-                    edoc_refno;
+                cmd.Parameters.Add("@edoc_refno", SqlDbType.VarChar, 100).Value = edoc_refno;
 
                 con.Open();
 
