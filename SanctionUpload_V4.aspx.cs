@@ -532,6 +532,10 @@ public partial class SanctionUpload_V4 : System.Web.UI.Page
         public string Segment { get; set; }
         public string ApprovalAuthority { get; set; }
 
+        public string ProposalDate { get; set; }
+
+        
+
         public string EntryStatus { get; set; }
         public Double TotalAmount { get; set; }
 
@@ -732,6 +736,8 @@ INSERT INTO [dbo].[t_Sanction_Master]
 
            ,[entry_status]
 
+           ,[proposal_date]
+
 
 )
      VALUES
@@ -760,7 +766,10 @@ INSERT INTO [dbo].[t_Sanction_Master]
            ,@NextRole
 
             
-               ,'" + request.EntryStatus + @"'
+            ,'" + request.EntryStatus + @"'
+
+
+            ,'" + request.ProposalDate + @"'
 
 
 

@@ -22,6 +22,7 @@ function LoadNextRefNo() {
         success: function (response) {
             $('#ContentPlaceHolder1_txtEdocId').val(response.d);
             //$('#' + edocTextBoxId).val(response.d);
+            //document.getElementById('spnMessage').innerHTML = response.d;
 
 
         },
@@ -492,7 +493,7 @@ $(document).ready(function () {
 
         var appr_auth = $("#select1").val();
 
-
+        var proposal_date = $("#txtProposalDate").val();
 
         if (edoc_id == "" || branch == "" || sanc_ref == "" || sanc_date == "" || segment == "" || appr_auth == "") {
             alert('Sorry !!! input missing.');
@@ -513,7 +514,7 @@ $(document).ready(function () {
         data.SanctionDate = sanc_date;
         data.Segment = segment;
         data.ApprovalAuthority = appr_auth;
-
+        data.ProposalDate = proposal_date;
 
         data.EntryStatus = Status;
 
@@ -924,7 +925,11 @@ $(document).ready(function () {
 
         //var dd_id = $(this).attr("dd-id");
 
-        var edoc_id = $("#ContentPlaceHolder1_txtEdocId").val();
+        //var edoc_id = $("#ContentPlaceHolder1_txtEdocId").val();
+
+        //var edoc_id = $("#lblID").html();
+
+        var edoc_id = document.getElementById("lblID").innerHTML;
 
         //alert(edoc_id);
 

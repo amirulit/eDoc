@@ -2,6 +2,28 @@
     CodeFile="CompanyListing_V4.aspx.cs" Inherits="CompanyListing_V4" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="Server">
+
+
+    <script type="text/javascript">
+
+
+        $(document).ready(function () {
+
+
+            $(".select2").select2({
+                placeholder: "<--Select-->",
+                allowClear: true,
+                width: "100%"
+            });
+
+
+
+        });
+
+
+    </script>
+
+
     <script type="text/javascript">
 
 

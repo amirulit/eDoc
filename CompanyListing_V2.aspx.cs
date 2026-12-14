@@ -242,7 +242,7 @@ public partial class CompanyListing_V2 : System.Web.UI.Page
 
         SqlCommand command = new SqlCommand();
         command.CommandType = CommandType.StoredProcedure;
-        command.CommandText = "usp_CompanyListing";
+        command.CommandText = "usp_CompanyListing_V0";
         command.Connection = connection;
         //command.Parameters.Add(new SqlParameter("@branchcode", Session["BranchCode"]));
         //command.Parameters.Add(new SqlParameter("@status", Status));

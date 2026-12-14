@@ -512,7 +512,7 @@ INSERT INTO [dbo].[t_Group]
                 */
                 if (details.Length > 0)
                 {
-                    childHtml.Append("<table class='table table-bordered table-condensed' id='tbl_"+motherCode+"'>");
+                    childHtml.Append("<table class='table table-bordered table-condensed' id='tbl_" + motherCode + "'>");
                     childHtml.Append("<tbody>");
 
                     foreach (DataRow detail in details)
@@ -572,7 +572,7 @@ INSERT INTO [dbo].[t_Group]
                 childHtml.Append("class='btn btn-primary btn-xs add-child' ");
                 childHtml.Append("cus-id='");
                 childHtml.Append(HttpUtility.HtmlAttributeEncode(motherCode));
-                childHtml.Append("'>Add</button>");
+                childHtml.Append("'>Add Sister Company</button>");
 
                 childHtml.Append("<div class='child-input-area' style='display:none; margin-top:5px;'>");
 
@@ -650,6 +650,44 @@ INSERT INTO [dbo].[t_Group]
 
                 sb.Append("<td style='width:25%;'>");
                 sb.Append("");
+
+
+                sb.Append("<button type='button' ");
+                sb.Append("class='btn btn-primary btn-xs add-child' ");
+                sb.Append("cus-id='");
+                //sb.Append(HttpUtility.HtmlAttributeEncode(motherCode));
+                sb.Append("'>Add to Group</button>");
+
+                sb.Append("<div class='child-input-area' style='display:none; margin-top:5px;'>");
+
+                //sb.Append("<input type='text' ");
+                //sb.Append("class='form-control input-sm child-company-input' ");
+                //sb.Append("placeholder='Enter Child Company Cus ID' />");
+
+                //sb.Append("<div class='select-container'></div>");
+
+                // Select dropdown
+                sb.Append("<select class='form-control input-sm child-company-input select2'>");
+                sb.Append("<option value=''>-- Select Group Company --</option>");
+                //sb.Append(selectOptions.ToString());
+                sb.Append("</select>");
+
+
+
+                sb.Append("<button type='button' ");
+                sb.Append("class='btn btn-success btn-xs save-child' ");
+                sb.Append("cus-id='");
+                //sb.Append(HttpUtility.HtmlAttributeEncode(motherCode));
+                sb.Append("'style='margin-top:5px;'>Save</button>");
+
+                sb.Append("<button type='button' ");
+                sb.Append("class='btn btn-default btn-xs cancel-child' ");
+                sb.Append("style='margin-top:5px;'>Cancel</button>");
+
+
+
+
+
                 sb.Append("</td>");
 
                 sb.Append("</tr>");

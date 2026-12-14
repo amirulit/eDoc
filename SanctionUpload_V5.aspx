@@ -271,7 +271,7 @@ label {
 
 
             //$("#txtSanctionDate,#txtValidity,#txtValidity2").datepicker
-            $("#txtSanctionDate").datepicker
+            $("#txtSanctionDate,#txtProposalDate,#txtValidity,#txtValidity2").datepicker
             ({
                 //appendText: "(dd/mm/yy)",
                 //dateFormat: "dd/mm/yy",
@@ -760,13 +760,14 @@ label {
 
 
 
-                         <div class="row">
+                         <div class="row" style=" display:none; ">
                         
                         
                         
                         <div class="col-md-6">
 
                           <div class="form-group" >
+
                       			        <label for="">EDoc ID#</label>
 
                                         <asp:TextBox ID="txtEdocId" runat="server" class="form-control"   disabled ></asp:TextBox>
@@ -807,11 +808,11 @@ label {
 
 
                             <div class="col-md-3">
-                                <div class="form-group" >
-                      			        <label for="">Sanction Reference</label>
-                      			        <input type="text" class="form-control" id="txtSanctionReference" placeholder="Enter Santion Reference" name="name" autocomplete="off"/>
-                    		    </div>
-
+                              
+                                 <div class="form-group">
+                      			<label for="">Proposal Date</label>
+                      			<input type="text" class="form-control" id="txtProposalDate" placeholder="Enter Proposal Date" name="admission_fee" autocomplete="off"/>
+                      </div>
                             </div>
 
 
@@ -821,16 +822,31 @@ label {
                    
 
                    <div class="col-md-3">
-
-                       <div class="form-group">
-                      			<label for="">Santion Date</label>
-                      			<input type="text" class="form-control" id="txtSanctionDate" placeholder="Enter Santion Date" name="admission_fee" autocomplete="off"/>
-                      </div>
+                         <div class="form-group" >
+                      			        <label for="">Sanction Reference</label>
+                      			        <input type="text" class="form-control" id="txtSanctionReference" placeholder="Enter Santion Reference" name="name" autocomplete="off"/>
+                    		    </div>
 
                       </div>
                    
                       <div class="col-md-3">    
-                             <div class="form-group"  >
+                       <div class="form-group">
+                      			<label for="">Santion Date</label>
+                      			<input type="text" class="form-control" id="txtSanctionDate" placeholder="Enter Santion Date" name="admission_fee" autocomplete="off"/>
+                      </div>
+                           </div>
+                   
+                   </div>
+
+                            
+ <div class="row">
+                   
+
+                   <div class="col-md-3">
+                   
+                   
+                   
+                     <div class="form-group"  >
                       			<label for="">Sanction Authorty</label>
                       	   <select id="select2"         class="form-control">
                            
@@ -872,18 +888,17 @@ label {
 
                             </select>
              
-                    		</div></div>
+                    		</div>
+                   
                    
                    </div>
+                   
+                      <div class="col-md-3">
 
-                            
- <div class="row">
-                   
 
-                   <div class="col-md-3">
-                   
-                   
-                     <div class="form-group"  >
+
+
+                            <div class="form-group"  >
                       			<label for="">Approval Authorty</label>
                       	   <select id="select1"         class="form-control">
                            
@@ -896,12 +911,20 @@ label {
                             </select>
              
                     		</div>
-                   
-                   
-                   
-                   </div>
-                   
-                      <div class="col-md-3"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                      </div>
                    
                    </div>
 
@@ -1166,7 +1189,7 @@ label {
             <th>Amount</th>
             <th>Validity</th>
             <th>Proposal Type</th>
-              <th>Parent Limit</th>
+              <th>Inner Limit</th>
             <th>Action</th>
         </tr>
     </thead>

@@ -82,15 +82,63 @@
         $(function () {
 
             $(".docTable").DataTable();
-            $("#example1").DataTable();
+
+
+            $("#example1").DataTable({
+
+
+                "paging": true,
+                "lengthChange": false,
+                "searching": false,
+                "ordering": true,
+                "info": true,
+                //"autoWidth": false,
+
+                //drawCallback: function () {
+                //    initializeSelect2(this);
+                //}
+
+
+
+            });
+
+
+
             $('#example2').DataTable({
                 "paging": true,
                 "lengthChange": false,
                 "searching": false,
                 "ordering": true,
                 "info": true,
-                "autoWidth": false
+                //"autoWidth": false,
+
+                //drawCallback: function () {
+                //    initializeSelect2(this);
+                //}
+
+
+
             });
+
+
+            function initializeSelect2(table) {
+
+                $(table).find('.select2').each(function () {
+
+                    var $ddl = $(this);
+
+                    if (!$ddl.hasClass("select2-hidden-accessible")) {
+                        $ddl.select2({
+                            width: '100%',
+                            placeholder: 'Select an option',
+                            allowClear: true
+                        });
+                    }
+
+                });
+
+            }
+
         });
 
     </script>
@@ -636,10 +684,23 @@
             <i class="fa fa-arrow-circle-o-right"></i><span>Sanction Listing</span>
           </a>
         </li>
+            <%
+            }
+         %>
+
+           <%  if (Role == 57)
+            { %>
 
           <li>
           <a href="SanctionListing_V3.aspx">
             <i class="fa fa-arrow-circle-o-right"></i><span>Initiate Checklist</span>
+          </a>
+        </li>
+
+
+           <li>
+          <a href="#">
+            <i class="fa fa-arrow-circle-o-right"></i><span>Initiate LLI</span>
           </a>
         </li>
     
@@ -664,6 +725,14 @@
             <i class="fa fa-arrow-circle-o-right"></i><span>Initiate Checklist</span>
           </a>
         </li>
+
+            <li>
+          <a href="#">
+            <i class="fa fa-arrow-circle-o-right"></i><span>Initiate LLI</span>
+          </a>
+        </li>
+
+
           <%} %>
 
          <%  
