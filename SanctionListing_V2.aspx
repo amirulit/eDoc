@@ -1753,7 +1753,9 @@
                                 <th>Cus IDs</th>
                                 <th>Cus Names</th>
                                 <th>Branch</th>
-                                <th>Date</th>
+                                <th>Sanction Date</th>
+
+
 
                                 
                             	
@@ -1764,7 +1766,10 @@
                              
 
                                 <th>Reference</th>
-                                   <th>Entry Status</th>
+                                <th>Entry Status</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>By</th>
                                 <th>Action</th>
                              </tr>
                         	</thead>
@@ -1816,7 +1821,18 @@
     <% } %>
 </td>
                         	
-    
+    <td>
+
+        <%=TableData.Rows[data]["date"]%>
+    </td>
+        
+        <td><%=TableData.Rows[data]["time"]%></td>
+
+    <td>
+        <%=TableData.Rows[data]["entry_by"]%>
+
+
+    </td>
 
                         <td>        
 

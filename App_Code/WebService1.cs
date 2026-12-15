@@ -49,7 +49,7 @@ public class WebService1 : System.Web.Services.WebService {
         HttpPostedFile postedFile = HttpContext.Current.Request.Files[0];
 
 
-        String fileName = HttpContext.Current.Request.Form["fileName"] + Path.GetExtension(postedFile.FileName);
+        String fileName = empid + "_" + HttpContext.Current.Request.Form["fileName"] + Path.GetExtension(postedFile.FileName);
 
 
         String connStr = ConfigurationManager.ConnectionStrings["dbConn"].ConnectionString;

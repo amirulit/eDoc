@@ -216,7 +216,7 @@ $(document).ready(function () {
 
                 if (uploaded_files == total_files) {
 
-                    alert(doc_type + ' Uploaded');
+                    //alert(doc_type + ' Uploaded');
 
                     uploaded_files = 0;
 
