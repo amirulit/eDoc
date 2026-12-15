@@ -8,6 +8,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Web.Services;
 using System.Configuration;
+using System.Text;
 
 public partial class ProfileListing : System.Web.UI.Page
 {
@@ -28,6 +29,87 @@ public partial class ProfileListing : System.Web.UI.Page
 
     }
 
+
+    [WebMethod(EnableSession = true)]
+    public static Dictionary<string, string> GetCustomerSummary(string cus_code)
+    {
+        Dictionary<string, string> result = new Dictionary<string, string>();
+
+        string conStr = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+
+        using (SqlConnection con = new SqlConnection(conStr))
+        {
+            using (SqlCommand cmd = new SqlCommand("usp_CustomerSummary", con))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.Add("@cus_code", SqlDbType.VarChar, 50).Value = cus_code;
+
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                {
+                    DataSet ds = new DataSet();
+
+                    da.Fill(ds);
+
+                    // Result 1: Total Sanction
+                    result["Total"] = ConvertDataTableToHTML(ds.Tables[0]);
+
+                    // Result 2: Drawdown Taken
+                    result["Taken"] = ConvertDataTableToHTML(ds.Tables[1]);
+
+                    // Result 3: Pending Drawdown
+                    result["Pending"] = ConvertDataTableToHTML(ds.Tables[2]);
+                }
+            }
+        }
+
+        return result;
+    }
+
+    private static string ConvertDataTableToHTML(DataTable dt)
+    {
+        StringBuilder sb = new StringBuilder();
+
+        if (dt.Rows.Count == 0)
+        {
+            return "<div class='alert alert-info'>No records found.</div>";
+        }
+
+        sb.Append("<div class='table-responsive'>");
+
+        sb.Append("<table class='table table-bordered table-striped table-hover'>");
+
+        sb.Append("<thead><tr>");
+
+        foreach (DataColumn col in dt.Columns)
+        {
+            sb.Append("<th>");
+            sb.Append(HttpUtility.HtmlEncode(col.ColumnName));
+            sb.Append("</th>");
+        }
+
+        sb.Append("</tr></thead>");
+
+        sb.Append("<tbody>");
+
+        foreach (DataRow row in dt.Rows)
+        {
+            sb.Append("<tr>");
+
+            foreach (DataColumn col in dt.Columns)
+            {
+                sb.Append("<td>");
+                sb.Append(HttpUtility.HtmlEncode(Convert.ToString(row[col])));
+                sb.Append("</td>");
+            }
+
+            sb.Append("</tr>");
+        }
+
+        sb.Append("</tbody></table></div>");
+
+        return sb.ToString();
+    }
 
     [WebMethod]
     public static object GetCustomerDetails(String cus_type,String customerId)
@@ -91,18 +173,18 @@ public partial class ProfileListing : System.Web.UI.Page
     }
 
     [WebMethod]
-    public static string DeleteCustomerDetail(int id)
+    public static String DeleteCustomerDetail(int id)
     {
-        using (SqlConnection con = new SqlConnection(
-            ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString))
-        using (SqlCommand cmd = new SqlCommand(
-            "DELETE FROM t_Comp_OwnerInfo WHERE id=@Id", con))
+        using (SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString))
         {
-            cmd.Parameters.Add("@Id", SqlDbType.Int).Value = id;
+            using (SqlCommand cmd = new SqlCommand("DELETE FROM t_Comp_OwnerInfo WHERE id=@Id", con))
+            {
+                cmd.Parameters.Add("@Id", SqlDbType.Int).Value = id;
 
-            con.Open();
+                con.Open();
 
-            cmd.ExecuteNonQuery();
+                cmd.ExecuteNonQuery();
+            }
         }
 
         return "success";
@@ -117,8 +199,7 @@ public partial class ProfileListing : System.Web.UI.Page
 
             foreach (DataColumn col in dt.Columns)
             {
-                row[col.ColumnName] =
-                    dr[col] == DBNull.Value ? null : dr[col];
+                row[col.ColumnName] = dr[col] == DBNull.Value ? null : dr[col];
             }
 
             rows.Add(row);

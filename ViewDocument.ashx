@@ -140,6 +140,7 @@ public class ViewDocument : IHttpHandler
             return;
         }
 
+
         String type = context.Request.QueryString["Typ"];
         String FileName = context.Request.QueryString["FileName"];
 

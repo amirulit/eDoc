@@ -822,8 +822,9 @@ select id,doc_name,status,details,deadline from t_OtherDocuments where drawdown_
 
     [WebMethod]
     [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-    public static object GetUploadedDocuments(String sanctionids, Int32 drawdownid)
+    public static Object GetUploadedDocuments(String sanctionids, Int32 drawdownid)
     {
+
         DataTable dt1 = new DataTable();
         DataTable dt2 = new DataTable();
 

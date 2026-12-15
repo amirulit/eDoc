@@ -5,7 +5,7 @@
 
 
 
-     <style type="text/css">
+    <style type="text/css">
         #successMessage {
             display: none;
             position: fixed;
@@ -24,6 +24,187 @@
     </style>
 
 
+    <script type="text/javascript">
+
+
+        $(document).ready(function () {
+
+            $(document).on("click", ".summary", function (e) {
+
+                e.preventDefault();
+
+                //var btn = $(this);
+
+                //var cusId = btn.attr("cus-id");
+                //var cusType = btn.attr("cus-type");
+
+                //$("#lblCusCode").text(cusId);
+                //$("#lblCusType").text(cusType);
+
+
+                e.preventDefault();
+
+                var row = $(this).closest("tr");
+
+                var cusCode = row.find("td:eq(0)").text().trim();
+                var cusName = row.find("td:eq(1)").text().trim();
+                var cusType = row.find("td:eq(2)").text().trim();
+                var totalSanction = row.find("td:eq(3)").text().trim();
+                var pendingDrawdown = row.find("td:eq(4)").text().trim();
+                var takenDrawdown = row.find("td:eq(5)").text().trim();
+
+                $("#lblCusCode").text(cusCode);
+                $("#lblCusName").text(cusName);
+                $("#lblCusType").text(cusType);
+                $("#lblTotalSanction").text(totalSanction);
+                $("#lblPendingDrawdown").text(pendingDrawdown);
+                $("#lblTakenDrawdown").text(takenDrawdown);
+
+
+
+
+
+
+                // Clear previous customer information
+                $("#divTotal").html("Loading...");
+                $("#divTaken").html("Loading...");
+                $("#divPending").html("Loading...");
+
+
+
+                // Hide content and show loader
+                $("#summaryContent").hide();
+                $("#summaryLoader").show();
+
+
+
+                // Open modal
+                $("#summaryModal").modal("show");
+
+                //Load General Information
+                //loadSummary(cusId, cusType, "General", "#divGeneral");
+
+
+                $.ajax({
+
+                    type: "POST",
+
+                    url: "ProfileListing.aspx/GetCustomerSummary",
+
+                    data: JSON.stringify({
+                        cus_code: cusCode
+                    }),
+
+                    contentType: "application/json; charset=utf-8",
+
+                    dataType: "json",
+
+                    success: function (response) {
+
+                        var data = response.d;
+
+                        // Populate all three tabs
+                        $("#divTotal").html(data.Total);
+
+                        $("#divTaken").html(data.Taken);
+
+                        $("#divPending").html(data.Pending);
+
+
+                        $("#summaryLoader").hide();
+
+                        $("#summaryContent").show();
+
+
+                    },
+
+                    error: function (xhr, status, error) {
+
+                        $("#summaryLoader").hide();
+
+                        $("#summaryContent").show();
+
+                        $("#divTotal").html("Unable to load summary.");
+                        $("#divTaken").html("Unable to load summary.");
+                        $("#divPending").html("Unable to load summary.");
+
+                        console.log(xhr.responseText);
+
+                    }
+
+                });
+
+            });
+
+
+            /*
+            function loadSummary(cusId, cusType, tabName, targetDiv) {
+
+                $.ajax({
+
+                    type: "POST",
+
+                    url: "YourPage.aspx/GetCustomerSummary",
+
+                    data: JSON.stringify({
+                        cusId: cusId,
+                        cusType: cusType,
+                        tabName: tabName
+                    }),
+
+                    contentType: "application/json; charset=utf-8",
+
+                    dataType: "json",
+
+                    success: function (response) {
+
+                        $(targetDiv).html(response.d);
+
+                    },
+
+                    error: function (xhr) {
+
+                        $(targetDiv).html("Unable to load information.");
+
+                        console.log(xhr.responseText);
+
+                    }
+
+                });
+
+            }
+            */
+            /*
+            $(document).on("shown.bs.tab", '#summaryModal a[data-toggle="tab"]', function (e) {
+
+                var tabId = $(e.target).attr("href");
+
+                var cusId = $("#lblCusCode").text();
+                var cusType = $("#lblCusType").text();
+
+                if (tabId == "#tabSanction") {
+
+                    loadSummary(cusId, cusType, "Sanction", "#divSanction");
+
+                }
+                else if (tabId == "#tabDrawdown") {
+
+                    loadSummary(cusId, cusType, "Drawdown", "#divDrawdown");
+
+                }
+
+                alert(tabId);
+
+            });
+            */
+
+
+
+        });
+
+    </script>
+
+
 
     <script type="text/javascript">
 
@@ -34,10 +215,10 @@
 
 
 
-            
 
 
-            
+
+
             $("#Button1").click(function () {
 
                 //var cus_code = $("#txtCompOwnerCustomerID").val();
@@ -151,14 +332,14 @@
                 if (cus_type == 'IND') {
                     //$('#tblDetails').show();
 
-                  
+
 
                     //$('#dvMaster').removeClass('col-md-4').addClass('col-md-8');
                     $('#divDetail').css("display", "none");
 
                 } else {
-                   
-                  //$('#dvMaster').removeClass('col-md-8').addClass('col-md-4');
+
+                    //$('#dvMaster').removeClass('col-md-8').addClass('col-md-4');
                     $('#divDetail').css("display", "block");
                 }
 
@@ -247,12 +428,12 @@
 
             });
 
-            function OpenCustomerModal(cus_type,customerId) {
+            function OpenCustomerModal(cus_type, customerId) {
 
                 $.ajax({
                     type: "POST",
                     url: "ProfileListing.aspx/GetCustomerDetails",
-                    data: JSON.stringify({  cus_type: cus_type ,customerId: customerId}),
+                    data: JSON.stringify({ cus_type: cus_type, customerId: customerId }),
                     contentType: "application/json; charset=utf-8",
                     dataType: "json",
 
@@ -454,26 +635,36 @@ $.each(data.Details, function (i, row) {
     </script>
 
 
-    <style  type="text/css">
-
+    <style type="text/css">
         .modal-xl {
-    width: 90%;
-    max-width: 1400px;
-}
+            width: 90%;
+            max-width: 1400px;
+        }
 
 
 
         @media (min-width: 768px) {
-    .modal-xl {
-        width: 90%;
-    }
-}
-
+            .modal-xl {
+                width: 90%;
+            }
+        }
     </style>
 </asp:Content>
+
+
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
 
-     <div id="successMessage">
+    <div id="summaryLoader" style="display: none; text-align: center; padding: 40px;">
+
+        <i class="fa fa-spinner fa-spin fa-3x text-primary"></i>
+
+        <h4>Loading Customer Summary...</h4>
+
+        <p>Please wait</p>
+
+    </div>
+
+    <div id="successMessage">
         <i class="fa fa-check-circle"></i>
         Data Saved Successfully!
     </div>
@@ -612,6 +803,117 @@ $.each(data.Details, function (i, row) {
     </div>
 </div>
 
+
+
+ <div class="modal" id="summaryModal" tabindex="-1" role="dialog">
+
+    <div class="modal-dialog modal-lg" role="document">
+
+        <div class="modal-content">
+
+           <div class="modal-header" style="background:#3c8dbc; color:white; padding:15px 20px;">
+
+                <button type="button" class="close"
+                        data-dismiss="modal"
+                        aria-label="Close"
+                        style="color:white; opacity:1; font-size:28px; margin-top:-5px;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+
+                <h4 class="modal-title" style="font-weight:bold;">
+                    <i class="fa fa-user-circle"></i> Customer Summary
+                </h4>
+
+            </div>
+
+
+
+            <div class="modal-body">
+
+                <!-- Customer Information -->
+                <div class="row">
+                    <div class="col-md-4">
+                        <strong>Customer Code:</strong>
+                        <span id="lblCusCode"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <strong>Customer Code:</strong>
+                        <span id="lblCusName"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <strong>Customer Type:</strong>
+                        <span id="lblCusType"></span>
+                    </div>
+                </div>
+
+                <hr />
+
+
+                <div id="summaryContent">
+
+                <!-- Tabs -->
+                <ul class="nav nav-tabs" role="tablist">
+
+                    <li class="active">
+                        <a href="#tabGeneral" data-toggle="tab">
+                            Total
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#tabSanction" data-toggle="tab">
+                            Drawdown Taken
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#tabDrawdown" data-toggle="tab">
+                            Pending Taken
+                        </a>
+                    </li>
+
+                </ul>
+
+                <!-- Tab Contents -->
+                <div class="tab-content" style="padding:15px;">
+
+                    <div class="tab-pane active" id="tabGeneral">
+                        <div id="divTotal">
+                            Total Sanction
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="tabSanction">
+                        <div id="divTaken">
+                            Drawdown Taken
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="tabDrawdown">
+                        <div id="divPending">
+                            Drawdown Pending
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+                </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"
+                        data-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
     	<div class="row" id="table1"><!--MSK-000132-1-->
         	<div class="col-md-12">
             	<div class="box">
@@ -627,25 +929,26 @@ $.each(data.Details, function (i, row) {
                             	<th>Cus Name</th>
                             	<th>Cus Type</th>
                                 <th>Total Sanction</th>
-                                <th>Pending Drawdown</th>
                                 <th>Taken Drawdown</th>
+                                <th>Pending Drawdown</th>
+                             
                             	<th>Action</th>
                                 </tr>
                         	</thead>
                         	<tbody>
     <%
                     
-        //var sts = "";
-        //var id = "";
-        //var css = "";
+         //var sts = "";
+         //var id = "";
+         //var css = "";
 
-        //var last_renew_dt = "";
+         //var last_renew_dt = "";
 
 
-        if (TableData.Rows.Count > 0)
-        {
-            for (var data = 0; data < TableData.Rows.Count; data++)
-            {
+         if (TableData.Rows.Count > 0)
+         {
+             for (var data = 0; data < TableData.Rows.Count; data++)
+             {
                             
 %>
 <tr>
@@ -653,12 +956,16 @@ $.each(data.Details, function (i, row) {
                         <td><%=TableData.Rows[data]["cus_name"]%></td>
                         <td><%=TableData.Rows[data]["cus_type"]%></td>
                         <td><%=TableData.Rows[data]["total_sanction"]%></td>
-                        <td><%=TableData.Rows[data]["pending_drawdown"]%></td>
                         <td><%=TableData.Rows[data]["already_taken_drawdown"]%></td>
+                        <td><%=TableData.Rows[data]["pending_drawdown"]%></td>
+                     
                         	
                         <td>        
 
-                                    <a href="#"  class="btn btn-success btn-xs edit" cus-type="<%=TableData.Rows[data]["cus_type"]%>" cus-id="<%=TableData.Rows[data]["cus_code"]%>" >View</a>                                    
+
+                                    <a href="#"  class="btn btn-primary  btn-xs summary"   cus-type="<%=TableData.Rows[data]["cus_type"]%>" cus-id="<%=TableData.Rows[data]["cus_code"]%>" >Summary</a>                                    
+
+                                    <a href="#"  class="btn btn-success btn-xs edit" cus-type="<%=TableData.Rows[data]["cus_type"]%>" cus-id="<%=TableData.Rows[data]["cus_code"]%>" >Update</a>                                    
 
                                     <a href="#"  class="btn btn-info btn-xs upload" cus-type="<%=TableData.Rows[data]["cus_type"]%>"   cus-id="<%=TableData.Rows[data]["cus_code"]%>">Document Upload</a>                                    
 

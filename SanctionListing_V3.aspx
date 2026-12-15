@@ -58,7 +58,7 @@
                 var drawdown_id = $(this).attr("drawdown-id");
 
 
-                alert(drawdown_id);
+                //alert(drawdown_id);
 
 
                 //alert(cus_type + '-' + e_doc_id);

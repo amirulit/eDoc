@@ -74,6 +74,8 @@ Upload Not Required
 
     public DataTable TableData_Details;
 
+    public DataTable TableData_Sigatories;
+
 
     public String  Checklist_File_Type {get;set;}
 
@@ -1374,6 +1376,9 @@ OTHER DOCUMENTS
             TableData_Details = Ds.Tables[25];
 
 
+            TableData_Sigatories = Ds.Tables[26];
+
+
             //GridView1.DataSource = TableData_Details;
             //GridView1.DataBind();
 
@@ -1382,6 +1387,10 @@ OTHER DOCUMENTS
 
 
             Status = Convert.ToInt32(TableData_Drawdown_Info.Rows[0]["cad_operation_mode"].ToString());
+
+
+
+
 
 
 

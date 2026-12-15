@@ -64,6 +64,9 @@ public class ChecklistGeneration
     public DataTable TableData_Details { get; set; }
 
 
+    public DataTable TableData_Sigatories { get; set; }
+
+
     public String Checklist_File_Type { get; set; }
 
     public Int32 Status { get; set; }
@@ -631,35 +634,18 @@ font-family:Cambria
 
             sb.AppendLine("<tr>");
 
-            sb.AppendFormat(
-                "<td>{0}</td>",
-                HttpUtility.HtmlEncode(id)
-            );
+            sb.AppendFormat("<td>{0}</td>", HttpUtility.HtmlEncode(id));
 
-            sb.AppendFormat(
-                "<td style='width:33%;'>{0}</td>",
-                HttpUtility.HtmlEncode(question)
-            );
+            sb.AppendFormat("<td style='width:33%;'>{0}</td>", HttpUtility.HtmlEncode(question));
 
+            sb.AppendFormat("<td>{0}</td>", HttpUtility.HtmlEncode(reply));
 
-
-            sb.AppendFormat(
-                "<td>{0}</td>",
-                HttpUtility.HtmlEncode(reply)
-            );
-
-
-
-            sb.AppendFormat(
-                "<td>{0}</td>",
-                HttpUtility.HtmlEncode(reason)
-            );
-
-
+            sb.AppendFormat("<td>{0}</td>", HttpUtility.HtmlEncode(reason));
 
             sb.AppendLine("</tr>");
-        }
 
+
+        }
 
         sb.AppendLine("</table>");
 
@@ -667,6 +653,8 @@ font-family:Cambria
 
         sb.AppendLine("<table class='table table-condensed my-table'><tr><td colspan='4'><h3>Exceptions of sanction terms, in respect of document, security,  and covenants/conditions if any</h3></td></tr>");
         sb.AppendLine("<tr><td><b>Sl. No</b></td><td><b>Particulars of Exception</b></td><td><b>Reason</b></td><td><b>Expected of Completion/Regularaization</b></td></tr>");
+
+
 
         if (TableData_Exception.Rows.Count >= 1)
         {

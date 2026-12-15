@@ -99,9 +99,7 @@ public partial class CompanyListing_V4 : System.Web.UI.Page
                 };
             }
 
-            string conStr = ConfigurationManager
-                .ConnectionStrings["dbConn"]
-                .ConnectionString;
+            String conStr = ConfigurationManager.ConnectionStrings["dbConn"].ConnectionString;
 
             using (SqlConnection con = new SqlConnection(conStr))
             {
@@ -156,14 +154,27 @@ public partial class CompanyListing_V4 : System.Web.UI.Page
                     if (rows > 0)
                     {
                         // Get Mother Company Name
-                        string motherCompanyName = "";
+                        String motherCompanyName = "";
 
-                        string getQuery = @"
-              select  cus_name from [t_CustomerInfo]  WHERE cus_code = @MotherCompany";
+                          query = @"
+delete t_Group  where mother_com_cus_code=@MotherCompany  and child_com_cus_code=@CusID
+INSERT INTO [dbo].[t_Group]
+           ([mother_com_cus_code]
+           ,[child_com_cus_code])
+     VALUES
+           (@MotherCompany
+           ,@CusID);
 
-                        using (SqlCommand getCmd = new SqlCommand(getQuery, con))
+
+
+                UPDATE t_Comp
+                SET mother_company = @MotherCompany
+                WHERE cus_code = @CusID";
+
+                        using (SqlCommand getCmd = new SqlCommand(query, con))
                         {
                             getCmd.Parameters.AddWithValue("@MotherCompany", motherCompany.Trim());
+                            getCmd.Parameters.AddWithValue("@CusID", cusId.Trim());
 
                             motherCompanyName = Convert.ToString(getCmd.ExecuteScalar());
                         }
@@ -238,9 +249,7 @@ public partial class CompanyListing_V4 : System.Web.UI.Page
 
 
 
-            String conStr = ConfigurationManager
-                .ConnectionStrings["dbConn"]
-                .ConnectionString;
+            String conStr = ConfigurationManager.ConnectionStrings["dbConn"].ConnectionString;
 
             using (SqlConnection con = new SqlConnection(conStr))
             {
@@ -583,7 +592,7 @@ INSERT INTO [dbo].[t_Group]
                 //childHtml.Append("<div class='select-container'></div>");
 
                 // Select dropdown
-                childHtml.Append("<select class='form-control input-sm child-company-input'>");
+                childHtml.Append("<select class='form-control input-sm child-company-input select2'>");
                 childHtml.Append("<option value=''>-- Select Child Company --</option>");
                 //childHtml.Append(selectOptions.ToString());
                 childHtml.Append("</select>");
@@ -653,12 +662,12 @@ INSERT INTO [dbo].[t_Group]
 
 
                 sb.Append("<button type='button' ");
-                sb.Append("class='btn btn-primary btn-xs add-child' ");
+                sb.Append("class='btn btn-primary btn-xs add-mother' ");
                 sb.Append("cus-id='");
                 //sb.Append(HttpUtility.HtmlAttributeEncode(motherCode));
                 sb.Append("'>Add to Group</button>");
 
-                sb.Append("<div class='child-input-area' style='display:none; margin-top:5px;'>");
+                sb.Append("<div class='mother-input-area' style='display:none; margin-top:5px;'>");
 
                 //sb.Append("<input type='text' ");
                 //sb.Append("class='form-control input-sm child-company-input' ");
@@ -667,7 +676,7 @@ INSERT INTO [dbo].[t_Group]
                 //sb.Append("<div class='select-container'></div>");
 
                 // Select dropdown
-                sb.Append("<select class='form-control input-sm child-company-input select2'>");
+                sb.Append("<select class='form-control input-sm mother-company-input select2'>");
                 sb.Append("<option value=''>-- Select Group Company --</option>");
                 //sb.Append(selectOptions.ToString());
                 sb.Append("</select>");
@@ -675,13 +684,13 @@ INSERT INTO [dbo].[t_Group]
 
 
                 sb.Append("<button type='button' ");
-                sb.Append("class='btn btn-success btn-xs save-child' ");
+                sb.Append("class='btn btn-success btn-xs save-mother'");
                 sb.Append("cus-id='");
-                //sb.Append(HttpUtility.HtmlAttributeEncode(motherCode));
+                sb.Append(HttpUtility.HtmlAttributeEncode(Convert.ToString(single[0])));
                 sb.Append("'style='margin-top:5px;'>Save</button>");
 
                 sb.Append("<button type='button' ");
-                sb.Append("class='btn btn-default btn-xs cancel-child' ");
+                sb.Append("class='btn btn-default btn-xs cancel-mother' ");
                 sb.Append("style='margin-top:5px;'>Cancel</button>");
 
 

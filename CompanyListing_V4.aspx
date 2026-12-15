@@ -9,13 +9,14 @@
 
         $(document).ready(function () {
 
-
+            /*
             $(".select2").select2({
                 placeholder: "<--Select-->",
                 allowClear: true,
                 width: "100%"
             });
 
+            */
 
 
         });
@@ -35,6 +36,31 @@
             $(this).hide();
 
             cell.find(".mother-input-area").show();
+
+
+
+            var dropdown = cell.find(".mother-company-input");
+
+            if (dropdown.length > 0 && dropdown.children().length <= 1) {
+
+                var options = $('#<%= Select1.ClientID %>').html();
+
+                dropdown.empty().append(options);
+
+                //dropdown.prop('selectedIndex', 0);
+                //var v = '200238594';
+
+                //dropdown.val(v);
+
+            }
+
+
+
+
+            $(dropdown).select2({
+                width: "100%",
+                placeholder: "Select Status"
+            });
 
         });
 
@@ -71,13 +97,19 @@
                 return;
             }
 
+
+            //alert(cusId + '-' + motherCompany);
+
+            //return;
+
+
             button.prop("disabled", true);
 
             $.ajax({
 
                 type: "POST",
 
-                url: "CompanyListing.aspx/SaveMotherCompany",
+                url: "CompanyListing_V4.aspx/SaveMotherCompany",
 
                 data: JSON.stringify({
                     cusId: cusId,
@@ -90,18 +122,22 @@
 
                 success: function (response) {
 
-                    var result = response.d;
 
+                    var result = response.d;
 
                     var row = button.closest("tr");
 
+
+
                     if (result.success) {
 
-                        cell.html('<span class="mother-company-value">' + $('<div>').text(result.motherCompany).html() + '</span> ' + '<button type="button" class="btn btn-danger btn-xs delete-mother" cus-id="' + $('<div>').text(cusId).html() + '">Delete</button>');
+                        //cell.html('<span class="mother-company-value">' + $('<div>').text(result.motherCompany).html() + '</span> ' + '<button type="button" class="btn btn-danger btn-xs delete-mother" cus-id="' + $('<div>').text(cusId).html() + '">Delete</button>');
 
                         //var row = button.closest("tr");
 
-                        row.find(".mother-company-name").text(result.motherCompanyName);
+                        //row.find(".mother-company-name").text(result.motherCompanyName);
+
+                        location.reload();
 
 
                     }
@@ -163,6 +199,14 @@
                 //dropdown.val(v);
 
             }
+
+
+
+            $(dropdown).select2({
+                width: "100%",
+                placeholder: "Select Status"
+            });
+
 
         });
 

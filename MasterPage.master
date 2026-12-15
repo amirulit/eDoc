@@ -77,69 +77,25 @@
     </script>
     <script type="text/javascript" src="plugins/daterangepicker/daterangepicker.js"></script>
     <!-- page script -->
-    <script type="text/javascript">
-
-        $(function () {
-
-            $(".docTable").DataTable();
-
-
-            $("#example1").DataTable({
-
-
-                "paging": true,
-                "lengthChange": false,
-                "searching": false,
-                "ordering": true,
-                "info": true,
-                //"autoWidth": false,
-
-                //drawCallback: function () {
-                //    initializeSelect2(this);
-                //}
+   
 
 
 
-            });
+     <script type="text/javascript">
 
+         $(function () {
 
-
-            $('#example2').DataTable({
-                "paging": true,
-                "lengthChange": false,
-                "searching": false,
-                "ordering": true,
-                "info": true,
-                //"autoWidth": false,
-
-                //drawCallback: function () {
-                //    initializeSelect2(this);
-                //}
-
-
-
-            });
-
-
-            function initializeSelect2(table) {
-
-                $(table).find('.select2').each(function () {
-
-                    var $ddl = $(this);
-
-                    if (!$ddl.hasClass("select2-hidden-accessible")) {
-                        $ddl.select2({
-                            width: '100%',
-                            placeholder: 'Select an option',
-                            allowClear: true
-                        });
-                    }
-
-                });
-
-            }
-
-        });
+             $(".docTable").DataTable();
+             $("#example1").DataTable();
+             $('#example2').DataTable({
+                 "paging": true,
+                 "lengthChange": false,
+                 "searching": false,
+                 "ordering": true,
+                 "info": true,
+                 "autoWidth": false
+             });
+         });
 
     </script>
 

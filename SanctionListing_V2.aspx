@@ -384,11 +384,15 @@
 
             if (Role == 21 || Role == 25 || Role == 27 || Role == 33){
 
+                /*
+
             $("#masterAction").html(
         '<button type="button" class="btn btn-primary btn-xs" id="btnEditMaster">' +
             '<i class="fa fa-edit"></i> Edit' +
         '</button>'
     );
+    */
+
 
                 }
           
@@ -399,6 +403,8 @@
 
 
             $.ajax({
+
+
                 type: "POST",
                 url: "SanctionListing_V2.aspx/GetMasterDetail",
                 data: JSON.stringify({ id: id }),
@@ -459,23 +465,21 @@
 
                         $("<td>").addClass("customer").text(item.customer_id + '-' + item.customer_name).appendTo(tr);
 
-                        $("<td>").addClass("loan_nature_name")
-            .text(item.loan_nature_name).appendTo(tr);
+                        $("<td>").addClass("loan_nature_name").text(item.loan_nature_name).appendTo(tr);
 
-                        $("<td>").addClass("currency")
-            .text(item.currency).appendTo(tr);
+                        $("<td>").addClass("currency").text(item.currency).appendTo(tr);
 
-                        $("<td>").addClass("amount")
-            .text(Number(item.amount).toLocaleString()).appendTo(tr);
+                        $("<td>").addClass("amount").text(Number(item.amount).toLocaleString()).appendTo(tr);
 
-                        $("<td>").addClass("validity")
-            .text(item.validity).appendTo(tr);
+                        $("<td>").addClass("validity").text(item.validity).appendTo(tr);
 
-                        $("<td>").addClass("propsal_type")
-           .text(item.proposal_type).appendTo(tr);
+                        $("<td>").addClass("propsal_type").text(item.proposal_type).appendTo(tr);
 
-                        // Action buttons
-                        var actionTd = $("<td>");
+
+
+
+                        //Action buttons
+                        //var actionTd = $("<td>");
 
 
 
@@ -501,6 +505,7 @@
 
                         if (Role=="21" || Role=="25" || Role=="29" || Role=="33")
                         {
+                            /*
                             $("<button>", {
                                 type: "button",
                                 class: "btn btn-danger btn-xs btnDeleteDetail",
@@ -510,6 +515,7 @@
                             }).attr("data-id", item.id).appendTo(actionTd);
 
                             actionTd.appendTo(tr);
+                            */
 
                         }
 
@@ -907,11 +913,15 @@
 
                 if (Role == 21 || Role == 25 || Role == 27 || Role == 33){
 
+                    /*
+
                     $("#masterAction").html(
             '<button type="button" class="btn btn-primary btn-xs" id="btnEditMaster">' +
                 '<i class="fa fa-edit"></i> Edit' +
             '</button>'
         );
+
+        */
 
 
                 }
@@ -1496,9 +1506,13 @@
                           
                           if (Role==21|| Role==25|| Role==27|| Role==33 ){ %>
 
+                    <!--
+                    
                     <button type="button" class="btn btn-primary btn-xs" id="btnEditMaster">
                         <i class="fa fa-edit"></i> Edit
                     </button>
+                    
+                    -->
 
                     <%} %>
                 </div>
@@ -1608,10 +1622,10 @@
                             <th>Currency</th>
                             <th>Amount</th>
                             <th>Validity</th>
-                               <th>Proposal Type</th>
+                            <th>Proposal Type</th>
 
                              <%  if (Role==21|| Role==25|| Role==27|| Role==33 ){ %>
-                            <th>Action</th>
+                         <%--   <th>Action</th>--%>
 
                             <%} %>
                         </tr>

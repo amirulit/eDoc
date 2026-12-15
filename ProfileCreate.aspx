@@ -6,6 +6,10 @@
 
 
     <style type="text/css">
+
+
+
+
         /* Top Close Button */
       .custom-modal-header {
     display: flex;
@@ -65,6 +69,7 @@
             background-color: #f8f9fa;
             border-top: 1px solid #ddd;
         }
+
     </style>
 
 
@@ -93,6 +98,28 @@
 
 
     </script>
+
+
+       <script type="text/javascript">
+
+           $(document).ready(function () {
+
+               $("#divCusIndvInfo, #divCusPropInfo, #divCusPartInfo, #divCusComInfo, #divCusJVInfo, #divCusSoceityInfo, #divCusNGOInfo")
+                   .find("input[type='text']")
+                   .not("#txtMotherCompany")
+                   .prop("readonly", true);
+
+           });
+
+
+
+
+    </script>
+
+
+
+
+
 
     <script type="text/javascript">
 
@@ -1458,7 +1485,7 @@
                     				<tbody>
                       					<tr>
                         					<td class="col-md-4">Name</td>
-                        					<td id="Td17"><input id="txtNameCom" type="text"  class="form-control"/></td>
+                        					<td id="Td17"><input id="txtNameCom" type="text"  class="form-control" /></td>
                       					</tr>
 
                                          <tr>
@@ -1483,7 +1510,7 @@
                       					</tr>
                                          <tr id="rowMotherCompany">
                         					<td>Mother Company</td>
-                        					<td id="Td22"><input id="txtMotherCompany" type="text"  class="form-control" />
+                        					<td id="Td22"><input id="txtMotherCompany" type="text"  class="form-control mothercompany" />
                                             
                                             
                                             <span id="spanMotherCompany" style=" color:Red;   font-weight:bold;"></span>

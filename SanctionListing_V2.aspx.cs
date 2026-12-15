@@ -367,7 +367,11 @@ public partial class SanctionListing_V2 : System.Web.UI.Page
                                          System.IO.Path.GetFileName(fileName))
                             */
 
-                            FileUrl = "ViewDocument.ashx?id=" + Convert.ToInt32(dr["id"])
+                            //FileUrl = "ViewDocument.ashx?id=" + Convert.ToInt32(dr["id"])
+
+                            //FileUrl = "ViewDocument.ashx?id=" + fileName
+
+                            FileUrl = "ViewDocument.ashx?id=" + Convert.ToInt32(dr["id"]) + "&Typ=CD&FileName=" + fileName
 
 
                         });
