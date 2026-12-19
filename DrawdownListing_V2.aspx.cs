@@ -647,6 +647,9 @@ select id,doc_name,status,details,deadline from t_OtherDocuments where drawdown_
     }
     public DataTable Listing()
     {
+
+
+
         String DomainID = Session["DomainID"].ToString();
 
         //if (Session["UserType"].ToString() == "Admin")
@@ -664,6 +667,9 @@ select id,doc_name,status,details,deadline from t_OtherDocuments where drawdown_
 
         SqlCommand command = new SqlCommand();
         command.CommandType = CommandType.StoredProcedure;
+
+
+
         //command.CommandText = "usp_Drawdown_Listing_V3";
         command.Connection = connection;
         //command.Parameters.Add(new SqlParameter("@branchcode", Session["BranchCode"]));
