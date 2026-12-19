@@ -1660,14 +1660,15 @@
 
 
 
-    <section class="content"> <!-- Start of table section -->
+<section class="content"> <!-- Start of table section -->
 
 
 
    <div class="modal" id="facilityModal" tabindex="-1">
 
 
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-extra-lg">
+
         <div class="modal-content">
 
             <div class="modal-header" style="background:#3c8dbc; color:white; padding:15px 20px;">

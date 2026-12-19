@@ -1752,18 +1752,15 @@ virtually confirmed by CAD.
     [WebMethod]
     public static Object GetFacilities_V3(Int32 drawdown_id)
     {
-        Dictionary<String, Object> result =
-            new Dictionary<String, Object>();
+        Dictionary<String, Object> result = new Dictionary<String, Object>();
 
-        String conStr = ConfigurationManager
-            .ConnectionStrings["dbconn"].ConnectionString;
+        String conStr = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
 
         using (SqlConnection con = new SqlConnection(conStr))
         {
             con.Open();
 
-            using (SqlCommand cmd = new SqlCommand(
-                "SP_GetFacilities_For_LLI_V2", con))
+            using (SqlCommand cmd = new SqlCommand("SP_GetFacilities_For_LLI_V2", con))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
 

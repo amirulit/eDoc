@@ -32,7 +32,9 @@ public partial class SanctionListing_V3 : System.Web.UI.Page
         TableData = Listing();
 
         LoadSecurity();
+
         BindCheckBoxList();
+
     }
 
 
@@ -49,7 +51,10 @@ public partial class SanctionListing_V3 : System.Web.UI.Page
 
 
 
-        String ConStr = @"Data Source=.;Initial Catalog=db_CAD;Integrated Security=False;User ID=sa;Password=Mbl@1234;Connection Timeout=0";
+        //String ConStr = @"Data Source=.;Initial Catalog=db_CAD;Integrated Security=False;User ID=sa;Password=Mbl@1234;Connection Timeout=0";
+
+
+        String ConStr = ConfigurationManager.ConnectionStrings["dbConn"].ConnectionString;
 
 
         SqlConnection connection = new SqlConnection(ConStr);
@@ -857,9 +862,15 @@ public partial class SanctionListing_V3 : System.Web.UI.Page
         //Int32 cus_auto_id = Convert.ToInt32(Request.QueryString[1].ToString());
         //String c_type = Request.QueryString[2].ToString().Split('-')[0];
 
+        String ConStr = ConfigurationManager.ConnectionStrings["dbConn"].ConnectionString;
 
-        SqlConnection con = new SqlConnection(@"Data Source=HO-IT-101;Initial Catalog=db_CAD;User ID=sa;Password=Mbl@1234;Integrated Security=False;MultipleActiveResultSets=True;");
+
+        //SqlConnection con = new SqlConnection(@"Data Source=HO-IT-101;Initial Catalog=db_CAD;User ID=sa;Password=Mbl@1234;Integrated Security=False;MultipleActiveResultSets=True;");
+
+        SqlConnection con = new SqlConnection(ConStr);
+
         SqlCommand cmd = con.CreateCommand();
+
         cmd.CommandType = CommandType.Text;
 
         cmd.CommandText = "select id, short_name  from [dbo].[t_CollType_V2]";

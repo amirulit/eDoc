@@ -2012,6 +2012,10 @@
                                 <th>Total Amount</th>
                                 <th>Status</th>
 
+                                <th>Date</th>
+
+                                <th>Time</th>
+
                                 <th>Action</th>
                              </tr>
                         	</thead>
@@ -2063,6 +2067,12 @@
                         <td><%=TableData.Rows[data]["total_amount"]%></td>
                         <td><%=TableData.Rows[data]["status_desc"]%></td>
                         	
+
+    <td><%=TableData.Rows[data]["date"]%></td>
+
+    <td><%=TableData.Rows[data]["time"]%></td>
+
+
                         <td>        
 
                           <!--
