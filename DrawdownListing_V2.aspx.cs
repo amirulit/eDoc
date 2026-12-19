@@ -647,7 +647,7 @@ select id,doc_name,status,details,deadline from t_OtherDocuments where drawdown_
     }
     public DataTable Listing()
     {
-
+        String DomainID = Session["DomainID"].ToString();
 
         //if (Session["UserType"].ToString() == "Admin")
         //    Status = "A";
@@ -700,6 +700,7 @@ select id,doc_name,status,details,deadline from t_OtherDocuments where drawdown_
         {
 
             command.Parameters.Add(new SqlParameter("@Role", Role));
+            command.Parameters.Add(new SqlParameter("@DomainID", DomainID));
 
             command.CommandText = "usp_Drawdown_Listing_For_CAD_Update";
 
